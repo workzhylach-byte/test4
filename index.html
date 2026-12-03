@@ -696,6 +696,45 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   .yandex .big{font-size:1.45rem}
   .yandex .big .stars{font-size:1rem}
 }
+
+/* ===== v13: крупнее и читабельнее текст на планшете и телефоне ===== */
+@media (max-width:1023.98px){
+  html{font-size:16px}
+  .stat{font-size:.95rem}
+  .country h3{font-size:1.4rem}
+  .checks li{font-size:.95rem;white-space:normal;line-height:1.3;margin-bottom:.3rem}
+  .checks svg{width:1.05rem;height:1.05rem}
+  .program h3{font-size:1.35rem}
+  .program p{font-size:1rem;line-height:1.45}
+  .mig-head p{font-size:.98rem;line-height:1.45}
+  .banner h2{font-size:1.5rem}
+  .banner p,.banner.il p{font-size:1rem;line-height:1.4}
+  .service{padding:1rem 1.1rem}
+  .service b{font-size:1.1rem}
+  .service span,.service.lead span{font-size:.95rem;line-height:1.35}
+  .member b{font-size:1.05rem}
+  .role{font-size:.8rem;min-width:0}
+  .team-lead b{font-size:1.1rem}
+  .team-lead div span{font-size:.95rem!important}
+  .rev b{font-size:1rem}
+  .rev p{font-size:.98rem;line-height:1.45}
+  .yandex .s{font-size:.9rem}
+  .yandex small{font-size:.92rem}
+  .callback h2{font-size:1.4rem}
+  .callback p{font-size:.95rem;max-width:none}
+  .fh{font-size:1.1rem}
+  .fl li,.crow,.hours div,.countries a,.fbrand p,.more-c{font-size:.95rem;line-height:1.4}
+}
+@media (max-width:600px){
+  .title h2,.mig-head h2{font-size:1.55rem}
+  /* в карточках программ флаг и иконка сверху, текст на всю ширину */
+  .program{grid-template-columns:3.4rem 2.2rem minmax(0,1fr);row-gap:.8rem;padding:1.2rem}
+  .program>div{grid-column:1/-1}
+  .program .flag{width:3.4rem}.program .pico{width:2.2rem;height:2.2rem}
+  .banner .txt{padding:1rem .5rem 1.1rem var(--pad)}
+  .banner .emb img{height:4.2rem}
+  .hero h1{font-size:1.8rem}
+}
 </style>
 </head>
 <body>
