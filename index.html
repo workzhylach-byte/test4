@@ -835,6 +835,13 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
 @media (min-width:601px) and (max-width:1023.98px){
   .hero-m{max-width:36rem}
 }
+
+/* ===== v18: мобильный первый экран — на всю высоту экрана ===== */
+@media (max-width:1023.98px){
+  .hero-in{min-height:calc(100vh - var(--hh,59px) - 2px);min-height:calc(100svh - var(--hh,59px) - 2px)}
+  .hero-text{justify-content:center}
+  .hero-img img{object-position:62% 30%}
+}
 </style>
 </head>
 <body>
@@ -1152,6 +1159,10 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   track.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){dx<0?next():prev();restart();}sx=null;});
   window.addEventListener('resize',render);render();restart();
 })();
+</script>
+<script>
+/* высота шапки -> переменная, чтобы первый экран занимал ровно весь экран */
+(function(){var h=document.querySelector('.header');if(!h)return;function s(){document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}s();addEventListener('resize',s);addEventListener('orientationchange',s)})();
 </script>
 </body>
 </html>
