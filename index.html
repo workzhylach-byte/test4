@@ -766,6 +766,39 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   .countries a,.more-c{font-size:.88rem}
   .fbottom{font-size:.88rem}
 }
+
+/* ===== v16: мобильная версия — флаги фоном первого экрана с затемнением, крупный читабельный текст ===== */
+@media (max-width:1023.98px){
+  .hero-in{position:relative;min-height:0}
+  .hero-img{position:absolute;inset:0;height:auto!important;border-top:0!important;z-index:0}
+  .hero-img .ph{inset:0;border-radius:0}
+  .hero-img img{object-position:62% 35%}
+  .hero-img::after{display:block!important;content:"";position:absolute;inset:0;left:0;width:auto;border:0;border-radius:0;
+    background:linear-gradient(180deg,rgba(8,20,40,.78) 0%,rgba(8,20,40,.7) 45%,rgba(8,20,40,.88) 100%);pointer-events:none;z-index:1}
+  .hero-text{position:relative;z-index:2;padding-top:2.2rem;padding-bottom:2.2rem}
+  .hero h1,.stat,.rating{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .rating .box{background:rgba(8,20,40,.55)}
+  .hero h1 .gold-text{text-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+}
+@media (max-width:600px){
+  body{-webkit-font-smoothing:auto}
+  .rating{font-size:.8rem}
+  .rating .t{font-size:.95rem}
+  .rating .row{font-size:1.3rem}
+  .stat{font-size:1rem}
+  .checks li{font-size:1.02rem}
+  .program p,.mig-head p,.banner p,.banner.il p,.rev p{font-size:1.06rem;line-height:1.5}
+  .service span,.service.lead span,.team-lead div span{font-size:1rem!important}
+  .program p,.service span,.service.lead span,.rev p,.mig-head p,.checks li{color:#151c2b}
+  .banner p{color:#14120c}
+  .role{font-size:.85rem}
+  .rev .rs{font-size:.95rem}
+  .btn-xs{font-size:.92rem;padding:.5rem 1.1rem}
+  .callback p{font-size:1rem}
+  .fl li,.crow,.hours div,.countries a,.fbrand p,.more-c{font-size:1rem}
+  .fbrand .since{font-size:.88rem}
+  .fbottom{font-size:.85rem}
+}
 </style>
 </head>
 <body>
