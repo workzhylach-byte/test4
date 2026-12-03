@@ -672,6 +672,30 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
 .role{background:linear-gradient(180deg,#7a5020,#4e3110);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .team-lead{background:linear-gradient(180deg,#fffdf9 0%,#f8efe1 45%,#ecdcc2 100%);border-color:#d9bf93}
 .nav-btn{border-color:#d9bf93;background:#fffaf2}
+
+/* ===== v12b: ровные внутренние отступы в карточках услуг и команды ===== */
+.service>div,.team-lead>div,.member>div{min-width:0}
+@media (min-width:1024px){
+  .service{gap:.75rem;padding:1rem 1.1rem;min-height:6rem}
+  .service svg{width:2.4rem;height:2.4rem}
+  .service b{font-size:1rem;line-height:1.2}
+  .service span{font-size:.86rem}
+  .service.lead span{font-size:.84rem}
+  .team-lead{gap:.75rem;padding:.9rem 1.1rem}
+  .team-lead .tl-ic{width:2.8rem;height:2.8rem}
+  .team-lead b{font-size:.95rem}
+  .team-lead div span{font-size:.8rem!important}
+  .member{gap:.8rem;padding:.8rem 1.1rem}
+  .role{min-width:0;padding:.16rem .7rem;font-size:.7rem}
+  .yandex{gap:.8rem;padding:.8rem 1.1rem}
+}
+/* одинаковые вертикальные отступы между всеми секциями */
+.section[style]{--sec:1.5rem!important}
+@media (min-width:1024px){.section[style]{--sec:2.2rem!important}}
+@media (min-width:1024px) and (max-width:1279px){
+  .yandex .big{font-size:1.45rem}
+  .yandex .big .stars{font-size:1rem}
+}
 </style>
 </head>
 <body>
