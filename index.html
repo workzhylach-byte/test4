@@ -385,6 +385,126 @@ a.crow:hover{color:var(--blue)}
   .title::before,.title::after{transform:none!important}
 }
 
+
+/* ===== v10: крупнее и просторнее (≥1024px) ===== */
+@media (min-width:1024px){
+  :root{--gap:1.25rem;--sec:2.4rem;--r:1rem}
+  .title{margin-bottom:1.25rem}
+  .title h2,.mig-head h2{font-size:2rem}
+  /* hero */
+  .hero-in{min-height:15.5rem}
+  .hero-text{padding-top:1.6rem;padding-bottom:1.6rem}
+  .hero h1{font-size:2.15rem}
+  .stats{margin-top:1.3rem}
+  .stat{font-size:.98rem;padding:0 .85rem}
+  .stat svg{width:1.95rem;height:1.95rem}
+  .rating{font-size:.68rem}
+  .rating .row{font-size:1.25rem}
+  .hero .cta{margin-top:1.3rem}
+  /* countries */
+  .country{grid-template-columns:4.6rem minmax(0,1fr);column-gap:1rem;padding:1.3rem 1.2rem 1.3rem 1.3rem;min-height:9.5rem}
+  .country .flag{width:4.6rem}
+  .country h3{font-size:1.55rem;margin-bottom:.55rem}
+  .checks li{font-size:.9rem;white-space:normal;margin-bottom:.32rem;line-height:1.25}
+  .checks svg{width:1.05rem;height:1.05rem}
+  .checks li:last-child{padding-right:3.2rem}
+  .pill-arrow{width:3rem;height:1.8rem}
+  .country .pill-arrow{right:1.1rem;bottom:1.1rem}
+  /* banners */
+  .banner{min-height:8.2rem;border-radius:1.1rem;--sl:5rem}
+  .banner .txt{padding-top:1rem;padding-bottom:1rem}
+  .banner h2{font-size:2.05rem}
+  .banner p{font-size:1.15rem;margin-top:.3rem}
+  .banner .btn{margin-top:.7rem}
+  .banner .emb img{height:6.4rem}
+  .btn-sm{font-size:1.02rem;padding:.55rem 1.8rem;min-width:14.5rem}
+  .banner.il{min-height:6rem}
+  .banner.il p{font-size:.98rem;line-height:1.3}
+  .btn-xs{font-size:.92rem;padding:.55rem 1.4rem}
+  .banner.il .emb img{height:4.4rem}
+  /* migration */
+  .mig-head{margin-bottom:1.2rem}
+  .mig-head p{font-size:1rem;line-height:1.4}
+  .program{grid-template-columns:4.2rem 2.6rem minmax(0,1fr);column-gap:1.1rem;padding:1.4rem 1.4rem 1.4rem 1.5rem}
+  .program .flag{width:4.2rem}
+  .program .pico{width:2.6rem;height:2.6rem}
+  .program h3{font-size:1.42rem;margin-bottom:.45rem}
+  .program p{font-size:.96rem;line-height:1.4}
+  .program .btn{margin-top:1rem}
+  /* services */
+  .services{grid-template-columns:1.5fr repeat(5,minmax(0,1fr))}
+  .service{min-height:6.2rem;padding:1.1rem 1.1rem;gap:1rem}
+  .service svg{width:2.9rem;height:2.9rem}
+  .service b{font-size:1.12rem}
+  .service span{font-size:1rem}
+  .service.lead span{font-size:.95rem;line-height:1.3}
+  /* team */
+  .member{min-height:6rem;padding:.9rem 1.3rem;gap:1.1rem}
+  .member .ph{width:4.4rem;height:4.4rem}
+  .member b{font-size:1.12rem;margin-bottom:.4rem}
+  .role{font-size:.84rem;padding:.22rem .95rem;min-width:9.5rem}
+  .team-lead{padding:.9rem 1.2rem}
+  .team-lead svg{width:3.6rem;height:3.6rem}
+  .team-lead span{font-size:1rem;line-height:1.35}
+  /* reviews */
+  .reviews{grid-template-columns:21rem minmax(0,1fr)}
+  .yandex{padding:1.1rem 1.2rem}
+  .ya{width:2.9rem;height:2.9rem;font-size:1.8rem;line-height:2.9rem}
+  .yandex .n{font-size:1.15rem}.yandex .s{font-size:.9rem}
+  .yandex .big{font-size:2rem}.yandex small{font-size:.92rem}
+  .rev{padding:1.05rem 1.15rem;gap:1rem}
+  .rev img{width:4rem;height:4rem}
+  .rev b{font-size:1rem}.rev .rs{font-size:.95rem}
+  .rev p{font-size:.92rem;line-height:1.4;margin-top:.3rem}
+  .nav-btn{width:2.6rem;height:2.6rem}
+  /* callback */
+  .callback{min-height:5rem;padding:.7rem 1.6rem;gap:1.8rem}
+  .callback .bubble{width:2.9rem;height:2.9rem}
+  .callback h2{font-size:1.65rem}
+  .callback p{font-size:.95rem;max-width:22rem}
+  .field{width:18rem;height:2.9rem}
+  .field input{font-size:1rem}
+  .callback .btn{font-size:1.08rem;padding:.7rem 2.4rem}
+  /* footer */
+  .footer{margin-top:2.4rem;padding-top:1.8rem}
+  .fh{font-size:1.1rem;margin-bottom:.7rem}
+  .fbrand .logo b{font-size:1.9rem}
+  .fbrand p,.fl li,.crow,.hours div{font-size:.92rem}
+  .crow.big{font-size:1.02rem}
+  .fl li{margin-bottom:.35rem}
+  .countries a,.more-c{font-size:.85rem}
+  .countries svg{width:1.9rem;height:1.9rem}
+  .fsoc a{width:2.5rem;height:2.5rem}.fsoc svg{width:1.45rem;height:1.45rem}
+  .fbottom{font-size:.85rem}
+}
+
+
+@media (min-width:1024px){
+  .hero-in{grid-template-columns:minmax(0,45.5%) minmax(0,1fr)}
+  .stat{padding:0 .75rem}
+  .country{grid-template-columns:4rem minmax(0,1fr);grid-template-areas:"flag title" "list list";align-items:center;row-gap:.7rem;min-height:0;padding:1.15rem 1.2rem 1.2rem}
+  .country .flag{grid-area:flag;width:4rem;margin:0}
+  .country>div{display:contents}
+  .country h3{grid-area:title;margin:0}
+  .country .checks{grid-area:list;align-self:start}
+  .checks li{font-size:.92rem;white-space:nowrap}
+  .banner h2{font-size:1.75rem}
+  .banner.il .pic{width:44%}
+  .banner.il p{font-size:.95rem}
+  .service{padding:1rem .9rem;gap:.8rem}
+  .service svg{width:2.5rem;height:2.5rem}
+  .service b{font-size:1.04rem}
+  .service span{font-size:.92rem}
+  .service.lead span{font-size:.9rem}
+  .team{grid-template-columns:.85fr repeat(4,minmax(0,1.1fr))}
+  .member{padding:.85rem 1rem;gap:.85rem}
+  .member .ph{width:3.9rem;height:3.9rem}
+  .member>div{min-width:0}
+  .member b{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .role{min-width:0;font-size:.78rem;white-space:nowrap;padding:.2rem .85rem}
+  .team-lead span{font-size:.95rem}
+}
+
 /* ===== mobile full-screen menu ===== */
 .mm{position:fixed;inset:0;z-index:100;visibility:hidden;pointer-events:none}
 .mm.open{visibility:visible;pointer-events:auto}
