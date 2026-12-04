@@ -889,6 +889,15 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   .hcb-field,.hcb-btn{height:2.6rem}
   .hero .cta{margin-top:.7rem;padding-top:.6rem;padding-bottom:.6rem}
 }
+
+/* ===== v20: телефон — без «Рассчитать стоимость», кнопки внизу подняты выше ===== */
+@media (max-width:1023.98px){
+  .hero .cta{display:none!important}
+  .mbar{padding:.6rem .75rem calc(1.5rem + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(5.1rem + env(safe-area-inset-bottom))}
+  .totop{bottom:calc(6rem + env(safe-area-inset-bottom))}
+  .hero-in{min-height:calc(100vh - var(--hh,59px) - 2px - 5.1rem);min-height:calc(100svh - var(--hh,59px) - 2px - 5.1rem - env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
