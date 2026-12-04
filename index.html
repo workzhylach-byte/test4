@@ -925,23 +925,24 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
 .req-brand h2{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:1.5rem;color:#0f1f3a;line-height:1.1}
 .req-brand h2::after{content:"";display:block;width:3.2rem;height:3px;margin:.55rem 0 .6rem;background:#0f1f3a;border-radius:2px}
 .req-brand b{display:block;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:1.7rem;color:var(--brown,#6b4515);letter-spacing:.01em;white-space:nowrap}
-.req-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem 1.6rem;margin:0}
-.req-list>div{min-width:0}
-.req-list dt{font-size:.8rem;color:var(--muted);line-height:1.25}
-.req-list dd{margin:.1rem 0 0;font-weight:600;color:#0f1f3a;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.req-list .wide{grid-column:span 2}
+.req-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch}
+.req-cols dl{margin:0;display:flex;flex-direction:column;justify-content:center;gap:.7rem;padding:0 1.6rem;min-width:0}
+.req-cols dl+dl{border-left:1px solid #d9bf93}
+.req-cols dl:first-child{padding-left:0}
+.req-cols dt{font-size:.8rem;color:var(--muted);line-height:1.25}
+.req-cols dd{margin:.1rem 0 0;font-weight:600;color:#0f1f3a;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .req-ic{width:3.6rem;height:3.6rem;color:#3a2a14;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:1023.98px){
   .req{grid-template-columns:1fr;gap:1rem;padding:1.2rem}
   .req-brand{padding:0 0 .9rem;border-right:0;border-bottom:1px solid #d9bf93;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
   .req-brand h2::after{margin-bottom:0}
-  .req-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .req-cols{grid-template-columns:1fr;gap:.7rem}
+  .req-cols dl{padding:0;justify-content:flex-start}
+  .req-cols dl+dl{border-left:0}
   .req-ic{display:none}
 }
 @media (max-width:520px){
   .req-brand b{font-size:1.35rem}
-  .req-list{grid-template-columns:1fr}
-  .req-list .wide{grid-column:auto}
 }
 </style>
 </head>
@@ -1148,15 +1149,11 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   <div class="container">
     <div class="card req rv">
       <div class="req-brand"><h2>Реквизиты</h2><b>HOT VISA</b></div>
-      <dl class="req-list">
-        <div class="wide"><dt>Наименование</dt><dd>ИП Икономидис Никос Григорьевич</dd></div>
-        <div><dt>ИНН</dt><dd>532115328690</dd></div>
-        <div><dt>Расчётный счёт</dt><dd>40802810802740001857</dd></div>
-        <div><dt>Банк</dt><dd>АО «Альфа-Банк»</dd></div>
-        <div><dt>БИК</dt><dd>044525593</dd></div>
-        <div><dt>Корреспондентский счёт</dt><dd>30101810200000000593</dd></div>
-        <div class="wide"><dt>Юридический адрес</dt><dd>г. Москва, Хорошёвское шоссе, 16</dd></div>
-      </dl>
+      <div class="req-cols">
+        <dl><div><dt>Наименование</dt><dd>ИП Икономидис Никос Григорьевич</dd></div><div><dt>ИНН</dt><dd>532115328690</dd></div><div><dt>Юридический адрес</dt><dd>г. Москва, Хорошёвское шоссе, 16</dd></div></dl>
+        <dl><div><dt>Расчётный счёт</dt><dd>40802810802740001857</dd></div><div><dt>Корреспондентский счёт</dt><dd>30101810200000000593</dd></div></dl>
+        <dl><div><dt>Банк</dt><dd>АО «Альфа-Банк»</dd></div><div><dt>БИК</dt><dd>044525593</dd></div></dl>
+      </div>
       <svg class="req-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6H12a3 3 0 0 0-3 3v30a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3z"/><path d="M15 15h12M15 21h12M15 27h7"/><path d="M41.5 18.5l-3-3L28 26l-1 4 4-1z"/></svg>
     </div>
   </div>
