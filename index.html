@@ -907,19 +907,17 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   body{padding-bottom:0}
   .totop{bottom:18px}
   .hero-in{min-height:calc(100vh - var(--hh,59px) - 2px);min-height:calc(100svh - var(--hh,59px) - 2px)}
-  .hero-act{display:grid;grid-template-columns:1fr 1.35fr;gap:.6rem;margin-top:1rem;max-width:36rem}
+  .hero-text{padding-bottom:calc(.875rem + env(safe-area-inset-bottom,0px))}
+  .hero h1{margin-top:auto}
+  .hero-act{display:grid;grid-template-columns:1fr 1.35fr;gap:.6rem;margin-top:auto;padding-top:1rem;max-width:36rem}
   .hero-act a{display:flex;align-items:center;justify-content:center;gap:.5rem;height:3.1rem;border-radius:999px;font-weight:700;font-size:1rem;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3)}
   .hero-act svg{width:1.15rem;height:1.15rem;flex:none}
 }
 @media (max-width:1023.98px) and (max-height:760px){
-  .hero-act{margin-top:.7rem}
+  .hero-act{padding-top:.7rem}
   .hero-act a{height:2.8rem}
 }
 @media (max-width:380px){.hero-act a{font-size:.9rem;gap:.35rem}}
-/* v22: кнопки «Позвонить»/Telegram опущены ниже, с отступом от нижней границы экрана */
-@media (max-width:1023.98px) and (min-height:640px){
-  .hero-act{position:relative;top:min(6.5vh,3.4rem);top:min(6.5svh,3.4rem)}
-}
 /* ===== v23: Реквизиты ===== */
 .req{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.6rem;padding:1.3rem 1.8rem}
 .req-brand{padding-right:1.6rem;border-right:1px solid #d9bf93}
