@@ -1,0 +1,98 @@
+.header .container {
+  gap: clamp(8px, 1.2vw, 24px);
+  justify-content: space-between;
+}
+
+.header .brand .logo-img {
+  width: clamp(180px, 15.8vw, 284px);
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100% - 12px);
+  object-fit: contain;
+}
+
+.header > .container > .brand {
+  height: 100%;
+}
+
+.header.scrolled .brand .logo-img {
+  max-height: calc(100% - 10px);
+}
+
+.header .nav {
+  flex: 0 0 auto;
+  min-width: min-content;
+}
+
+.header .nav a {
+  font-size: clamp(13px, 1.08vw, 20px);
+  gap: 5px;
+  padding: 8px clamp(7px, .68vw, 15px);
+}
+
+.header .nav a::after {
+  inset-inline: 7px;
+}
+
+.header .nav svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.head-right {
+  gap: clamp(4px, .45vw, 10px);
+}
+
+.head-right .hicon {
+  width: clamp(28px, 2.25vw, 42px);
+  height: clamp(28px, 2.25vw, 42px);
+}
+
+.head-right .hicon svg {
+  width: clamp(20px, 1.7vw, 32px);
+  height: clamp(20px, 1.7vw, 32px);
+}
+
+.fbrand .logo .logo-img {
+  width: auto;
+  height: auto;
+  max-height: 3.8rem;
+}
+
+.mm-head .brand .logo-img {
+  width: auto;
+  height: auto;
+  max-width: min(220px, calc(100vw - 105px));
+  max-height: 46px;
+}
+
+@media (min-width: 601px) {
+  .head-right .phone {
+    margin-left: 0;
+    padding: 8px clamp(10px, 1vw, 22px);
+    font-size: clamp(14px, 1.05vw, 20px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .mm {
+    display: none;
+  }
+}
+
+@media (width < 1200px) {
+  .header .nav {
+    display: none;
+  }
+
+  .header .burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .header .brand .logo-img {
+    width: min(212px, 56vw);
+  }
+}
