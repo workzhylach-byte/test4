@@ -13,13 +13,14 @@
 <link rel="stylesheet" href="assets/site-header.css?v=3">
 <link rel="stylesheet" href="assets/brand.css">
 <script src="assets/search.js" defer></script>
-<link rel="preload" as="image" href="assets/hot-visa.png">
-<link rel="stylesheet" href="assets/front.css">
+<link rel="preload" as="image" href="assets/office-wide.jpg">
+<link rel="stylesheet" href="assets/front.css?v=2">
 <script src="assets/home.js?v=2" defer></script>
 <link rel="stylesheet" href="assets/compact.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="office-wave" clipPathUnits="objectBoundingBox"><path d="M.252 0H1V1H0C.14 .76 .12 .21 .252 0Z"/></clipPath>
   <linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#f0a22a"/><stop offset="1" stop-color="#d97a10"/></linearGradient>
   <linearGradient id="g-flame2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset="1" stop-color="#ffc64a"/></linearGradient>
   <linearGradient id="g-chk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e69a24"/></linearGradient>
@@ -100,7 +101,7 @@
 <main class="home">
   <section class="welcome" aria-labelledby="headline">
     <div class="cover">
-      <span class="photo office" style="--x:348;--y:0;--w:593;--h:234" aria-hidden="true"></span>
+      <span class="office" aria-hidden="true"><img src="assets/office-wide.jpg" width="2172" height="724" alt="" fetchpriority="high"></span>
       <div class="intro-copy">
         <h1 id="headline">Ваше доверие —<br><em>наша репутация</em></h1>
         <p>Визовое и иммиграционное<br>сопровождение</p>
@@ -119,28 +120,28 @@
       <h2 class="rule centered"><svg class="symbol" aria-hidden="true"><use href="#i-plane"/></svg><span>Популярные визовые направления</span></h2>
       <div class="country-cards">
         <article class="cardlet destination-card">
-          <span class="photo view" style="--x:23;--y:361;--w:166;--h:92" aria-hidden="true"></span>
+          <img class="photo view" src="assets/new-york.jpg" width="681" height="375" alt="">
           <div><h3><svg class="flag-img" aria-hidden="true"><use href="#fl-us"/></svg>США</h3>
             <ul><li>Туристические визы</li><li>Рабочие визы</li><li>Визы для учёбы</li></ul>
           </div>
           <a href="vizy/#ssha" class="sun jump" aria-label="Визы — США"><svg class="symbol" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="cardlet destination-card">
-          <span class="photo view" style="--x:479;--y:363;--w:153;--h:90" aria-hidden="true"></span>
+          <img class="photo view" src="assets/paris.jpg" width="681" height="375" alt="">
           <div><h3><svg class="flag-img" aria-hidden="true"><use href="#fl-fr"/></svg>Франция</h3>
             <ul><li>Туристические визы</li><li>Долгосрочные визы (VLS-TS)</li><li>Визы для учёбы</li></ul>
           </div>
           <a href="vizy/#franciya" class="sun jump" aria-label="Визы — Франция"><svg class="symbol" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="cardlet destination-card" id="spain">
-          <span class="photo view" style="--x:24;--y:468;--w:164;--h:92" aria-hidden="true"></span>
+          <img class="photo view" src="assets/barcelona.jpg" width="681" height="375" alt="">
           <div><h3><svg class="flag-img" aria-hidden="true"><use href="#fl-es"/></svg>Испания</h3>
             <ul><li>Туристические визы</li><li>ВНЖ (студенческий, рабочий)</li><li>Визы для предпринимателей</li></ul>
           </div>
           <button class="sun jump" data-topic="Визы в Испанию" aria-label="Визы — Испания"><svg class="symbol" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="cardlet destination-card">
-          <span class="photo view" style="--x:480;--y:468;--w:156;--h:92" aria-hidden="true"></span>
+          <img class="photo view" src="assets/london.jpg" width="681" height="375" alt="">
           <div><h3><svg class="flag-img" aria-hidden="true"><use href="#fl-uk"/></svg>Англия</h3>
             <ul><li>Туристические визы</li><li>Визы Global Talent</li><li>Учебные визы (Student)</li></ul>
           </div>
@@ -149,7 +150,7 @@
       </div>
     </section>
     <section id="greece" class="ribbon">
-      <span class="photo panorama" style="--x:18;--y:575;--w:252;--h:74" aria-hidden="true"></span>
+      <span class="panorama" aria-hidden="true"><img src="assets/athens.jpg" width="681" height="375" alt="" loading="lazy" decoding="async"></span>
       <h2>Гражданство Греции — ваш путь в Европу</h2>
       <p>Помощь и сопровождение в получении гражданства на всех этапах</p>
       <button type="button" class="sun " data-topic="Гражданство Греции">Узнать подробнее <svg class="symbol" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -157,7 +158,17 @@
     </section>
     <section class="journey">
       <h2 class="rule">Этапы получения визы</h2>
-      <span class="photo passport" style="--x:24;--y:657;--w:93;--h:94" aria-hidden="true"></span>
+      <svg class="passport" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="book" x2="1" y2="1"><stop stop-color="#f33c73"/><stop offset=".48" stop-color="#960c32"/><stop offset="1" stop-color="#510417"/></linearGradient></defs>
+        <g transform="rotate(-19 50 50)">
+          <rect x="14" y="12" width="70" height="82" rx="4" fill="#360618"/>
+          <rect x="18" y="11" width="67" height="81" rx="4" fill="#fde4a6"/>
+          <rect x="17" y="7" width="69" height="82" rx="4" fill="url(#book)"/>
+          <path stroke="#500219" stroke-width="2.6" d="M21 8v80"/>
+          <g fill="none" stroke="#ffd04d" stroke-width="1.75"><circle cx="53" cy="40" r="18"/><ellipse cx="53" cy="40" rx="9" ry="18"/><path d="M53 22v36M35 40h36M38 31Q53 36 68 31M38 49Q53 44 68 49"/></g>
+          <text x="53" y="73" fill="#ffdb59" text-anchor="middle" font-family="Arial" font-weight="700" font-size="10">PASSPORT</text>
+        </g>
+      </svg>
       <ol class="cardlet">
         <li><b>1</b><svg class="symbol" aria-hidden="true"><use href="#i-doc"/></svg><span>Консультация и подбор типа визы</span></li>
         <li><b>2</b><svg class="symbol" aria-hidden="true"><use href="#i-clip"/></svg><span>Подготовка и проверка документов</span></li>
@@ -184,7 +195,7 @@
     </section>
     <section class="reasons">
       <div class="trust">
-        <span class="photo handshake" style="--x:13;--y:921;--w:222;--h:66" aria-hidden="true"></span><h2>Почему выбирают нас</h2>
+        <img class="photo handshake" src="assets/handshake.jpg" width="2172" height="724" alt="" loading="lazy" decoding="async"><h2>Почему выбирают нас</h2>
         <p>Нам доверяют оформление виз и миграционных программ уже более <strong>7 000</strong> клиентов</p>
       </div>
       <ul>
@@ -197,7 +208,7 @@
       </ul>
     </section>
     <section id="israel" class="ribbon">
-      <span class="photo panorama" style="--x:15;--y:1138;--w:328;--h:90" aria-hidden="true"></span>
+      <span class="panorama" aria-hidden="true"><img src="assets/jerusalem.jpg" width="681" height="375" alt="" loading="lazy" decoding="async"></span>
       <h2>Израиль — наша историческая Родина</h2>
       <p>Репатриация в Израиль с оформлением гражданства по программе «Закон о возвращении». Полное сопровождение на всех этапах, подготовка документов и поддержка.</p>
       <span class="seal"><svg class="symbol" aria-hidden="true"><use href="#laurel"/></svg><svg class="symbol" aria-hidden="true"><use href="#i-david"/></svg><svg class="symbol" aria-hidden="true"><use href="#laurel"/></svg></span>
@@ -216,15 +227,15 @@
     </section>
     <section class="team">
       <div class="cardlet director">
-        <span class="photo boss" style="--x:24;--y:1326;--w:94;--h:67" aria-hidden="true"></span>
+        <img class="photo boss" src="assets/director.png" width="94" height="67" alt="" loading="lazy" decoding="async">
         <div><h3>Никек Конгриасс</h3><span class="role">Генеральный директор</span></div>
         <ul><li>Более 20 лет в сфере визовых и миграционных услуг</li><li>Лично контролирует качество и соблюдение сроков</li></ul>
       </div>
       <div class="cardlet staff">
         <h2>Наша команда</h2>
-        <div><span class="photo headshot" style="--x:522;--y:1352;--w:45;--h:41" aria-hidden="true"></span><div>Анна<br>Сторжакова<span class="role">Юрист</span></div></div>
-        <div><span class="photo headshot" style="--x:667;--y:1349;--w:45;--h:43" aria-hidden="true"></span><div>Елена<br>Морокова<span class="role">Юрист</span></div></div>
-        <div><span class="photo headshot" style="--x:800;--y:1350;--w:44;--h:43" aria-hidden="true"></span><div>Мадия<br>Весолова<span class="role">Адвокат</span></div></div>
+        <div><img class="photo headshot" src="assets/anna.png" width="45" height="41" alt="" loading="lazy" decoding="async"><div>Анна<br>Сторжакова<span class="role">Юрист</span></div></div>
+        <div><img class="photo headshot" src="assets/elena.png" width="45" height="43" alt="" loading="lazy" decoding="async"><div>Елена<br>Морокова<span class="role">Юрист</span></div></div>
+        <div><img class="photo headshot" src="assets/madia.png" width="44" height="43" alt="" loading="lazy" decoding="async"><div>Мадия<br>Весолова<span class="role">Адвокат</span></div></div>
       </div>
     </section>
     <section id="reviews">
@@ -233,13 +244,13 @@
         <button id="prev" aria-label="Предыдущий отзыв"><svg class="symbol" aria-hidden="true"><use href="#i-left"/></svg></button>
         <div class="window" aria-live="polite">
           <div id="track">
-            <article class="cardlet"><span class="photo headshot" style="--x:55;--y:1437;--w:47;--h:42" aria-hidden="true"></span>
+            <article class="cardlet"><img class="photo headshot" src="assets/ekaterina.png" width="47" height="42" alt="" loading="lazy" decoding="async">
               <div><h3>Екатерина С. <span class="five" aria-label="5 из 5">★★★★★</span></h3><p>Помогли получить ВНЖ в кратчайшие сроки. Всё чётко, профессионально и в срок!</p></div>
             </article>
-            <article class="cardlet"><span class="photo headshot" style="--x:344;--y:1437;--w:46;--h:42" aria-hidden="true"></span>
+            <article class="cardlet"><img class="photo headshot" src="assets/sofia.png" width="46" height="42" alt="" loading="lazy" decoding="async">
               <div><h3>Софья Р. <span class="five" aria-label="5 из 5">★★★★★</span></h3><p>Благодарна за сопровождение на каждом этапе! Полное доверие и отличный результат.</p></div>
             </article>
-            <article class="cardlet"><span class="photo headshot" style="--x:637;--y:1437;--w:47;--h:42" aria-hidden="true"></span>
+            <article class="cardlet"><img class="photo headshot" src="assets/dmitry.png" width="47" height="42" alt="" loading="lazy" decoding="async">
               <div><h3>Дмитрий С. <span class="five" aria-label="5 из 5">★★★★★</span></h3><p>Полное сопровождение от подачи документов до результата. Рекомендую HOT VISA!</p></div>
             </article>
           </div>
