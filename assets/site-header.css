@@ -112,7 +112,6 @@
   .footer .container,
   main > .section,
   main > .container:not(.categories),
-  .hero-in,
   .intro .container {
     max-width: var(--page-width);
     margin-inline: auto;
@@ -132,9 +131,11 @@
   .head-right .hicon svg { width: 24px; height: 24px; }
   .head-right .phone { font-size: 15px; padding-inline: 14px; }
 
-  .hero-img {
-    mask-image: linear-gradient(to right, black 78%, transparent);
-  }
+  .hero:not(.pg-hero) .hero-img img { object-position: 60% 9%; }
+  .pg-page .pg-hero .hero-img img { object-position: 70% 27%; }
+  .kt-page .pg-hero .hero-img img { object-position: center top; }
+  .hero .hero-img { min-height: 16vw; }
+
   .popular-destination .flag, .destination-name .flag, .program .program-name .flag { width: 49px; }
   .popular-destination h3, .visa-destination h3, .program .program-name h3 { font-size: 21px; }
   .destination-bottom b { font-size: 20px; }
@@ -181,7 +182,13 @@ html { scroll-padding-top: 5.2rem; }
 .footer .more-c { justify-content: flex-start; margin-top: .85rem; font-size: .9rem; line-height: 1.4; }
 .footer .fbottom { font-size: .88rem; }
 @media (min-width: 1024px) {
-  .hero:not(.pg-hero) .hero-in { grid-template-columns: minmax(0, 49.5%) minmax(0, 1fr); }
+  /* Текст выровнен по сетке, фото занимает всё место справа. */
+  .hero-in {
+    --text-share: .495;
+    margin-left: max(0px, (100% - var(--page-width)) / 2);
+    grid-template-columns: calc(min(100%, var(--page-width)) * var(--text-share)) minmax(0, 1fr);
+  }
+  .pg-hero .hero-in { --text-share: .455; }
   .team .team-lead { flex-direction: column; align-items: flex-start; gap: .6rem; }
 }
 @media (max-width: 1023.98px) {
@@ -195,45 +202,6 @@ html { scroll-padding-top: 5.2rem; }
   .header .container { padding-inline: 12px; gap: 4px; }
   .header .head-right { gap: 2px; }
   .header .brand .logo-img { width: min(212px, 55vw); }
-}
-
-/* Сквозной фон. Декор находится под содержимым и не перехватывает нажатия. */
-body {
-  isolation: isolate;
-  background: #eff5fb;
-}
-body::before, body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-body::before {
-  inset: -3% -5%;
-  background: url("sky.jpg") center / 100% 100% no-repeat;
-}
-body::after {
-  background: url("routes.svg") center / 100% 100% no-repeat;
-  opacity: .63;
-  mask-image: linear-gradient(90deg, black 5%, #0002 22%, transparent 40% 60%, #0002 78%, black 95%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  body::before { animation: sky-drift 26s ease-in-out infinite alternate; }
-}
-@keyframes sky-drift {
-  from { transform: translate(-3.8%, -1.8%); }
-  to { transform: translate(3.8%, 1.8%); }
-}
-main .section-panel > .container {
-  background: rgba(255, 253, 249, .88);
-  border-color: rgba(255, 255, 255, .95);
-  box-shadow: 0 .5rem 2.2rem #12395812;
-}
-
-@media (max-width: 1023.98px) {
-  body::before { background-size: cover; background-position: left center; }
-  body::after { background-size: 1250px 100%; background-position: 2% center; opacity: .35; }
 }
 
 @media (max-width: 440px) {

@@ -318,11 +318,15 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (min-width: 1440px) {
-  .intro .container { padding-inline: var(--pad); }
+  .intro .container {
+    padding-inline: var(--pad);
+    min-height: 16vw;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+  }
   .intro::before {
-    width: calc(var(--page-width) * .66);
     left: calc(50% - var(--page-width) * .16);
-    mask-image: linear-gradient(to right, black 85%, transparent);
   }
   .categories .strip, main > #consult {
     max-width: calc(var(--page-width) - 2 * var(--pad));
