@@ -132,6 +132,9 @@
   .head-right .hicon svg { width: 24px; height: 24px; }
   .head-right .phone { font-size: 15px; padding-inline: 14px; }
 
+  .hero-img {
+    mask-image: linear-gradient(to right, black 78%, transparent);
+  }
   .popular-destination .flag, .destination-name .flag, .program .program-name .flag { width: 49px; }
   .popular-destination h3, .visa-destination h3, .program .program-name h3 { font-size: 21px; }
   .destination-bottom b { font-size: 20px; }
@@ -228,60 +231,9 @@ main .section-panel > .container {
   box-shadow: 0 .5rem 2.2rem #12395812;
 }
 
-/* Ширина иллюстрации определяется секцией, ширина текста — сеткой. */
-.hero .hero-img {
-  position: absolute;
-  inset: 0;
-  height: auto;
-  border: 0;
-  clip-path: none;
-  animation: none;
-}
-.hero .hero-img .ph { inset: 0; border-radius: 0; }
-.hero .hero-img::before { content: none; }
-.hero .hero-img::after {
-  content: "";
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: auto;
-  border: 0;
-  border-radius: 0;
-}
-.hero .hero-text, .intro .container {
-  text-shadow: 0 1px 5px #00163188;
-}
-.hero .btn, .hero input, .intro .btn { text-shadow: none; }
-
-@media (min-width: 1024px) {
-  .hero .hero-in {
-    position: static;
-    min-height: clamp(23rem, 28vw, 40rem);
-  }
-  .hero.pg-hero .hero-in {
-    min-height: clamp(20rem, 25vw, 38rem);
-  }
-  .hero .hero-img img { object-position: center 9%; }
-  .pg-page .pg-hero .hero-img img { object-position: center 14%; }
-  .kt-page .pg-hero .hero-img img { object-position: center top; }
-  .hero .hero-img::after {
-    background: linear-gradient(90deg, #051b38b0, #041932e6 17%, #062043cf 40%, #07284b22 70%, transparent);
-  }
-  .hero .hero-text { padding-block: 2.5rem; }
-}
 @media (max-width: 1023.98px) {
   body::before { background-size: cover; background-position: left center; }
   body::after { background-size: 1250px 100%; background-position: 2% center; opacity: .35; }
-  .hero .hero-img::after {
-    background: linear-gradient(170deg,#041b36a8,#031c3e87 45%,#031734c7) !important;
-  }
-  .pg-hero .hero-text { padding-block: 2.5rem; }
-}
-@media (max-width: 660px) {
-  .hero.pg-hero .hero-text { padding-top: 5.5rem; }
-  .hero.pg-hero .hero-img::after {
-    background: linear-gradient(180deg,#08284928,#062244ac 34%,#041933dc) !important;
-  }
 }
 
 @media (max-width: 440px) {
