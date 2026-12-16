@@ -1,0 +1,69 @@
+/* Общая навигация */
+body .header,body .footer{background:linear-gradient(170deg,#021528,#002c4c 50%,#001327);color:#fff}
+body .header .container,body .header.scrolled .container{height:clamp(34px,2.3vw,38px);max-width:1440px;padding-inline:2.65rem;gap:1rem}
+body .hot-logo{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap;font:800 1.35rem/1 Montserrat,Arial,sans-serif;letter-spacing:-.055em;color:#fff;text-shadow:0 2px 3px #001021}
+body .hot-logo svg,body .footer .hot-logo svg{width:1.08em;height:1.17em}
+.mm .hot-logo{color:#001e37;text-shadow:none;font-size:21px}
+.header .nav a{padding:.48rem .98rem;font-weight:500;font-size:.98rem;color:white}
+.header .nav a+a::before{background:#e0b484}
+.header .head-right{gap:.52rem}
+.header .head-right .hicon{width:1.78rem;height:1.78rem;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.header .head-right .site-search{color:white}
+.header .head-right .c-tg{color:#21baf4}
+.header .head-right .c-wa{color:#22dd65}
+.header .head-right .hicon svg{height:1.48rem;width:1.48rem}
+body .head-right .phone,.home .gold{background:linear-gradient(#fff6c4,#ffdc78 49%,#ffb628 91%,#ed9205);color:#100e0a;box-shadow:0 2px 4px #61330965,inset 0 1px 2px #fff,inset 0 -1px 2px #ac5f00;border:0;border-radius:99px;font-weight:900}
+body .head-right .phone{padding:.3rem 1rem;margin-left:1rem;font-size:1rem;line-height:1.1}
+body .head-right .phone svg{width:1rem;height:1rem}
+body .footer{margin-top:.55rem;padding:.6rem 0 .32rem;border-top:1px solid #9da7b3}
+body .footer .container{max-width:1440px;padding-inline:3rem}
+body .footer .fgrid{grid-template-columns:1fr 1.26fr 1.13fr 1.06fr .86fr;gap:0}
+.footer .fgrid>div{padding:0 1.02rem}
+.footer .fgrid>div:first-child{padding-left:0}
+.footer .fgrid>div:last-child{padding-right:0}
+.footer .fgrid>div+div{border-left:1px solid #edad51}
+.footer .fbrand .since{display:table;margin:.38rem 0;padding:.18rem 1rem;background:linear-gradient(#fff7bf,#ffba36);color:#121212;font-size:.82rem}
+.footer .fbrand p,.footer .fl li,.footer .hours div,.footer .crow,.footer .crow.big,.footer .more-c{color:white;font-size:.78rem;line-height:1.11;margin:0}
+.footer .fl li,.footer .crow{gap:.37rem;margin-bottom:.06rem}
+.footer .fl li svg,.footer .crow svg{width:.92rem;height:.92rem;color:#ffce35}
+.footer .fh{font:700 1.06rem/1.1 Roboto,Arial,sans-serif;margin:0 0 .4rem}
+.footer .countries{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem .2rem}
+.footer .countries a{flex-direction:column;gap:.08rem;color:white;font-size:.7rem;text-align:center}
+.footer .countries svg{width:1.8rem;height:1.2rem;border-radius:.5rem}
+.footer .more-c{justify-content:center;margin-top:.24rem}
+.footer .fsoc{margin-top:.6rem;display:flex;gap:.65rem}
+.footer .fsoc a{background:white;width:2rem;height:2rem}
+.footer .fsoc svg{width:1.6rem;height:1.6rem}
+.footer .fbottom{margin-top:.52rem;padding:.3rem 0 0;text-align:center;font-size:.75rem}
+body .search-box,.home .ask{color:#0b2238;position:fixed;inset:0;width:min(460px,94vw);max-height:88dvh;padding:1.6rem;border:0;border-radius:20px;margin:auto;background:#fffdfa;box-shadow:0 8px 40px #00172e44;font:400 16px/1.4 Roboto,Arial,sans-serif}
+body .search-box::backdrop,.home .ask::backdrop{background:#00152cb8}
+body .search-box h2,.home .ask h2{font-size:1.45em;margin:0 1.6em .6em 0;text-align:left;line-height:1.1}
+body .search-box input,.home .ask input,.home .ask textarea{font:inherit;color:inherit;padding:.68em;border:1px solid #bac1ca;border-radius:10px;display:block;width:100%;background:white;margin:.2em 0 .65em}
+body dialog .dismiss{position:absolute;top:10px;right:12px;width:36px;height:36px;border:none;background:#f5ecdb;color:#332716;cursor:pointer;border-radius:50%;font:400 26px/1 Arial}
+body .search-box nav a{display:block;padding:.65em 0;border-bottom:1px solid #eee}
+body .search-box nav a:hover{color:#9d5200}
+@media(max-width:1199px){
+ body .header .container,body .header.scrolled .container{height:56px;padding-inline:16px}
+ .header .head-right{margin-left:auto}
+ .header .burger{width:38px;height:40px;align-items:center;justify-content:center;padding:0;border:0;background:none}
+ body .hot-logo{font-size:21px}
+ .footer .countries{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body .footer .fgrid{grid-template-columns:1fr 1fr;gap:1.3rem}
+ body .footer .fgrid>div{padding:0;border:none}
+ .footer .fgrid>div:first-child{grid-column:1/-1}
+ .footer .fl li,.footer .crow,.footer .crow.big,.footer .fbrand p,.footer .hours div{font-size:14px;line-height:1.35}
+}
+@media(max-width:660px){
+ body .header .container,body .header.scrolled .container{padding-inline:12px;gap:3px}
+ body .header .head-right{gap:5px}
+ body .header .hicon:not(.site-search){display:none}
+ body .head-right .phone{font-size:0;padding:0;gap:0;width:36px;height:36px;margin:0}
+ body .header .burger{width:33px}
+ body .footer .container{padding-inline:20px}
+ body .footer .fgrid{grid-template-columns:1fr}
+ .footer .countries a{font-size:.86rem}
+ .footer .countries svg{width:2.25rem;height:1.5rem}
+ .footer .countries{gap:.6rem}
+}
+
+@media(max-width:365px){.footer .countries{grid-template-columns:repeat(3,minmax(0,1fr))}}
