@@ -212,16 +212,21 @@ body{background:#f4f7fc}
  .home .rule.centered:before,.home .rule.centered:after{display:none}
  .home .rule.centered{justify-content:center;text-align:left}
  .home .rule .symbol{width:1.28em;height:1.28em}
- .country-cards,.team,.programs{grid-template-columns:1fr;padding:0;gap:.83em}
- .destination-card{min-height:7.7em;grid-template-columns:32% auto;gap:.7em;padding-right:.6em;overflow:hidden}
- .destination-card .view{border-radius:1em 0 0 1em}
- .destination-card:first-child .view{object-position:38% center}
- .destination-card:nth-child(4) .view{object-position:62% 50%}
- .destination-card h3{font-size:1.25em;gap:.42em;min-height:2em;margin-bottom:.3em;padding-right:2em}
- .destination-card h3 .flag-img{width:1.6em;height:1.08em}
+ .team,.programs{grid-template-columns:1fr;padding:0;gap:.83em}
+ .country-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.6vw,14px);padding:0}
+ .destination-card{grid-template-columns:100%;grid-template-rows:auto 1fr;align-items:start;gap:0;padding:0;overflow:hidden}
+ .destination-card .view{grid-area:1/1;height:auto;aspect-ratio:681/375;border-radius:0}
+ .destination-card>div{padding:clamp(7px,2.5vw,14px);min-width:0}
+ .destination-card h3{font-size:clamp(17px,4.7vw,22px);gap:.45em;margin-bottom:.42em}
+ .destination-card h3 .flag-img{width:1.48em;height:1em}
  .destination-card ul{padding:0}
- .destination-card li{font-size:.88em;gap:.32em;margin:.2em 0}
- .home .jump{width:2.12em;height:2.12em;top:1.5em}
+ .destination-card li{font:500 clamp(13px,3.65vw,16px)/1.16 "Roboto Condensed",Roboto,Arial,sans-serif;gap:.32em;hyphens:auto;overflow-wrap:anywhere}
+ .destination-card li+li{margin-top:.28em}
+ .destination-card li:before{margin-top:.08em}
+ .home .destination-card .jump{grid-area:1/1;place-self:end;position:static;translate:none;margin:7px;width:2em;height:2em;padding:0}
+ /* На телефоне вся карточка служит ссылкой или кнопкой. */
+ .home .destination-card .jump:hover{transform:none;filter:none}
+ .destination-card .jump:after{inset:0}
  .home .ribbon{display:flex;flex-direction:column;align-items:start;padding:0 .9em .95em;gap:.52em}
  .home #israel .panorama,.home .ribbon .panorama{position:relative;inset:auto;width:calc(100% + 1.8em);margin:0 -.9em;clip-path:none;aspect-ratio:3.35}
  .home .ribbon .panorama img{clip-path:none}
@@ -283,10 +288,6 @@ body{background:#f4f7fc}
  .home .board,.home .facts{width:calc(100% - 18px)}
  .facts>div,.facts>a{font-size:.86em;padding:.45em;gap:.35em}
  .home .rule,.home .rule.centered,.home #reviews .rule{font-size:1.19em}
- .destination-card{grid-template-columns:29% 1fr;gap:.5em}
- .destination-card h3{font-size:1.12em;gap:.34em}
- .destination-card li{font-size:.84em}
- .home .jump{top:1.34em;right:.4em}
  .director .boss{width:4.7em;height:3.43em}
  .staff{gap:.36em;padding:.5em}
  .staff>div{font-size:.85em}
