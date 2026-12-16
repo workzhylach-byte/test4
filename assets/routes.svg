@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <path id="jet" fill="currentColor" d="M19 0Q18-2.4 12-2.5H5L-5-17H-9L-4-2.5-13-2-17-7H-19L-17 0-19 7H-17L-13 2-4 2.5-9 17H-5L5 2.5H12Q18 2.4 19 0Z"/>
+    <g id="point">
+      <circle r="10" fill="white" fill-opacity=".35" stroke="currentColor" stroke-width="1"/>
+      <circle r="4" fill="currentColor"/>
+    </g>
+    <path id="west" d="M-100 850Q18 825 86 720C210 543 -65 365 112 235Q210 161 366 190"/>
+    <path id="east" d="M1250 907C1296 756 1597 791 1523 599C1459 433 1366 355 1534 217Q1580 177 1710 173"/>
+  </defs>
+  <style>
+    .jet { offset-rotate:auto; animation:fly 30s linear infinite; }
+    .jet-west {offset-path:url(#west); animation-delay:-6s;}
+    .jet-east {offset-path:url(#east); animation-delay:-15s; animation-duration:38s;}
+    @keyframes fly {
+      0% { offset-distance:0%; opacity:0 }
+      8%,92% {opacity:1}
+      100% { offset-distance:100%; opacity:0 }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      .jet {animation:none;offset-distance:47%}
+    }
+  </style>
+  <g fill="none" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 7">
+    <use href="#west" stroke="#336694" opacity=".56"/>
+    <use href="#east" stroke="#336694" opacity=".56"/>
+    <path d="M-64 374Q11 282 112 235T510 120M-120 608Q28 666 86 720T305 946M1250 86Q1414 99 1534 217T1734 432M1230 463Q1370 605 1523 599T1720 688" stroke="#c88528" opacity=".54"/>
+  </g>
+  <g color="#b5791e">
+    <use href="#point" x="86" y="720"/><use href="#point" x="112" y="235"/>
+    <use href="#point" x="1523" y="599"/><use href="#point" x="1534" y="217"/>
+  </g>
+  <g color="#315b83">
+    <g class="jet jet-west"><use href="#jet"/></g>
+    <g class="jet jet-east"><use href="#jet"/></g>
+  </g>
+</svg>
