@@ -13,16 +13,15 @@ body{background:#f4f7fc}
 .home .flag-img{width:3.1em;height:2em;border-radius:.42em;flex:none;box-shadow:0 .19em .25em #4a1f0755;filter:saturate(1.48)}
 .home .cardlet{border:1px solid #dae1e981;border-radius:var(--radius);background:linear-gradient(168deg,#fff 30%,#fafbfc 66%,#e9ebee);box-shadow:var(--shadow);min-width:0}
 .home .five{color:#ffcb00;letter-spacing:.015em;text-shadow:0 1px 1px #cf7309;white-space:nowrap;line-height:1}
-/* Координаты отдельных иллюстраций в исходном макете 941 × 1672. */
-.photo{
- display:block;pointer-events:none;background-image:url("hot-visa.png");background-repeat:no-repeat;
- background-size:calc(94100% / var(--w)) calc(167200% / var(--h));
- background-position:calc(100% * var(--x) / (941 - var(--w))) calc(100% * var(--y) / (1672 - var(--h)));
-}
+.home .photo,.office img,.panorama img{display:block;pointer-events:none;object-fit:cover;min-width:0}
+.home .boss,.home .headshot{object-fit:contain}
+.home .headshot{max-width:48px;max-height:48px}
+.home .boss{max-width:104px;max-height:75px}
 /* Первый экран */
 .welcome{position:relative;background:linear-gradient(175deg,#001d42 40%,#04457b 72%,#daeeff 99%);color:white}
 .cover{position:relative;background:radial-gradient(ellipse at 38% 30%,#033765,#001b40 69%);isolation:isolate}
-.office{position:absolute;inset:0 0 -.36em max(37%,50% - 11.6em);z-index:-1;clip-path:polygon(24.6% 0,100% 0,100% 100%,0 100%,4.3% 92%,7.3% 82%,9.6% 70%,11.2% 58%,13% 45%,15% 31%,17.5% 19%,20% 9%)}
+.office{position:absolute;inset:0 0 -.36em max(37%,50% - 11.6em);z-index:-1;overflow:hidden;background:linear-gradient(115deg,#ffd344 8%,#fff5b4 16%,#faaf09 24%,#fff39a 29%,#ef9613 36%);clip-path:url(#office-wave)}
+.office img{width:100%;height:100%;margin-left:2.55%;clip-path:url(#office-wave);object-position:72% 31%}
 .intro-copy{max-width:1440px;margin:auto;padding:.67em 0 1em 2.45em;min-height:14.25em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.44em}
 .home h1{font-size:2.79em;line-height:.96;color:white;text-shadow:0 .06em .075em #000a}
 .home h1 em{color:var(--golden);font-weight:900}
@@ -51,7 +50,7 @@ body{background:#f4f7fc}
 /* Направления */
 .country-cards{display:grid;grid-template-columns:1fr 1fr;gap:.67em .92em;padding-inline:.38em}
 .destination-card{position:relative;display:grid;grid-template-columns:37% 1fr;align-items:center;gap:4%;min-height:6em;padding-right:2.65em}
-.view{height:100%;border-radius:1em;box-shadow:0 1px 3px #0002}
+.destination-card .view{width:100%;height:100%;object-position:50% 24%;border-radius:1em;box-shadow:0 1px 3px #0002}
 .destination-card>div{padding-block:.24em .31em}
 .destination-card h3{display:flex;align-items:center;gap:.58em;margin-bottom:.19em;font-size:1.52em}
 .destination-card .flag-img{width:1.93em;height:1.25em;border-radius:.26em}
@@ -64,7 +63,9 @@ body{background:#f4f7fc}
 .destination-card:is(:hover,:focus-within){box-shadow:0 0 0 1px #efb537,var(--shadow)}
 /* Греция и Израиль */
 .ribbon{position:relative;overflow:hidden;border-radius:1.04em;background:linear-gradient(160deg,#ffdfa5 5%,#fff9f3 60%,#ffecd6 90%,#ffcf98);border:1px solid #ffd199;display:grid;align-items:center;min-height:4.83em;column-gap:.38em;row-gap:.1em;padding:.26em .4em .4em 0;grid-template-columns:27.5% 1fr 9.4em 5em}
-.ribbon .panorama{width:28%;position:absolute;inset:0 auto 0 0;mask-image:linear-gradient(90deg,black 93%,transparent)}
+.ribbon .panorama{width:28%;position:absolute;inset:0 auto 0 0;background:linear-gradient(110deg,#ffcc35 69%,#fff1c4 82%,#ffb22f);clip-path:polygon(0 0,100% 0,79% 100%,0 100%)}
+.ribbon .panorama img{width:100%;height:100%;position:absolute;inset:0;object-position:50% 40%;clip-path:polygon(0 0,95% 0,74% 100%,0 100%)}
+#israel .panorama img{object-position:50% 31%}
 .ribbon h2{grid-column:2/4;font-size:1.55em;color:#650a06}
 .ribbon p{grid-column:2;font-size:1.015em;letter-spacing:-.025em}
 .ribbon .sun{grid-column:3;grid-row:2;font-size:1.02em;min-height:2.5em;padding:.23em .55em}
@@ -82,7 +83,7 @@ body{background:#f4f7fc}
 /* Этапы */
 .journey{position:relative}
 .journey .rule{padding-left:3.85em}
-.journey .passport{position:absolute;left:.56em;bottom:.11em;width:5.95em;height:5.93em;clip-path:polygon(0 20%,68% 0,100% 77%,99% 86%,28% 100%,20% 98%);filter:drop-shadow(1px 3px 4px #431e1266)}
+.journey .passport{position:absolute;left:.56em;bottom:.11em;width:5.95em;height:5.93em;filter:drop-shadow(1px 3px 4px #431e1266)}
 .journey ol{list-style:none;padding:.46em .5em .44em 7.1em;display:grid;grid-template-columns:repeat(4,1fr);gap:1.65em;min-height:4.35em;align-items:center;background:linear-gradient(22deg,#ffdcab,#fff 17%,#f7f8f9 89%,#e6e9ec)}
 .journey li{position:relative;display:flex;align-items:center;gap:.25em;font-weight:700;font-size:.9em;line-height:1.04;letter-spacing:-.025em}
 .journey li b{font-weight:900;align-self:flex-start;border-radius:50%;line-height:1.6;color:white;background:linear-gradient(#ffdc1b,#fe9700 60%,#e16e00);text-align:center;width:1.6em;flex:none;font-size:1.16em}
@@ -98,7 +99,7 @@ body{background:#f4f7fc}
 .programs article:last-child p{font-size:.86em}
 .programs .sun{grid-column:1/3;justify-self:end;width:79%;font-size:1.1em;padding:.34em .35em}
 .trust{position:relative;isolation:isolate;overflow:hidden;color:white;border-radius:1.35em;background:linear-gradient(171deg,#022240,#044073 52%,#00142d);text-shadow:0 2px 3px #011426;display:grid;grid-template-columns:24% 43% 33%;align-items:center;min-height:4.35em}
-.handshake{height:100%;mask-image:linear-gradient(90deg,black 94%,transparent)}
+.handshake{width:100%;height:100%;mask-image:linear-gradient(90deg,black 94%,transparent)}
 .trust h2{padding-left:.22em;font-size:1.91em;letter-spacing:-.04em}
 .trust p{position:relative;padding:.25em 1em .25em .6em;font-size:1.09em;line-height:1.03}
 .trust p:before{content:"";position:absolute;inset:-35% auto -35% -2.35em;width:.8em;transform:skewX(-38deg);background:linear-gradient(90deg,#f7a30c,#fffaaa);box-shadow:0 0 1px #fff}
@@ -174,7 +175,7 @@ body{background:#f4f7fc}
  .home #reviews .rule{margin-bottom:-.08em}
 }
 @media(min-width:1450px){
- .intro-copy{min-height:16vw}
+ .intro-copy{min-height:max(14.25em,16vw)}
 }
 @media(min-width:741px) and (max-width:900px){
  .home .intro-copy{padding-left:1.75em}
@@ -194,7 +195,8 @@ body{background:#f4f7fc}
  .home .calculate{min-width:0;width:min(17em,88vw);font-size:1.14em;min-height:44px}
  .intro-copy p{font-size:1.1em;margin:0}
  .cover{display:flex;flex-direction:column-reverse}
- .welcome .office{position:relative;inset:auto;clip-path:none;width:100%;height:clamp(146px,46vw,256px);background-size:190.1% 714.53%;background-position:right top;mask-image:linear-gradient(transparent,black 16%)}
+ .welcome .office{position:relative;inset:auto;clip-path:none;width:100%;height:clamp(146px,43vw,256px);mask-image:linear-gradient(transparent,black 10%)}
+ .office img{margin:0;clip-path:none;object-position:right center}
  .welcome{background:linear-gradient(#001e43 86%,#f3f7ff)}
  .facts{grid-template-columns:1fr 1fr;padding:.45em .2em;margin-top:-.6em;border-radius:1em}
  .facts>*+*:before{display:none}
@@ -212,14 +214,17 @@ body{background:#f4f7fc}
  .home .rule .symbol{width:1.28em;height:1.28em}
  .country-cards,.team,.programs{grid-template-columns:1fr;padding:0;gap:.83em}
  .destination-card{min-height:7.7em;grid-template-columns:32% auto;gap:.7em;padding-right:.6em;overflow:hidden}
- .destination-card .view{background-size:calc(148000% / var(--w)) calc(167200% / var(--h));background-position:calc((var(--x) + var(--w)*.16) * 100% / (941 - var(--w)*.636)) calc(100% * var(--y) / (1672 - var(--h)));border-radius:1em 0 0 1em}
+ .destination-card .view{border-radius:1em 0 0 1em}
+ .destination-card:first-child .view{object-position:38% center}
+ .destination-card:nth-child(4) .view{object-position:62% 50%}
  .destination-card h3{font-size:1.25em;gap:.42em;min-height:2em;margin-bottom:.3em;padding-right:2em}
  .destination-card h3 .flag-img{width:1.6em;height:1.08em}
  .destination-card ul{padding:0}
  .destination-card li{font-size:.88em;gap:.32em;margin:.2em 0}
  .home .jump{width:2.12em;height:2.12em;top:1.5em}
  .home .ribbon{display:flex;flex-direction:column;align-items:start;padding:0 .9em .95em;gap:.52em}
- .home #israel .panorama,.home .ribbon .panorama{position:static;width:calc(100% + 1.8em);margin:0 -.9em;mask-image:none;aspect-ratio:3.85}
+ .home #israel .panorama,.home .ribbon .panorama{position:relative;inset:auto;width:calc(100% + 1.8em);margin:0 -.9em;clip-path:none;aspect-ratio:3.35}
+ .home .ribbon .panorama img{clip-path:none}
  .home .ribbon .seal{display:none}
  .home .ribbon h2,.home #israel h2{font-size:1.37em}
  .home #israel p,.ribbon p{font-size:.99em;line-height:1.2}
@@ -238,7 +243,7 @@ body{background:#f4f7fc}
  .trust h2{font-size:1.37em;padding:0 .4em}
  .trust p{grid-column:1/-1;text-align:center;font-size:.95em;line-height:1.17;padding:.52em .82em .82em}
  .trust p:before{display:none}
- .handshake{aspect-ratio:3.15;width:100%;height:auto}
+ .handshake{aspect-ratio:3;width:100%;height:auto}
  .reasons ul{grid-template-columns:1fr 1fr;gap:.5em;margin-top:.5em}
  .reasons li{gap:.68em;padding:.65em .7em}
  .reasons li .symbol{width:2em;height:2em}
@@ -273,9 +278,6 @@ body{background:#f4f7fc}
  .reasons h3{font-size:1.1em}
  .trust{grid-template-columns:46% 1fr;padding-top:.45em}
  .trust h2{font-size:1.24em}
-}
-@media(min-width:500px) and (max-width:740px){
- .home .destination-card .view{background-size:calc(94100% / var(--w)) calc(167200% / var(--h));background-position:calc(100% * var(--x) / (941 - var(--w))) calc(100% * var(--y) / (1672 - var(--h)))}
 }
 @media(max-width:380px){
  .home .board,.home .facts{width:calc(100% - 18px)}
