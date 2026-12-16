@@ -1,6 +1,6 @@
 (() => {
   const root = new URL('../',document.currentScript.src);
-  const trigger = document.querySelector('.site-search');
+  const triggers = document.querySelectorAll('.site-search');
   const dialog = document.createElement('dialog');
   dialog.className = 'search-box';
   dialog.setAttribute('aria-labelledby','search-title');
@@ -28,5 +28,11 @@
   input.oninput=results;
   input.onkeydown=e=>{if(e.key==='Enter')nav.firstElementChild?.click()};
   dialog.querySelector('button').onclick=()=>dialog.close();
-  trigger.onclick=()=>{input.value='';results();dialog.showModal();input.focus()};
+  for (const trigger of triggers) trigger.addEventListener('click', () => {
+    if (trigger.closest('.mm')) document.getElementById('mmClose').click();
+    input.value = '';
+    results();
+    dialog.showModal();
+    input.focus();
+  });
 })();
