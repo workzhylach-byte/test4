@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/vizy.css?v=3">
 <link rel="stylesheet" href="../assets/site-header.css?v=3">
-<link rel="stylesheet" href="../assets/brand.css">
-<script src="../assets/search.js" defer></script>
+<link rel="stylesheet" href="../assets/brand.css?v=2">
+<script src="../assets/search.js?v=2" defer></script>
 <link rel="stylesheet" href="../assets/compact.css">
 </head>
 <body>
@@ -63,7 +63,7 @@
 <linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#f0a22a"/><stop offset="1" stop-color="#d97a10"/></linearGradient><linearGradient id="g-flame2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset="1" stop-color="#ffc64a"/></linearGradient><symbol id="flame" viewBox="0 0 40 50"><path fill="url(#g-flame)" d="M21.5 1.5c1.6 7.5-2.8 11-6.6 15.6C10.6 22.2 6 27 6 34.4 6 43 12.6 48.5 20.6 48.5S35 42.7 35 34.5c0-6.3-2.9-10.4-5.4-13.4.3 3.6-.8 6.4-3 7.8 1.6-9.2-1.5-20.6-5.1-27.4z"/><path fill="url(#g-flame2)" d="M20.3 23.5c.6 4-1.6 5.8-3.5 8-1.7 2-3.2 4-3.2 7 0 4.2 3.1 7.2 7 7.2s6.9-2.9 6.9-7c0-2.9-1.2-5-2.6-6.5 0 1.8-.6 3.1-1.8 3.8.5-4.6-.8-9.4-2.8-12.5z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle class="ic" cx="10.5" cy="10.5" r="7" stroke-width="2.2"/><path class="ic" d="M16 16l5.5 5.5" stroke-width="2.4"/></symbol><symbol id="fl-de" viewBox="0 0 60 40"><path d="M0 0h60v14H0z"/><path fill="#df040e" d="M0 14h60v13H0z"/><path fill="#fdcf07" d="M0 27h60v13H0z"/></symbol><symbol id="fl-il" viewBox="0 0 60 40"><rect width="60" height="40" fill="white"/><path fill="#1346b5" d="M0 4h60v5H0zM0 31h60v5H0z"/><path fill="none" stroke-width="1.6" stroke="#1346b5" d="M30 10l9 15H21zM30 30l9-15H21z"/></symbol><symbol id="fl-es" viewBox="0 0 60 40"><g clip-path="url(#fl-clip)"><rect width="60" height="40" fill="#aa151b"/><rect y="10" width="60" height="20" fill="#f1bf00"/><g transform="translate(17 20)"><rect x="-3.6" y="-4.5" width="7.2" height="8.6" rx="2.5" fill="#ad1519" stroke="#c8a24a" stroke-width=".6"/><rect x="-3.6" y="-4.5" width="3.6" height="4.3" fill="#c8b100"/><rect x="0" y="-.2" width="3.6" height="4.3" fill="#c8b100" opacity=".85"/><path d="M-3.8 -5.6h7.6l-.6-1.6h-6.4z" fill="#c8a24a"/><rect x="-6" y="-4" width="1.4" height="8" fill="#c8a24a"/><rect x="4.6" y="-4" width="1.4" height="8" fill="#c8a24a"/></g><rect width="60" height="40" fill="url(#fl-gloss)"/><rect x=".5" y=".5" width="59" height="39" rx="3" fill="none" stroke="rgba(0,0,0,.12)"/></g></symbol></defs></svg>
 <header class="header" id="header">
   <div class="container">
-    <a class="brand" href="../" aria-label="HOT VISA — на главную"><span class="hot-logo"><svg aria-hidden="true"><use href="#flame"/></svg>HOT VISA</span></a>
+    <a class="brand" href="../" aria-label="HOT VISA — на главную"><img class="logo-img" src="../assets/logo-dark.png" alt="Визовый центр HOT VISA" width="735" height="179"></a>
     <nav class="nav" id="nav">
       <a href="../vizy/" class="active" aria-current="page">Визы <svg><use href="#i-chev"/></svg></a>
       <a href="../#migration">ВНЖ и гражданство <svg><use href="#i-chev"/></svg></a>
@@ -81,7 +81,7 @@
     </div>
   </div>
 </header>
-<div class="mm" id="mm" aria-hidden="true" role="dialog" aria-label="Меню"><div class="mm-bg"></div><div class="mm-panel"><div class="mm-head"><a class="brand" href="../"><span class="hot-logo"><svg aria-hidden="true"><use href="#flame"/></svg>HOT VISA</span></a><button class="mm-close" id="mmClose" aria-label="Закрыть меню"><svg><use href="#i-close"/></svg></button></div><nav class="mm-nav"><ul>
+<div class="mm" id="mm" aria-hidden="true" role="dialog" aria-label="Меню"><div class="mm-bg"></div><div class="mm-panel"><div class="mm-head"><a class="brand" href="../"><img class="logo-img" src="../assets/logo-light.png" alt="Визовый центр HOT VISA" width="751" height="185"></a><button class="mm-close" id="mmClose" aria-label="Закрыть меню"><svg><use href="#i-close"/></svg></button></div><nav class="mm-nav"><button type="button" class="site-search"><svg aria-hidden="true"><use href="#i-search"/></svg>Поиск по сайту</button><ul>
   <li class="mm-item has-sub"><div class="mm-row"><a href="../vizy/" class="active" aria-current="page">Визы</a><button class="mm-tog" aria-label="Открыть: Визы" aria-expanded="false"><svg><use href="#i-chev"/></svg></button></div><div class="mm-sub"><ul><li><a href="../vizy/#catalog">Все визы</a></li><li><a href="../vizy/#avstraliya">Австралия</a></li><li><a href="../vizy/#kanada">Канада</a></li><li><a href="../vizy/#ssha">США</a></li><li><a href="../vizy/#angliya">Англия</a></li><li><a href="../vizy/#franciya">Франция</a></li><li><a href="../vizy/#italiya">Италия</a></li><li><a href="../vizy/#greciya">Греция</a></li><li><a href="../vizy/#yaponiya">Япония</a></li><li><a href="../vizy/#avstriya">Австрия</a></li><li><a href="../vizy/#shveytsariya">Швейцария</a></li></ul></div></li>
   <li class="mm-item has-sub"><div class="mm-row"><a href="../#migration">ВНЖ и гражданство</a><button class="mm-tog" aria-label="Открыть: ВНЖ и гражданство" aria-expanded="false"><svg><use href="#i-chev"/></svg></button></div><div class="mm-sub"><ul><li><a href="../#migration">Все программы</a></li></ul></div></li>
   <li class="mm-item"><div class="mm-row"><a href="../kontakty/#write">Иностранные карты</a></div></li>
