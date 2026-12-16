@@ -265,10 +265,12 @@ body{background:#f4f7fc}
  .journey li+li:before{display:none}
  .journey li .symbol{margin-top:0}
  .journey li b{align-self:center}
- .programs article{min-height:13em;padding:1.1em;gap:.8em}
- .programs h3{font-size:clamp(21px,6.1vw,26px)}
- .programs p{font-size:1.1em;line-height:1.34}
- .home .programs .sun{min-height:50px}
+ .programs{gap:1.1em}
+ .programs article{min-height:clamp(260px,70vw,300px);padding:clamp(16px,5vw,26px);gap:1em .85em}
+ .programs .flag-img{width:clamp(58px,17vw,80px);height:auto;aspect-ratio:3/2}
+ .programs h3{font-size:clamp(23px,7vw,32px);line-height:1.1}
+ .programs p{font-size:clamp(18px,4.95vw,22px);line-height:1.35;align-self:center}
+ .home .programs .sun{min-height:58px;font-size:clamp(19px,5.2vw,23px)}
  .company-details{grid-template-columns:1fr;padding:1.1em;gap:1em}
  .company-details dl{padding:0}
  .company-details dl+dl{border-left:0;border-top:1px solid #ecb354;padding-top:1em}
