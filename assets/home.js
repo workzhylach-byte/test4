@@ -25,6 +25,8 @@
   const cb = document.getElementById('cbForm');
   const title = document.getElementById('askHeading');
   const details = {
+    'Консультация':'Расскажите, чем мы можем помочь, и укажите удобное время для звонка.',
+    'Помощь в получении виз':'Напишите, куда и когда вы планируете поехать. Поможем с подбором визы и подготовкой заявления.',
     'Расчёт стоимости визы':'Укажите страну, цель поездки, даты и количество путешественников. Специалист уточнит стоимость оформления.',
     'Визы в Испанию':'Поможем подобрать тип визы для туризма, учёбы или работы и проверить документы перед подачей.',
     'ВНЖ Италии':'Обсудим переезд в Италию для учёбы, ведения бизнеса или воссоединения семьи. Расскажите, кто планирует переезд.',
@@ -39,19 +41,23 @@
     title.textContent=topic;
     document.getElementById('explain').textContent=details[topic] || 'Укажите удобное время для звонка и тему консультации.';
     form.question.value=phone?'Прошу перезвонить мне.':'';
-    form.phone.value=phone || cb.phone.value;
+    form.phone.value=phone || cb?.phone.value || "";
     form.phone.setCustomValidity('');
     dialog.showModal();
     form.question.focus();
   }
-  document.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => openRequest(b.dataset.topic));
+  document.querySelectorAll('[data-topic]').forEach(b => b.onclick = event => { event.preventDefault(); openRequest(b.dataset.topic); });
+  if(new URLSearchParams(location.search).get('service')==='consult'){
+    openRequest('Консультация');
+    history.replaceState(null,'',location.pathname + location.hash);
+  }
   if(new URLSearchParams(location.search).get('service')==='de') {
     details['Визы в Германию']='Укажите цели и сроки поездки. Поможем выбрать тип визы и подготовить документы.';
     openRequest('Визы в Германию');
     history.replaceState(null,'',location.pathname + location.hash);
   }
   dialog.querySelector('.dismiss').onclick = () => dialog.close();
-  for(const field of [form.phone,cb.phone]){
+  for(const field of [form.phone,cb?.phone].filter(Boolean)){
     field.oninput=()=>field.setCustomValidity('');
     field.addEventListener('change',()=>field.value=field.value.trim());
   }
@@ -60,7 +66,7 @@
     field.setCustomValidity(/^\+?[\d() .-]+$/.test(field.value) && digits.length>=7 && digits.length<=15 ? '' : 'Проверьте номер телефона');
     return field.reportValidity();
   }
-  cb.onsubmit = event => {
+  if(cb) cb.onsubmit = event => {
     event.preventDefault();
     if(valid(cb.phone)) openRequest('Обратный звонок',cb.phone.value);
   };
