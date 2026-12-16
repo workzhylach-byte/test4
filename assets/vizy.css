@@ -168,14 +168,10 @@ body { background: #f8fafc; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #e38914; outline-offset: 3px; }
 .intro { position: relative; isolation: isolate; color: white; background: #092548; }
-.intro::before, .photo::before {
-  content: ""; position: absolute; inset: 0;
-  background-image: url("destinations.jpg"); background-repeat: no-repeat;
-}
 .intro::before {
-  z-index: -1; background-size: 100% 550%;
-  background-image: linear-gradient(90deg,#071e40 0%,#082956e8 23%,#082956b5 35%,transparent 58%),url("destinations.jpg");
-  background-size: cover,100% 550%;
+  content: ""; position: absolute; inset: 0 0 0 34%; z-index: -1;
+  background: linear-gradient(90deg,#092548,transparent 24%),
+    url("visa-panorama.jpg") center top / cover no-repeat;
 }
 .intro .container { padding: 1.15rem 4vw 1.8rem; }
 .intro nav { color: #e1edff; font-size: .94rem; }
@@ -207,8 +203,11 @@ h2 { font-size: 2.1rem; color: var(--navy); }
 .destination:target { outline: 3px solid var(--gold); }
 .photo { overflow: hidden; position: relative; height: 8.1rem; }
 .photo::before {
-  inset: auto; top: 0; width: 100%; aspect-ratio: 1;
-  background-size: 201% auto; transform: translateY(calc(-1 * var(--row)));
+  /* Keep the entire square sprite inside its own box. Row offsets are
+     percentages of the card width, including rows below the midpoint. */
+  content: ""; position: absolute; left: 0; top: 0;
+  width: 100%; aspect-ratio: 1 / 2.01; margin-top: calc(-1 * var(--row));
+  background: url("destinations.jpg") left top / 201% auto no-repeat;
 }
 .destination:nth-child(even) .photo::before { background-position-x: 100%; }
 .destination:nth-child(n+7) .photo::before { top: -1.8rem; }
@@ -262,7 +261,10 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 1023px) {
   html { font-size: 15px; }
   .head-right .hicon { display: none; }
-  .intro::before { background-size: cover, auto 550%; background-position: center, 65% 0; opacity: .78; }
+  .intro::before {
+    left: 12%;
+    background-image: linear-gradient(90deg,#092548,#092548cf 28%,transparent 63%),url("visa-panorama.jpg");
+  }
   .intro p { text-shadow: 0 1px 4px #061936; }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .grid .destination { grid-column: auto; }
@@ -283,7 +285,10 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 660px) {
   :root { --pad: 1rem; }
   .grid, .fgrid, #consult { grid-template-columns: 1fr; }
-  .intro::before { background-image: linear-gradient(0deg,#07234b 0%,#07234bf2 49%,transparent 89%),url("destinations.jpg"); background-size: cover,auto 320%; background-position: center,right top; opacity: 1; }
+  .intro::before {
+    inset: 0 0 39%;
+    background-image: linear-gradient(0deg,#092548,transparent 50%,#09254866),url("visa-panorama.jpg");
+  }
   .intro .container { padding: 1rem var(--pad) 1.5rem; }
   .intro nav { text-shadow: 0 1px 3px #071f40; color: white; }
   h1 { margin-top: 6rem; font-size: 2.55rem; }
@@ -310,4 +315,17 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (min-width: 1440px) {
+  .intro .container { padding-inline: var(--pad); }
+  .intro::before {
+    width: calc(var(--page-width) * .66);
+    left: calc(50% - var(--page-width) * .16);
+    mask-image: linear-gradient(to right, black 85%, transparent);
+  }
+  .categories .strip, main > #consult {
+    max-width: calc(var(--page-width) - 2 * var(--pad));
+    margin-inline: auto;
+  }
 }

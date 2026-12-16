@@ -96,3 +96,103 @@
     width: min(212px, 56vw);
   }
 }
+/* Общая сетка страниц. Фон шапки, первого экрана и подвала остаётся на всю ширину. */
+:root {
+  --page-width: 1440px;
+}
+
+@media (min-width: 1024px) {
+  html { font-size: min(calc(100vw / 90), 16px); }
+}
+
+@media (min-width: 1440px) {
+  :root { --pad: 40px; }
+
+  .header .container,
+  .footer .container,
+  main > .section,
+  main > .container:not(.categories),
+  .hero-in,
+  .intro .container {
+    max-width: var(--page-width);
+    margin-inline: auto;
+  }
+
+  .section-panel > .container {
+    margin-inline: var(--pad);
+    padding-inline: 20px;
+  }
+
+  /* Размеры меню не должны расти за пределами сетки. */
+  .header .container { gap: 16px; }
+  .header .brand .logo-img { width: 226px; }
+  .header .nav a { font-size: 15.5px; padding-inline: 9px; }
+  .head-right { gap: 6px; }
+  .head-right .hicon { width: 32px; height: 32px; }
+  .head-right .hicon svg { width: 24px; height: 24px; }
+  .head-right .phone { font-size: 15px; padding-inline: 14px; }
+
+  .hero-img {
+    mask-image: linear-gradient(to right, black 78%, transparent);
+  }
+  .popular-destination .flag, .destination-name .flag, .program .program-name .flag { width: 49px; }
+  .popular-destination h3, .visa-destination h3, .program .program-name h3 { font-size: 21px; }
+  .destination-bottom b { font-size: 20px; }
+}
+
+/* Единая навигация и подвал */
+html { scroll-padding-top: 5.2rem; }
+.header .container, .footer .container { padding-inline: clamp(16px, 2.6vw, 40px); }
+.header .nav a[aria-current="page"]::after { transform: scaleX(1); }
+.mm .mm-msg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mm .mm-item:not(.open) .mm-sub { visibility: hidden; }
+.mm .mm-row a[aria-current="page"] { color: #975805; }
+.header .burger, .mm button { cursor: pointer; }
+.footer { padding-top: 1.8rem; margin-top: 2.4rem; }
+.footer .fgrid {
+  display: grid;
+  grid-template-columns: 1.13fr 1.28fr 1.28fr 1.2fr .93fr;
+  gap: 1.5rem;
+}
+.footer .fgrid > div { min-width: 0; grid-column: auto; }
+.footer .fh { font-size: 1.08rem; margin-bottom: .8rem; }
+.footer .fbrand .since { font-size: .88rem; }
+.footer .fbrand p, .footer .fl li, .footer .crow, .footer .hours div {
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.footer .fl li { margin-bottom: .35rem; }
+.footer .crow { overflow-wrap: anywhere; }
+.footer .crow.big { font-size: 1rem; }
+.footer .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem .3rem; }
+.footer .countries a {
+  flex-direction: row;
+  gap: .35rem;
+  font-size: .89rem;
+  line-height: 1.35;
+}
+.footer .countries svg {
+  flex: none;
+  width: 1.65rem;
+  height: 1.1rem;
+  background: white;
+  border-radius: .18rem;
+}
+.footer .more-c { justify-content: flex-start; margin-top: .85rem; font-size: .9rem; line-height: 1.4; }
+.footer .fbottom { font-size: .88rem; }
+@media (min-width: 1024px) {
+  .hero:not(.pg-hero) .hero-in { grid-template-columns: minmax(0, 49.5%) minmax(0, 1fr); }
+  .team .team-lead { flex-direction: column; align-items: flex-start; gap: .6rem; }
+}
+@media (max-width: 1023.98px) {
+  html { font-size: 16px; }
+  .footer .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer .fgrid > div:first-child { grid-column: 1 / -1; }
+  .footer .fbrand .logo .logo-img { max-width: 240px; }
+}
+@media (max-width: 660px) {
+  .footer .fgrid { grid-template-columns: minmax(0, 1fr); }
+  .header .container { padding-inline: 12px; gap: 4px; }
+  .header .head-right { gap: 2px; }
+  .header .brand .logo-img { width: min(212px, 55vw); }
+}
