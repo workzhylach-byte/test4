@@ -1,5 +1,9 @@
 (() => {
   const root = new URL('../',document.currentScript.src);
+  const residence = new URL('vnzh-i-grazhdanstvo/',root);
+  for (const link of document.querySelectorAll('.header a[href$="#migration"],.mm a[href$="#migration"]')) {
+    link.href = residence.href + (link.closest('.mm-sub') ? '#programs' : '');
+  }
   const triggers = document.querySelectorAll('.site-search');
   const dialog = document.createElement('dialog');
   dialog.className = 'search-box';
@@ -7,7 +11,10 @@
   dialog.innerHTML = '<button type="button" class="dismiss" aria-label="Закрыть">×</button><h2 id="search-title">Поиск по сайту</h2><input type="search" aria-label="Поиск" placeholder="Страна или услуга"><nav aria-label="Результаты поиска"></nav>';
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
-  const links = [['Популярные визовые направления','#popular-destinations'],['Испания — визы','#spain'],['Германия — визы','?service=de#callback'],['ВНЖ Италии, Испании и Франции','#migration'],['Гражданство Греции','#greece'],['Репатриация в Израиль','#israel'],['Наши услуги и иммиграция в США','#services'],['Заказать звонок','#callback']];
+  const links = [['Популярные визовые направления','#popular-destinations'],['Испания — визы','#spain'],['Германия — визы','?service=de#callback'],['ВНЖ Франции','#migration'],['Наши услуги и иммиграция в США','#services'],['Заказать звонок','#callback']];
+  for(const [title,id] of [['ВНЖ Испании','spain'],['ВНЖ Кипра','cyprus'],['ВНЖ Греции','greece'],['ВНЖ Италии','italy'],['Гражданство Греции','citizenship'],['Репатриация в Израиль','israel']]){
+    links.push([title,residence.href+'#'+id]);
+  }
   for (const a of document.querySelectorAll('.header .nav a,.mm-sub a')) {
     const name = a.textContent.trim();
     links.push([name,new URL(a.href).href]);
