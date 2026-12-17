@@ -84,3 +84,24 @@ body .search-box nav a:hover{color:#9d5200}
 }
 
 @media(max-width:365px){.footer .countries{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Первый экран включает шапку в её исходном состоянии. */
+@media(max-width:740px){
+ :root{--mobile-header:4.1rem;--mobile-screen:100vh}
+ @supports(height:100dvh){:root{--mobile-screen:100dvh}}
+ @media(max-width:660px){:root{--mobile-header:60px}}
+ .header:not(.scrolled) .container{height:var(--mobile-header)}
+ .home .welcome .intro-copy,.visa-page .v-hero,.pg-page .hero.pg-hero{
+   min-height:calc(var(--mobile-screen) - var(--mobile-header));
+ }
+ .home .welcome .intro-copy{
+   padding-block:var(--blend) max(var(--blend),env(safe-area-inset-bottom));
+   gap:clamp(0px,calc(5vh - 26px),24px)
+ }
+ .pg-page .hero.pg-hero{display:grid}
+ .pg-page .pg-hero .hero-text{justify-content:center}
+ .visa-page .v-hero .v-wrap{flex:.55 0 auto;gap:clamp(.85em,2.7vh,1.65em)}
+ .visa-page .v-hero .v-art{flex:1 0 clamp(100px,30vw,190px);aspect-ratio:auto}
+ .visa-page .v-hero .v-art img{position:absolute;inset:0}
+ .visa-page.reviews .v-hero .v-art img{object-position:69% 35%}
+}
