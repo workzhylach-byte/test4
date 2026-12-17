@@ -4,6 +4,7 @@
  --soft:0 2px 4px #1539681a,0 9px 22px #102f5612;
  --panel:linear-gradient(165deg,#fff 35%,#f3f7fd);
  --radius:clamp(15px,1.65vw,24px);
+ --blend:clamp(52px,4.5vw,86px);
  background:#e6f3ff;
  color:#0a1731;font:500 clamp(14px,1.4vw,20px)/1.2 Roboto,Arial,sans-serif;
  overflow:clip;letter-spacing:-.014em
@@ -18,11 +19,17 @@
 .visa-page :is(button,a,input,select,textarea):focus-visible{outline:3px solid #ed9400;outline-offset:3px}
 .visa-page :is([id],.v-tools,.v-group){scroll-margin-top:12px}
 .v-wrap{width:min(96%,1396px);margin:auto}
-.v-hero{position:relative;isolation:isolate;color:white;background:radial-gradient(ellipse at 36% 25%,#074879,#002955 42%,#001935 92%)}
+/* Панорама постепенно открывает акварель каталога. */
+.v-hero{
+ position:relative;isolation:isolate;z-index:1;color:white;
+ background:radial-gradient(ellipse at 36% 25%,#074879,#002955 42%,#001935 92%);
+ margin-bottom:calc(-1 * var(--blend));
+ mask-image:linear-gradient(to top,transparent,#0001 calc(var(--blend)*.16),#0005 calc(var(--blend)*.39),#000b calc(var(--blend)*.62),#000e calc(var(--blend)*.81),#000 var(--blend))
+}
 .v-art,.v-art img{clip-path:url(#visa-wave);height:100%}
 .v-art{position:absolute;inset:0 0 0 max(36.5%,50% - 215px);z-index:-1;overflow:hidden;background:linear-gradient(115deg,#f49d08 2%,#fff5ae 11%,#ffaf13 19%,#fff4ae 25%,#ffbe17 41%)}
 .v-art img{width:100%;margin-left:1.6%;object-fit:cover;object-position:48% 25%}
-.v-hero .v-wrap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.8em;padding:1.5em 0 1.65em 1.1em;min-height:clamp(270px,23.4vw,500px);text-shadow:0 2px 4px #0004}
+.v-hero .v-wrap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.8em;padding:1.5em 0 calc(var(--blend) + .4em) 1.1em;min-height:clamp(270px,23.4vw,500px);text-shadow:0 2px 4px #0004}
 .v-hero h1{color:white;font:var(--hero-weight) clamp(30px,3.65vw,53px)/1.04 var(--hero-face);letter-spacing:-.034em;text-shadow:0 3px 5px #0008}
 .v-hero h1 em{color:#ffd21b}
 .v-hero p{font:400 1.23em/1.15 Roboto,Arial,sans-serif;letter-spacing:-.02em}
@@ -42,7 +49,7 @@
 }
 .v-hero .v-gold{min-width:12em;font-size:1.47em;padding-block:.39em}
 .visa-page .v-gold svg,.v-dialog #request button svg{width:1.15em;height:1.15em}
-.v-content{padding:1.5em 0 2em;display:grid;gap:1.5em;position:relative;isolation:isolate;font-family:var(--board-face);letter-spacing:-.013em}
+.v-content{padding:calc(var(--blend) + .9em) 0 2em;display:grid;gap:1.5em;position:relative;isolation:isolate;font-family:var(--board-face);letter-spacing:-.013em}
 
 /* Карта и акварель на полях каталога */
 .v-content::before,.v-content::after{
@@ -224,7 +231,7 @@ body .visa-page+.footer{margin-top:0}
  .v-help .v-gold{padding-inline:.75em}
 }
 @media(max-width:740px){
- .visa-page{font-size:16px;--gap:10px}
+ .visa-page{font-size:16px;--gap:10px;--blend:clamp(38px,11vw,58px)}
  .v-wrap{width:calc(100% - 28px)}
  .v-hero{display:flex;flex-direction:column-reverse}
  .v-hero .v-wrap{min-height:0;padding:1.3em 0 .25em;gap:.92em;align-items:center;text-align:center}
@@ -237,7 +244,7 @@ body .visa-page+.footer{margin-top:0}
  .v-hero .v-gold{width:min(100%,345px);font-size:1.28em}
  .v-art{position:relative;inset:auto;width:100%;aspect-ratio:2.38;height:auto;clip-path:none;background:none;mask-image:linear-gradient(transparent,#000 30%)}
  .v-art img{clip-path:none;margin:0;object-position:75% 25%}
- .v-content{padding-block:1.4em;gap:1.4em}
+ .v-content{padding-block:calc(var(--blend) + .85em) 1.4em;gap:1.4em}
  #v-title{font-size:clamp(21px,5.9vw,29px);gap:.35em}
  #v-title:before,#v-title:after{background:linear-gradient(90deg,transparent,#e59810);height:2px}
  .v-content::before{
