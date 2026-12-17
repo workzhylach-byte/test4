@@ -468,6 +468,36 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
  .design-picker button[aria-pressed]::before{display:none}
  .design-picker button:last-child{width:26px}
 }
+/* Destinations between the citizenship banner and the visa steps. */
+.route-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
+.route-card{position:relative;display:block;overflow:hidden;color:inherit;text-decoration:none;--badge:3em;--inset:var(--unit)}
+.route-picture{display:block;aspect-ratio:2.02;background:url(visa-regions.jpg) 50% 0 / auto 302% no-repeat}
+.route-card:nth-child(2) .route-picture{background-position:66% 49.9%}
+.route-card:nth-child(3) .route-picture{background-position:50% 100%}
+.route-badge{display:block;position:relative;margin:calc(var(--badge) * -.5) 0 0 var(--inset);width:var(--badge);height:var(--badge);overflow:hidden;border-radius:50%;border:2px solid white;box-shadow:0 2px 5px #0c23432b}
+.route-card h3{padding:.28em 2.4em .7em var(--inset);font-size:1.37em;line-height:1.1}
+.route-card br{display:none}
+.route-go{position:absolute;bottom:.78em;right:.84em;display:grid;place-items:center;width:2em;aspect-ratio:1;border-radius:50%;background:linear-gradient(#fffaaf,#ffdf3b 36%,#ffbf00);border:1px solid #f5c022;color:#080e1e;box-shadow:0 2px 4px #70500b30}
+.route-go svg{width:56%;transition:transform .2s}
+@media(hover:hover){
+ .route-card:hover{box-shadow:0 0 0 1px #efb537,var(--shadow)}
+ .route-card:hover .route-go svg{transform:translateX(10%)}
+}
+@media(max-width:1050px){
+ .route-card h3{font-size:1.22em}
+}
+@media(max-width:740px){
+ .home #visa-directions .rule{font-size:clamp(17px,5.14vw,26px);gap:.35em;letter-spacing:-.04em;text-align:center}
+ .home #visa-directions .rule:before,.home #visa-directions .rule:after{display:block;background:#f5b91b;height:2px}
+ .route-list{gap:clamp(6px,2vw,12px)}
+ .home .route-card{--badge:clamp(28px,8.4vw,45px);--inset:clamp(6px,2vw,14px);border-radius:clamp(11px,3vw,18px)}
+ .route-picture{aspect-ratio:1.5}
+ .route-badge{border-width:1.5px}
+ .route-card br{display:inline}
+ .home .route-card h3{padding:.22em 0 .8em var(--inset);font-size:clamp(13px,3.7vw,23px);line-height:1.12}
+ .home .route-card:nth-child(2) h3{font-family:"Roboto Condensed",Roboto,Arial,sans-serif;letter-spacing:-.02em}
+ .route-go{width:clamp(20px,5.95vw,34px);bottom:clamp(5px,1.35vw,10px);right:var(--inset)}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
