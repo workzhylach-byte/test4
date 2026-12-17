@@ -1,5 +1,9 @@
 (() => {
   const root = new URL('../',document.currentScript.src);
+  const reviews = new URL('otzyvy/',root);
+  for (const link of document.querySelectorAll('.header a[href$="#reviews"],.mm a[href$="#reviews"],.rt-btn[href="/otzyvy/"]')) {
+    link.href = reviews.href;
+  }
   const residence = new URL('vnzh-i-grazhdanstvo/',root);
   for (const link of document.querySelectorAll('.header a[href$="#migration"],.mm a[href$="#migration"]')) {
     link.href = residence.href + (link.closest('.mm-sub') ? '#programs' : '');
