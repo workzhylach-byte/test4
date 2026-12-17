@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120">
+  <defs>
+    <linearGradient id="fabric" x2="1" y2=".45">
+      <stop stop-color="#f8eee0"/><stop offset=".18" stop-color="#fffdf8"/>
+      <stop offset=".53" stop-color="#fff8eb"/><stop offset=".82" stop-color="#edcc98"/>
+      <stop offset=".87" stop-color="#fffcf4"/><stop offset="1" stop-color="#eac694"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".8" y2="1">
+      <stop stop-color="#bc7923"/><stop offset=".25" stop-color="#ffe2a1"/>
+      <stop offset=".48" stop-color="#d49538"/><stop offset=".68" stop-color="#fff8de"/>
+      <stop offset="1" stop-color="#c88a2f"/>
+    </linearGradient>
+    <path id="curve" d="M-180 170C230 222 26 774 581 882"/>
+    <g id="pleats" fill="none" stroke="url(#edge)" stroke-width="1">
+      <use href="#curve"/><use href="#curve" x="6" y="-7"/>
+      <use href="#curve" x="12" y="-14"/><use href="#curve" x="18" y="-21"/>
+    </g>
+    <g id="fold">
+      <path d="M-50 30C170 560 262 84 757 482C157 209 372 786 -50 1070Z" fill="url(#fabric)" opacity=".42"/>
+      <path d="M-50 116C280 355 16 920 920 922C95 1064 47 567 -50 751Z" fill="url(#fabric)" opacity=".85"/>
+      <path d="M-50 1057C318 924 -49 472 512 269C104 495 354 908 -50 1057Z" fill="url(#fabric)" opacity=".8"/>
+      <path d="M-50 1057C310 898 -49 472 512 269M-50 116C280 355 16 920 920 922" fill="none" stroke="url(#edge)" stroke-width="2"/>
+      <use href="#pleats" opacity=".8"/><use href="#pleats" x="24" y="-28" opacity=".5"/>
+      <use href="#pleats" x="48" y="-56" opacity=".25"/>
+    </g>
+  </defs>
+  <use href="#fold"/><use href="#fold" transform="translate(1600 1120) rotate(180)"/>
+</svg>

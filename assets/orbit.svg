@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120">
+  <defs>
+    <pattern id="stars" width="351" height="269" patternUnits="userSpaceOnUse" fill="#dbedff">
+      <circle cx="181" cy="164" r="1.6"/><circle cx="67" cy="32" r="1"/>
+      <circle cx="90" cy="202" r="1.3"/><circle cx="318" cy="139" r=".8"/>
+      <circle cx="244" cy="49" r="1.2"/><circle cx="37" cy="98" r=".7"/>
+      <circle cx="138" cy="95" r=".8"/><circle cx="272" cy="224" r="1"/>
+    </pattern>
+    <radialGradient id="blue" cx=".23" cy=".52" r=".8">
+      <stop stop-color="#062648" stop-opacity=".1"/><stop offset=".83" stop-color="#2b85c2" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#77cbff" stop-opacity=".52"/>
+    </radialGradient>
+    <g id="orb" stroke="#87c5ef" fill="none" stroke-width="1.1">
+      <circle r="290" fill="url(#blue)"/>
+      <g opacity=".54">
+        <ellipse rx="282" ry="290"/><ellipse rx="259" ry="290"/><ellipse rx="216" ry="290"/>
+        <ellipse rx="152" ry="290"/><ellipse rx="78" ry="290"/>
+        <path d="M0-290V290M-290 0H290M-279-79H279M-279 79H279M-249-148H249M-249 148H249M-206-204H206M-206 204H206M-146-250H146M-146 250H146M-74-280H74M-74 280H74"/>
+      </g>
+      <circle r="310" stroke-dasharray="1 9" stroke-width="3"/>
+      <circle r="339" stroke-opacity=".35"/>
+      <g stroke="#ffce72" transform="rotate(-20)">
+        <ellipse rx="468" ry="78" stroke-width="1.5"/>
+        <circle cx="351" cy="-52" r="6" fill="#ffe5ab"/>
+        <circle cx="351" cy="-52" r="13"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#stars)" opacity=".65" d="M0 0H1600V1120H0Z"/>
+  <use href="#orb" transform="translate(-65 332) rotate(-23)"/>
+  <use href="#orb" transform="translate(1640 742) rotate(153) scale(1.05)"/>
+</svg>

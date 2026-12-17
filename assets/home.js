@@ -1,3 +1,47 @@
+// Ссылки для сравнения фонов. Обычная главная открывается без панели.
+(() => {
+  const designs = [
+    ['atlas', 'Атлас', '#a8d7f8'],
+    ['silk', 'Шёлк', '#ffdda3'],
+    ['orbit', 'Орбита', '#0c3460']
+  ];
+  const url = new URL(location.href);
+  const initial = url.searchParams.get('design');
+  if (!designs.some(([key]) => key === initial)) return;
+  const picker = document.createElement('div');
+  picker.className = 'design-picker';
+  picker.setAttribute('role', 'group');
+  picker.setAttribute('aria-label', 'Варианты фона');
+  function choose(key) {
+    document.body.dataset.design = key;
+    for (const button of picker.querySelectorAll('[data-key]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.key === key));
+    }
+  }
+  for (const [key, name, color] of designs) {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.dataset.key = key;
+    option.textContent = name;
+    option.style.setProperty('--swatch', color);
+    option.onclick = () => {
+      choose(key);
+      const current = new URL(location.href);
+      current.searchParams.set('design', key);
+      history.replaceState(history.state, '', current);
+    };
+    picker.append(option);
+  }
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '×';
+  close.setAttribute('aria-label', 'Скрыть панель сравнения');
+  close.onclick = () => picker.remove();
+  picker.append(close);
+  choose(initial);
+  document.body.append(picker);
+})();
+
 (() => {
   const track = document.getElementById('track');
   const move = direction => {
