@@ -93,7 +93,9 @@
   const names = {gb:'Англия Британия UK England',us:'Америка Соединенные Штаты USA',ae:'Эмираты Дубай Дубаи Абу-Даби',kr:'Корея Сеул',nl:'Голландия',za:'Южная Африка',th:'Тайланд',cn:'КНР',fr:'Париж',es:'Барселона Мадрид',it:'Рим Милан',jp:'Токио'};
   const normalize = s => s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]/g,'');
   const expanded = new Set();
-  let region = 0, country = null, type = types[0];
+  const initialRegion = new URLSearchParams(location.search).get("region");
+  let region = Math.max(0, ["europe", "english", "asia"].indexOf(initialRegion));
+  let country = null, type = types[0];
   const groupOf = button => Number(button.closest('.v-group').dataset.group);
   const label = button => button.querySelector('span').textContent;
   const titles = groups.map(g => g.querySelector('.v-more span').textContent);
