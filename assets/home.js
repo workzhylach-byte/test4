@@ -45,11 +45,55 @@
 
 (() => {
   const track = document.getElementById('track');
-  const move = direction => {
-    if (direction > 0) track.append(track.firstElementChild);
-    else track.prepend(track.lastElementChild);
-    describe();
-  };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let slide = null, pending = 0;
+  function move(direction) {
+    if (slide) {
+      pending = (pending + direction) % (track.childElementCount - 1);
+      return;
+    }
+    const cards = [...track.children];
+    if (cards.length < 2) return;
+    const forward = direction > 0;
+    const rotate = () => {
+      if (forward) track.append(cards[0]);
+      else track.prepend(cards[cards.length - 1]);
+      describe();
+    };
+    if (reducedMotion.matches || !track.animate) return rotate();
+
+    // Временная карточка замыкает ленту, когда на экране видны все отзывы.
+    const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    const visible = Math.round(track.clientWidth / step);
+    const copy = (forward ? cards[0] : cards[cards.length - 1]).cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    if (forward) track.append(copy);
+    else track.prepend(copy);
+    const incoming = forward ? track.children[visible] : copy;
+    const timing = {duration: 520, easing: 'cubic-bezier(.22,.75,.22,1)', fill: 'both'};
+    const offset = 'translateX(' + -step + 'px)';
+    slide = track.animate([
+      {transform: forward ? 'none' : offset},
+      {transform: forward ? offset : 'none'}
+    ], timing);
+    const reveal = incoming.animate([
+      {opacity: .3, transform: 'perspective(800px) rotateY(' + direction * -13 + 'deg) scale(.93)'},
+      {opacity: 1, transform: 'none'}
+    ], timing);
+    slide.onfinish = slide.oncancel = () => {
+      slide.oncancel = null;
+      slide.cancel();
+      reveal.cancel();
+      copy.remove();
+      rotate();
+      slide = null;
+      if (pending) {
+        const next = Math.sign(pending);
+        pending -= next;
+        move(next);
+      }
+    };
+  }
   function describe() {
     for (const card of track.children)
       card.setAttribute('aria-hidden', card.offsetLeft - track.firstElementChild.offsetLeft >= track.clientWidth);
@@ -57,12 +101,15 @@
   document.getElementById('next').onclick = () => move(1);
   document.getElementById('prev').onclick = () => move(-1);
   let start;
-  track.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
+  track.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+  track.addEventListener('touchcancel', () => { start = null; });
   track.addEventListener('touchend', e => {
+    if (!start) return;
     const end = e.changedTouches[0], x = start.clientX - end.clientX;
     if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(start.clientY - end.clientY)) move(Math.sign(x));
-  });
-  addEventListener('resize',describe);
+    start = null;
+  }, {passive:true});
+  addEventListener('resize', () => slide ? slide.finish() : describe());
   describe();
 
   const dialog = document.querySelector('.ask');
