@@ -389,6 +389,42 @@ body .home+.footer{margin-top:0}
  .board::before{background-size:165% auto;background-position:15% 0;mask-image:none;opacity:calc(var(--opacity)*.42)}
  [data-design="silk"] .board::before{opacity:.68}
 }
+/* Акварель. Пейзажи привязаны к разделам даже при переносе карточек. */
+body[data-design="watercolor"]{--paper:#e4effa}
+[data-design="watercolor"] .home{
+ --paper:#edf6ff;--dark:#102a47;
+ --wash:radial-gradient(ellipse 75% 9% at 0% 19%,#ffe4b98c,transparent),
+        radial-gradient(ellipse 65% 12% at 98% 43%,#ffd89970,transparent),
+        radial-gradient(ellipse 84% 14% at 0% 60%,#c2e0ffab,transparent),
+        linear-gradient(#dceeff 12%,#f2f8ff 24%,#fff5e3 37%,#fff8ed 44%,#e0efff 56%,#f3f9ff 66%,#fff2dc 76%,#fff8ef 84%,#e4effa);
+ --shadow:0 2px 4px #16324c0d,0 .4em 1.2em #375c801a
+}
+[data-design="watercolor"] .board::before{content:none}
+[data-design="watercolor"] .home .cardlet:not(:hover){background:#fffffff7;border-color:#fff}
+[data-design="watercolor"] :is(#popular-destinations,#services){position:relative}
+[data-design="watercolor"] #popular-destinations{--scene:url("wash-santorini.jpg")}
+[data-design="watercolor"] #services{--scene:url("wash-como.jpg")}
+[data-design="watercolor"] :is(#popular-destinations,#services)::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ top:0;left:50%;transform:translateX(-50%);width:100vw;aspect-ratio:3;
+ background:var(--scene) center / cover no-repeat;opacity:.85;
+ mask-image:linear-gradient(transparent,#000 20%,#000 76%,transparent),
+            linear-gradient(90deg,#000 5%,#0004 24%,#0002 50%,#0004 76%,#000 95%);
+ mask-composite:intersect
+}
+[data-design="watercolor"] #services::before{top:50%;transform:translate(-50%,-46%)}
+@media(max-width:1550px){
+ [data-design="watercolor"] #popular-destinations::before{top:-4vw}
+ [data-design="watercolor"] :is(#popular-destinations,#services)::before{opacity:.63}
+}
+@media(max-width:740px){
+ [data-design="watercolor"] :is(#popular-destinations,#services)::before{
+  top:0;transform:translate(-50%,-22%);opacity:.73;
+  mask-image:linear-gradient(transparent,#000 25%,#000 70%,transparent),
+             linear-gradient(90deg,#0002,#0001 63%,#000 94%)
+ }
+ [data-design="watercolor"] #services::before{transform:translate(-50%,-40%)}
+}
 /* Переключатель доступен только в режиме сравнения. */
 body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(max-width:480px){
@@ -410,6 +446,12 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
 .design-picker button[aria-pressed=true]{color:#10203a;background:white}
 .design-picker button:last-child{padding:0;width:34px;font-size:22px;font-weight:400}
 .design-picker button:focus-visible{outline:2px solid #ffc550}
+@media(max-width:450px){
+ .design-picker{gap:1px;padding:4px}
+ .design-picker button{font-size:clamp(12px,3.55vw,14px);padding-inline:clamp(5px,1.9vw,9px)}
+ .design-picker button[aria-pressed]::before{display:none}
+ .design-picker button:last-child{width:26px}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}

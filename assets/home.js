@@ -3,7 +3,8 @@
   const designs = [
     ['atlas', 'Атлас', '#a8d7f8'],
     ['silk', 'Шёлк', '#ffdda3'],
-    ['orbit', 'Орбита', '#0c3460']
+    ['orbit', 'Орбита', '#0c3460'],
+    ['watercolor', 'Акварель', 'linear-gradient(145deg,#8fc2f3,#fff2cb 70%)']
   ];
   const url = new URL(location.href);
   const initial = url.searchParams.get('design');
