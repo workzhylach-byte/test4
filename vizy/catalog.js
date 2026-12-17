@@ -97,9 +97,41 @@
   const groupOf = button => Number(button.closest('.v-group').dataset.group);
   const label = button => button.querySelector('span').textContent;
   const titles = groups.map(g => g.querySelector('.v-more span').textContent);
-  const scroll = node => node.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const scroll = node => node.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
+  const catalog = page.querySelector('#catalog');
+  const typeBar = type.parentElement;
+  const slider = document.createElement('i');
+  slider.className = 'v-slider';
+  slider.setAttribute('aria-hidden','true');
+  typeBar.append(slider);
+  const ease = 'cubic-bezier(.22,.85,.26,1)';
+  function reveal(node, delay = 0) {
+    if (!motion.matches) {
+      node.animate([{opacity:.56,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:290,delay,easing:ease,fill:'backwards'});
+    }
+  }
+  function placeSlider(move = false) {
+    const x = type.offsetLeft, y = type.offsetTop;
+    const old = slider.getBoundingClientRect();
+    slider.getAnimations().forEach(a => a.cancel());
+    Object.assign(slider.style, {left:x+'px',top:y+'px',width:type.offsetWidth+'px',height:type.offsetHeight+'px'});
+    if (!move || motion.matches) return;
+    const next = slider.getBoundingClientRect();
+    const dx = old.left - next.left, dy = old.top - next.top;
+    slider.animate(dy === 0
+      ? [{transform:'translateX('+dx+'px)'},{transform:'translateX(0)'}]
+      : [{opacity:.35,transform:'scale(.91)'},{opacity:1,transform:'scale(1)'}],
+      {duration:300,easing:ease});
+  }
+  new ResizeObserver(() => placeSlider()).observe(typeBar);
+  motion.addEventListener('change', () => placeSlider());
 
+  const transitions = new Map();
   function render() {
+    transitions.forEach(animation => animation.cancel());
+    transitions.clear();
     const q = normalize(search.value);
     clear.hidden = !search.value;
     const matches = new Set(countries.filter(b => [label(b), b.dataset.code, names[b.dataset.code] || ''].some(x => normalize(x).includes(q))));
@@ -116,11 +148,13 @@
       more.setAttribute('aria-expanded',open);
       more.querySelector('span').textContent = open ? 'Свернуть список' : titles[i];
       buttons.forEach((b,j) => {
+        b.inert = false;
         b.hidden = q ? !matches.has(b) : !open && j >= 8;
         b.setAttribute('aria-pressed',b === country);
       });
     });
     types.forEach(b => b.setAttribute('aria-pressed',b === type));
+    catalog.classList.toggle('has-country',Boolean(country));
     result.hidden = !country;
     if (country) {
       result.querySelector('strong').textContent = label(country);
@@ -129,23 +163,41 @@
   }
 
   regions.forEach((button,i) => button.onclick = () => {
-    if (region !== i) country = null;
+    const changed = region !== i;
+    if (changed) country = null;
     region = i;
     search.value = '';
     render();
-    if (mobile.matches) scroll(page.querySelector('.v-tools'));
+    if (changed) reveal(groups[i]);
+    if (mobile.matches && groups[i].getBoundingClientRect().bottom > innerHeight) scroll(page.querySelector('.v-tools'));
   });
   groups.forEach((group,i) => {
     group.querySelector('.v-more').onclick = () => {
+      const grid = group.querySelector('.v-choices');
+      const start = grid.getBoundingClientRect().height;
       if (expanded.has(i)) {
         expanded.delete(i);
-        if (country && groupOf(country) === i && [...group.querySelectorAll('[data-code]')].indexOf(country) >= 8) country = null;
-        if (group.getBoundingClientRect().top < 0) scroll(group);
       } else expanded.add(i);
       render();
+      const end = grid.getBoundingClientRect().height;
+      if (!motion.matches) {
+        const extra = [...grid.children].slice(8);
+        const opening = expanded.has(i);
+        if (opening) extra.forEach((b,k) => reveal(b,30*Math.floor(k/4)));
+        else extra.forEach(b => { b.hidden = false; b.inert = true; });
+        const animation = grid.animate([{height:start+'px'},{height:end+'px'}],{duration:360,easing:ease});
+        transitions.set(grid,animation);
+        animation.onfinish = () => {
+          if (transitions.get(grid) !== animation) return;
+          transitions.delete(grid);
+          if (!opening) extra.forEach(b => { b.hidden = true; b.inert = false; });
+        };
+      }
+      if (!expanded.has(i) && group.getBoundingClientRect().top < header.offsetHeight) scroll(group);
     };
   });
   function selectCountry(button, navigate) {
+    const first = !country;
     country = button;
     region = groupOf(button);
     search.value = '';
@@ -153,18 +205,28 @@
     render();
     if (navigate) {
       const box = result.getBoundingClientRect();
-      if (box.bottom > innerHeight || mobile.matches) scroll(page.querySelector('.v-types'));
+      if (box.bottom > innerHeight - 12) result.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
+      if (first) {
+        reveal(page.querySelector('#types-title'));
+        types.forEach((b,i) => reveal(b.querySelector('svg'),22*i));
+      }
+      reveal(result,first ? 135 : 0);
     }
   }
   countries.forEach(b => b.onclick = () => selectCountry(b,true));
   types.forEach(b => b.onclick = () => {
+    const changed = type !== b;
+    const opening = result.hidden;
     type = b;
     render();
+    if (changed) placeSlider(true);
     if (!country) {
       result.hidden = false;
       result.querySelector('strong').textContent = label(type);
       result.querySelector('span').textContent = 'Выберите страну в шаге 1 или обратитесь за консультацией.';
-    } else if (result.getBoundingClientRect().bottom > innerHeight) scroll(page.querySelector('.v-types'));
+    }
+    if (opening || changed) reveal(opening ? result : result.firstElementChild);
+    if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
   });
   search.oninput = () => { country = null; render(); };
   search.onkeydown = e => {

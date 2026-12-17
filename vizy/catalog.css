@@ -4,7 +4,7 @@
  --soft:0 2px 4px #1539681a,0 9px 22px #102f5612;
  --panel:linear-gradient(165deg,#fff 35%,#f3f7fd);
  --radius:clamp(15px,1.65vw,24px);
- background:linear-gradient(180deg,#daeaff 0%,#eff7ff 25%,#fff7eb 47%,#ecf5ff 74%,#f8fbff);
+ background:#e6f3ff;
  color:#0a1731;font:500 clamp(14px,1.4vw,20px)/1.2 "Roboto Condensed",Roboto,Arial,sans-serif;
  overflow:clip;letter-spacing:-.014em
 }
@@ -43,12 +43,32 @@
 .v-hero .v-gold{min-width:12em;font-size:1.47em;padding-block:.39em}
 .visa-page .v-gold svg,.v-dialog #request button svg{width:1.15em;height:1.15em}
 .v-content{padding:1.5em 0 2em;display:grid;gap:1.5em;position:relative;isolation:isolate}
-.v-content::before,.v-content::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:100vw;aspect-ratio:3;left:50%;transform:translateX(-50%);background:center/cover no-repeat;opacity:.62;mask-image:linear-gradient(transparent,#000 23%,#000 70%,transparent)}
-.v-content::before{top:0;background-image:url(../assets/wash-santorini.jpg)}
-.v-content::after{bottom:0;background-image:url(../assets/wash-como.jpg)}
+
+/* Карта и акварель на полях каталога */
+.v-content::before,.v-content::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%)
+}
+.v-content::before{
+ background:
+  linear-gradient(90deg,transparent,#f9fcffeb 28% 72%,transparent),
+  linear-gradient(transparent 70%,#eef4f7 100%) center top / 100% 33.34vw no-repeat,
+  linear-gradient(to top,transparent 68%,#eef4f7 100%) center bottom / 100% 33.34vw no-repeat,
+  url(../assets/wash-santorini.jpg) center top / 100% auto no-repeat,
+  url(../assets/wash-como.jpg) center bottom / 100% auto no-repeat,
+  #eef4f7;
+ opacity:.8
+}
+.v-content::after{
+ background:url(../assets/atlas.svg) center top / 100% auto repeat-y;
+ mask-image:linear-gradient(90deg,#000,#0009 17%,#0001 40% 60%,#0009 83%,#000);
+ opacity:.78
+}
 #catalog{min-width:0}
 #v-title{display:flex;align-items:center;justify-content:center;gap:.65em;font-size:1.96em;text-align:center}
-#v-title:before,#v-title:after{content:"";height:2px;flex:1;max-width:6.8em;background:linear-gradient(90deg,transparent,#f0a118)}
+#v-title:before,#v-title:after{
+ content:"";height:1.35em;flex:1;max-width:9em;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 48'%3E%3Cpath d='M6 31 Q57 -4 113 24 T257 25' fill='none' stroke='%23ce8e25' stroke-width='2' stroke-dasharray='6 6'/%3E%3Ccircle cx='6' cy='31' r='4' fill='%23e9a11b'/%3E%3Cpath transform='translate(279 19) rotate(-19) scale(.85)' d='M24 0Q23-3 15-3H6L-7-21H-11L-5-3-16-2-22-9H-24L-21 0-24 9H-22L-16 2-5 3-11 21H-7L6 3H15Q23 3 24 0' fill='%23eb990c'/%3E%3C/svg%3E") center right/contain no-repeat
+}
 #v-title:after{transform:scaleX(-1)}
 .v-regions,.v-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
 .v-regions{margin-top:1.28em}
@@ -69,7 +89,15 @@
 .v-region[aria-pressed=true] i{display:grid}
 .visa-page .v-region[aria-pressed=true]{outline:3px solid #ffbf05;outline-offset:-3px;box-shadow:0 0 0 1px #ffbf05,0 5px 12px #80510735}
 .v-tools{display:grid;grid-template-columns:1.05fr 1fr;gap:1em;align-items:center;margin:1.45em 0 1em}
-.v-tools h2,.v-types h2{display:flex;align-items:center;gap:.45em}
+.v-tools h2,.v-types h2{display:flex;align-items:center;gap:.52em}
+.v-tools h2:after,.v-types h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c89a42ad,transparent)}
+.v-tools h2 b,.v-types h2 b{position:relative;isolation:isolate;font-size:.92em}
+.v-tools h2 b:before,.v-types h2 b:before{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #efa900;opacity:0;transform:scale(.78)}
+#catalog:not(.has-country) #countries b:before,.has-country #types-title b:before{opacity:1;transform:scale(1)}
+.has-country #countries b:after{content:"";position:absolute;width:.68em;height:.34em;border:solid #fff;border-width:0 0 .115em .115em;transform:translateY(-.06em) rotate(-45deg)}
+#catalog.has-country #countries b{color:transparent;background:#084680;box-shadow:0 2px 5px #052b4b35}
+#catalog:not(.has-country) #types-title b{background:#fff;border:1px solid #94b2cf;box-shadow:0 2px 4px #21486712;color:#204c79}
+.v-tools,.v-types{padding-inline:4px}
 .v-tools b,.v-types b,.v-process li b{flex:none;display:grid;place-items:center;width:1.55em;height:1.55em;color:#0a1225;background:linear-gradient(160deg,#fff582,#ffce00 44%,#fa9403);border-radius:50%;font-weight:900;box-shadow:inset 0 -1px 1px #c0800d,0 2px 4px #a06b071c}
 .v-find{display:flex;gap:.65em;align-items:center;background:#fff;border:1px solid #8baed8;border-radius:40px;padding:0 .85em;box-shadow:0 3px 7px #29497220;min-height:max(44px,2.8em)}
 .v-find input{min-width:0;flex:1;height:2.65em;outline:0!important;border:none;background:transparent}
@@ -92,19 +120,29 @@
 .v-choices [data-code=li] span{font-size:.91em;letter-spacing:-.025em}
 .v-choices [data-code=gb] span{font-size:.84em;letter-spacing:-.042em}
 .v-choices .v-flag{width:3.04em;height:2.28em;background:white;border-radius:.5em;box-shadow:0 3px 5px #061a3b40,0 0 0 1px #09254b0d;overflow:hidden}
-.v-choices button[aria-pressed=true]{background:#fff1b4;box-shadow:inset 0 0 0 2px #ffbd05}
+.v-choices button[aria-pressed=true]{background-color:#fff1b4;box-shadow:inset 0 0 0 2px #ffbd05}
+.v-choices button[aria-pressed=true] .v-flag{transform:translateY(-2px) scale(1.08)}
+.v-choices button[aria-pressed=true]:after{content:"✓";position:absolute;top:.32em;right:9%;color:#12284b;background:#ffd028;border-radius:50%;width:1.25em;line-height:1.25;box-shadow:0 1px 4px #2a3c6a26}
+.v-group,.v-choices{overflow-anchor:none}
+.v-choices{align-content:start;overflow:hidden}
+.v-types button span{text-wrap:balance}
 .visa-page .v-more{display:flex;align-items:center;justify-content:center;gap:.65em;width:86%;margin:.58em auto 0;min-height:max(34px,2.1em);border:1px solid #769ed1;background:white;border-radius:3em;color:#102747;font-weight:700;box-shadow:0 2px 4px #18355e15;font-size:.96em}
 .v-more svg{width:1em;height:1em}
 .v-more[aria-expanded=true] svg{transform:rotate(180deg)}
 .v-empty{text-align:center;padding:1.5em;background:#fff;border-radius:1em}
 .v-empty button{color:#174f92;text-decoration:underline}
-.v-types{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1em;margin-top:1.4em}
-.v-types>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.55em}
-.v-types button{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:.35em;line-height:1.02;background:var(--panel);border:1px solid #b6cbe3;border-radius:.92em;padding:.62em .25em;box-shadow:0 3px 6px #18355e15;font-size:.92em;font-weight:700}
+.v-types{display:grid;grid-template-columns:1fr;align-items:center;gap:1em;margin-top:1.65em}
+.v-types>div{display:grid;position:relative;isolation:isolate;grid-template-columns:repeat(8,minmax(0,1fr));gap:.55em}
+.v-types button{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:.35em;line-height:1.02;border:1px solid transparent;border-radius:.92em;padding:.62em .25em;font-size:.92em;font-weight:700}
+.v-types button:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--panel);border:1px solid #b6cbe3;box-shadow:0 3px 6px #18355e15;z-index:-2}
+.v-types button[aria-pressed=true]:before{opacity:0}
 .v-types button svg{width:2.1em;height:2.1em}
-.v-types button[aria-pressed=true]{background:linear-gradient(#fff6c0,#ffdc32);border-color:#ffbe00;box-shadow:0 2px 8px #ad680733}
+.v-types button[aria-pressed=true]{background:transparent;border-color:transparent;box-shadow:none}
+.v-slider{position:absolute;z-index:-1;pointer-events:none;border-radius:.85em;
+ background:linear-gradient(160deg,#fff9cf,#ffdb38 80%);border:1px solid #f7b300;
+ box-shadow:inset 0 2px 2px #fff9,0 4px 10px #ad680733}
 .v-types button[aria-pressed=true]:after{content:"✓";position:absolute;right:0;top:-.2em;background:#ffd300;box-shadow:0 2px 5px #79531555;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;font-weight:900}
-.v-selection{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.8em 1.2em;margin-top:1em;background:#fff;border:1px solid #ccd9ed;border-radius:var(--radius);box-shadow:var(--soft)}
+.v-selection{scroll-margin-bottom:1.6em;display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.8em 1.2em;margin-top:1em;background:#fff;border:1px solid #ccd9ed;border-radius:var(--radius);box-shadow:var(--soft)}
 .v-selection strong{display:block;color:#043166;font-size:1.32em}
 .v-process,.v-why,.v-help{display:flex;align-items:center;border-radius:var(--radius);box-shadow:var(--soft);overflow:hidden}
 .v-process{background:var(--panel);border:1px solid #afcae8}
@@ -151,7 +189,9 @@ body .visa-page+.footer{margin-top:0}
 .v-dialog>a{color:#175290;text-decoration:underline;font-size:14px}
 @media(hover:hover){
  .visa-page .v-gold:hover,.v-region:hover,.v-dialog #request button:hover{filter:brightness(1.04);transform:translateY(-2px)}
- .v-choices button:hover,.v-more:hover,.v-types button:hover{background-color:#fff0c8;box-shadow:inset 0 0 0 1px #ecac27}
+ .v-choices button[aria-pressed=false]:hover,.v-more:hover{background-color:#fff6d5;box-shadow:inset 0 0 0 1px #efbd51}
+ .v-types button[aria-pressed=false]:hover:before{border-color:#ebab23;box-shadow:0 5px 10px #2949751f}
+ .v-choices button:hover .v-flag,.v-types button:hover svg{transform:translateY(-2px) scale(1.07)}
 }
 @media(min-width:2000px){
  .v-art{left:40%}
@@ -198,6 +238,10 @@ body .visa-page+.footer{margin-top:0}
  .v-art img{clip-path:none;margin:0;object-position:75% 25%}
  .v-content{padding-block:1.4em;gap:1.4em}
  #v-title{font-size:clamp(21px,5.9vw,29px);gap:.35em}
+ #v-title:before,#v-title:after{background:linear-gradient(90deg,transparent,#e59810);height:2px}
+ .v-content::before{background:linear-gradient(110deg,#d5ecff,transparent 45%),linear-gradient(165deg,#fafcff,#e0efff 30%,#fff4dc 60%,#cee9ff)}
+ .v-content::after{background-size:190% auto;background-position:96% -3em;opacity:.83;mask-image:linear-gradient(90deg,#0008,#0004 35%,#000)}
+ .v-tools h2:after,.v-types h2:after{background:linear-gradient(90deg,#e09500,transparent)}
  .v-regions{gap:7px;margin:1em 0 1.2em}
  .visa-page .v-region,.visa-page .v-region:first-child,.visa-page .v-region:last-child{
   font-size:clamp(14px,3.8vw,19px);height:clamp(98px,24vw,128px);aspect-ratio:auto;text-align:center;
@@ -263,6 +307,16 @@ body .visa-page+.footer{margin-top:0}
  .visa-page .v-region:nth-child(2){font-size:12px}
  .v-choices button{font-size:12px}
  .v-why li{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .v-group,.v-more,.v-choices button,.v-types button:before{transition:box-shadow .22s,background-color .22s,border-color .22s,transform .22s}
+ .v-find{transition:box-shadow .22s,border-color .22s}
+ .v-more svg,.v-choices .v-flag,.v-types button svg,.v-tools b:before,.v-types b:before{transition:transform .33s cubic-bezier(.22,1,.36,1),opacity .28s}
+ .v-region[aria-pressed=true] i,.v-choices [aria-pressed=true]:after,.v-types [aria-pressed=true]:after{animation:v-pop .32s cubic-bezier(.19,.88,.4,1.4)}
+ .v-types [aria-pressed=true]:after{animation-delay:.1s;animation-fill-mode:backwards}
+ .has-country #countries b:after{animation:v-tick .36s ease-out}
+ @keyframes v-pop{from{opacity:0;transform:scale(.55)}}
+ @keyframes v-tick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
