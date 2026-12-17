@@ -5,7 +5,7 @@
  --panel:linear-gradient(165deg,#fff 35%,#f3f7fd);
  --radius:clamp(15px,1.65vw,24px);
  background:#e6f3ff;
- color:#0a1731;font:500 clamp(14px,1.4vw,20px)/1.2 "Roboto Condensed",Roboto,Arial,sans-serif;
+ color:#0a1731;font:500 clamp(14px,1.4vw,20px)/1.2 Roboto,Arial,sans-serif;
  overflow:clip;letter-spacing:-.014em
 }
 .visa-page *[hidden]{display:none!important}
@@ -23,10 +23,10 @@
 .v-art{position:absolute;inset:0 0 0 max(36.5%,50% - 215px);z-index:-1;overflow:hidden;background:linear-gradient(115deg,#f49d08 2%,#fff5ae 11%,#ffaf13 19%,#fff4ae 25%,#ffbe17 41%)}
 .v-art img{width:100%;margin-left:1.6%;object-fit:cover;object-position:48% 25%}
 .v-hero .v-wrap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.8em;padding:1.5em 0 1.65em 1.1em;min-height:clamp(270px,23.4vw,500px);text-shadow:0 2px 4px #0004}
-.v-hero h1{color:white;font:900 clamp(30px,3.65vw,53px)/1.04 Roboto,Arial,sans-serif;letter-spacing:-.038em;text-shadow:0 3px 5px #0008}
+.v-hero h1{color:white;font:var(--hero-weight) clamp(30px,3.65vw,53px)/1.04 var(--hero-face);letter-spacing:-.034em;text-shadow:0 3px 5px #0008}
 .v-hero h1 em{color:#ffd21b}
 .v-hero p{font:400 1.23em/1.15 Roboto,Arial,sans-serif;letter-spacing:-.02em}
-.v-hero ul{display:flex;align-items:center;font-size:1.02em;line-height:1.05}
+.v-hero ul{display:flex;align-items:center;font-size:.91em;line-height:1.1}
 .v-hero li{display:flex;align-items:center;gap:.46em;padding-inline:.68em}
 .v-hero li:last-child{padding-right:0}
 .v-hero li:first-child{padding-left:0}
@@ -42,7 +42,7 @@
 }
 .v-hero .v-gold{min-width:12em;font-size:1.47em;padding-block:.39em}
 .visa-page .v-gold svg,.v-dialog #request button svg{width:1.15em;height:1.15em}
-.v-content{padding:1.5em 0 2em;display:grid;gap:1.5em;position:relative;isolation:isolate}
+.v-content{padding:1.5em 0 2em;display:grid;gap:1.5em;position:relative;isolation:isolate;font-family:var(--board-face);letter-spacing:-.013em}
 
 /* Карта и акварель на полях каталога */
 .v-content::before,.v-content::after{
@@ -50,18 +50,19 @@
 }
 .v-content::before{
  background:
-  linear-gradient(90deg,transparent,#f9fcffeb 28% 72%,transparent),
-  linear-gradient(transparent 70%,#eef4f7 100%) center top / 100% 33.34vw no-repeat,
-  linear-gradient(to top,transparent 68%,#eef4f7 100%) center bottom / 100% 33.34vw no-repeat,
-  url(../assets/wash-santorini.jpg) center top / 100% auto no-repeat,
-  url(../assets/wash-como.jpg) center bottom / 100% auto no-repeat,
-  #eef4f7;
- opacity:.8
+  linear-gradient(90deg,transparent max(0px,50% - 770px),#f8fbffe8 max(20%,50% - 560px) min(80%,50% + 560px),transparent min(100%,50% + 770px)),
+  linear-gradient(transparent 85%,#edf6ff) center top / 100% 66.7vw no-repeat,
+  url(journey.jpg) center top / 100% auto no-repeat #edf6ff;
+ opacity:.91
 }
 .v-content::after{
  background:url(../assets/atlas.svg) center top / 100% auto repeat-y;
  mask-image:linear-gradient(90deg,#000,#0009 17%,#0001 40% 60%,#0009 83%,#000);
- opacity:.78
+ opacity:.3
+}
+@media(max-width:1550px){
+ .v-content::before{opacity:.7}
+ .v-tools h2,.v-types h2{text-shadow:0 0 6px white,0 0 14px white,0 0 20px white}
 }
 #catalog{min-width:0}
 #v-title{display:flex;align-items:center;justify-content:center;gap:.65em;font-size:1.96em;text-align:center}
@@ -166,7 +167,7 @@
 .v-why li svg{width:2.15em;height:2.15em;color:#ffda40}
 .v-help{isolation:isolate;position:relative;gap:.7em;justify-content:space-between;padding:1.1em 1.25em 1.1em 34%;background:linear-gradient(105deg,#bddffc,#fff 58%,#edf7ff);border:1px solid white}
 .v-help:before,.v-help:after{content:"";position:absolute;inset:0 auto 0 0;width:33%;background:linear-gradient(140deg,#f8920b 50%,#fff3a4 70%,#ffad16);clip-path:polygon(0 0,100% 0,81% 100%,0 100%);z-index:-1}
-.v-help:after{width:32%;background:url(../assets/athens.jpg) center 47%/cover}
+.v-help:after{width:32%;background:url(journey.jpg) left 68%/270% auto}
 .v-help h2{font-size:1.48em}
 .v-help p{font-size:1.13em;margin-top:.3em}
 .v-help .v-gold{flex:none;font-size:1.08em}
@@ -202,7 +203,7 @@ body .visa-page+.footer{margin-top:0}
  .v-hero .v-wrap{padding-left:0;min-height:0}
  .v-hero h1{font-size:3.62vw}
  .v-hero p{font-size:1.85vw}
- .v-hero ul{font-size:1.49vw}
+ .v-hero ul{font-size:1.36vw}
  .v-art{left:36%}
  .v-hero li{padding-inline:.55em;gap:.35em}
  .v-cap{padding-left:.63em;gap:.5em;font-size:1.38vw}
@@ -227,7 +228,7 @@ body .visa-page+.footer{margin-top:0}
  .v-wrap{width:calc(100% - 28px)}
  .v-hero{display:flex;flex-direction:column-reverse}
  .v-hero .v-wrap{min-height:0;padding:1.3em 0 .25em;gap:.92em;align-items:center;text-align:center}
- .v-hero h1{font-size:clamp(24px,7.35vw,39px);text-wrap:balance}
+ .v-hero h1{font-size:clamp(24px,6.5vw,39px);line-height:1.18;letter-spacing:-.005em;text-wrap:balance}
  .v-hero p br{display:none}
  .v-hero p{text-wrap:balance;font-size:clamp(15px,4.2vw,20px);max-width:28em;line-height:1.2}
  .v-hero ul{display:grid;grid-template-columns:1fr 1fr 1.2fr;width:100%;max-width:460px;font-size:clamp(12px,3.38vw,16px)}
@@ -239,8 +240,15 @@ body .visa-page+.footer{margin-top:0}
  .v-content{padding-block:1.4em;gap:1.4em}
  #v-title{font-size:clamp(21px,5.9vw,29px);gap:.35em}
  #v-title:before,#v-title:after{background:linear-gradient(90deg,transparent,#e59810);height:2px}
- .v-content::before{background:linear-gradient(110deg,#d5ecff,transparent 45%),linear-gradient(165deg,#fafcff,#e0efff 30%,#fff4dc 60%,#cee9ff)}
- .v-content::after{background-size:190% auto;background-position:96% -3em;opacity:.83;mask-image:linear-gradient(90deg,#0008,#0004 35%,#000)}
+ .v-content::before{
+  background:
+   linear-gradient(90deg,transparent,#f8fbffe6 25% 75%,transparent),
+   linear-gradient(transparent 44vw,#edf6ff 67vw,transparent calc(100% - 75vw),#edf6ff calc(100% - 66.67vw),transparent calc(100% - 42vw)),
+   url(journey.jpg) center top / 100% auto no-repeat,
+   url(journey.jpg) center bottom / 100% auto no-repeat #edf6ff;
+  opacity:.76
+ }
+ .v-content::after{background-size:190% auto;background-position:96% -3em;opacity:.5;mask-image:linear-gradient(90deg,#0008,#0004 35%,#000)}
  .v-tools h2:after,.v-types h2:after{background:linear-gradient(90deg,#e09500,transparent)}
  .v-regions{gap:7px;margin:1em 0 1.2em}
  .visa-page .v-region,.visa-page .v-region:first-child,.visa-page .v-region:last-child{
@@ -252,7 +260,7 @@ body .visa-page+.footer{margin-top:0}
  .v-region:first-child:after{background-position:100% 0}
  .v-region:last-child:after{background-position:100% 100%}
  .v-region::before,.v-region:first-child::before{background:linear-gradient(transparent 24%,#00275055 39%,#002750 64%)}
- .v-region span{filter:none}
+ .v-region span{filter:none;font:900 clamp(13px,3.76vw,18px)/1.04 "Roboto Condensed",Roboto,Arial,sans-serif}
  .v-region:first-child>svg{display:none}
  .v-region i{top:6px;right:5px;bottom:auto;width:1.48em;height:1.48em}
  .visa-page .v-region[aria-pressed=true]{outline:2px solid #ffbf05;outline-offset:-2px}
@@ -264,13 +272,13 @@ body .visa-page+.footer{margin-top:0}
  .v-groups{grid-template-columns:1fr;gap:1em}
  .v-cap{padding-left:1em;font-size:clamp(14px,3.93vw,17px)}
  .v-cap h3{font-size:1.4em}
- .v-choices button{font-size:clamp(13px,3.72vw,17px)}
+ .v-choices button{font-family:"Roboto Condensed",Roboto,Arial,sans-serif;font-size:clamp(13px,3.72vw,17px)}
  .v-choices .v-flag{width:3em;height:2.25em}
  .visa-page .v-more{min-height:40px}
  .v-types{grid-template-columns:1fr;gap:.9em}
  .v-types h2 br,.v-process h2 br{display:none}
  .v-types>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- .v-types button{font-size:clamp(12px,3.36vw,15px);min-height:83px;padding:.55em .1em}
+ .v-types button{font-family:"Roboto Condensed",Roboto,Arial,sans-serif;font-size:clamp(12px,3.36vw,15px);min-height:83px;padding:.55em .1em}
  .v-types button svg{width:2.2em;height:2.2em}
  .v-selection{flex-direction:column;text-align:center;padding:1em .6em}
  .v-selection .v-gold{font-size:1.08em}
