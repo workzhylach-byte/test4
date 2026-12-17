@@ -1,3 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@500;700;900&display=swap") screen and (min-width:741px);
+
+/* Типографика внутренних страниц следует за главной. */
+.pg-page,.visa-page{
+ --text-face:Roboto,Arial,sans-serif;
+ --board-face:"Roboto Condensed",var(--text-face);
+ --hero-face:var(--text-face);
+ --hero-weight:900
+}
+.pg-page .pg-hero h1{font-family:var(--hero-face);font-weight:var(--hero-weight);letter-spacing:-.034em}
+.pg-page .section{font-family:var(--board-face);font-weight:500;letter-spacing:-.013em}
+.pg-page .section :is(h2,h3){font-family:var(--board-face);font-weight:900;letter-spacing:-.025em}
+.pg-page .section :is(.rt-num,.trust b,button,input,textarea,.btn){font-family:inherit}
+@media(max-width:740px){
+ .pg-page,.visa-page{--hero-face:Montserrat,Arial,sans-serif;--hero-weight:800;--board-face:var(--text-face)}
+ .pg-page .pg-hero h1{letter-spacing:-.005em}
+}
+
 /* Общая шапка. Размеры логотипов и навигации заданы в site-header.css. */
 .header .container{max-width:var(--page-width);margin-inline:auto}
 .header .site-search{color:#fff;cursor:pointer;background:none;border:0;padding:0}
