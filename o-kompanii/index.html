@@ -958,7 +958,7 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
 
 /* директор */
 .director{display:grid;grid-template-columns:19rem minmax(0,1fr);gap:1.8rem;padding:1.3rem}
-.dir-ph{position:relative;border-radius:.8rem;overflow:hidden;background:#e9e4dc;aspect-ratio:4/4.6;box-shadow:0 .4rem 1rem rgba(40,30,15,.18)}
+.dir-ph{position:relative;border-radius:.8rem;overflow:hidden;background:#e9e4dc;align-self:center;aspect-ratio:1;box-shadow:0 .4rem 1rem rgba(40,30,15,.18)}
 .dir-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .dir-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .dir-body h3{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:1.9rem;line-height:1.1;color:#0f1f3a}
@@ -973,7 +973,13 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
 
 /* эксперты */
 .pg-sub{margin:-.3rem 0 1rem;max-width:44rem;font-size:1rem;line-height:1.45;color:var(--muted)}
-.team-photo{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;border:1px solid #d9bf93;border-radius:var(--r);box-shadow:0 .5rem 1.4rem rgba(40,30,15,.12)}
+.expert-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.expert-gallery article{padding:1rem .7rem 1.15rem;text-align:center}
+.expert-gallery img{width:min(80%,11rem);height:auto;aspect-ratio:1;margin:0 auto .8rem;border-radius:50%;background:linear-gradient(160deg,#fff,#e4edf6);box-shadow:0 0 0 2px #dfc397,0 .25rem .6rem #36250c1c}
+.expert-gallery h3{font:800 1.22rem/1.2 Montserrat,Arial,sans-serif;color:#10243f}
+.expert-gallery strong{display:block;color:#80501a;font-size:.95rem;margin:.18rem 0 .45rem}
+.expert-gallery p{color:#34445c;font-size:.94rem;line-height:1.3}
+@media(max-width:800px){.expert-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}.expert-gallery h3{font-size:clamp(14px,4vw,20px)}.expert-gallery article{padding:.8rem .35rem}.expert-gallery p{font-size:clamp(13px,3.55vw,16px)}}
 
 /* почему доверяют */
 .trust{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1028,7 +1034,7 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   .director{grid-template-columns:14rem minmax(0,1fr);gap:1.3rem;padding:1rem}
   .dir-body h3{font-size:1.6rem}
   .dir-facts{grid-template-columns:1fr}
-  .dir-ph{aspect-ratio:auto;height:100%;min-height:16rem;max-height:24rem;align-self:start}
+  .dir-ph{align-self:start}
   .trust{grid-template-columns:repeat(6,minmax(0,1fr))}
   .trust .card{grid-column:span 2}
   .trust .card:nth-child(4){grid-column:2/span 2}
@@ -1071,7 +1077,6 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   .trust b{font-size:.95rem}
   .trust span{font-size:.82rem}
 }
-.dir-initials{display:grid;place-items:center;background:#f3e3c5;color:var(--brown);font-size:clamp(2rem,5vw,4.5rem);font-weight:700}
 </style>
 <link rel="stylesheet" href="../assets/site-header.css?v=3">
 <link rel="stylesheet" href="../assets/brand.css?v=2">
@@ -1198,11 +1203,11 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="director">
   <div class="container">
     <div class="title left rv"><h2>О нашем директоре</h2></div>
     <div class="card director rv">
-      <div class="dir-ph dir-initials" aria-hidden="true">НИ</div>
+      <div class="dir-ph"><img src="../assets/nikos.webp" width="480" height="480" alt="Никос Икономидис" loading="lazy" decoding="async"></div>
       <div class="dir-body">
         <h3>Никос Икономидис</h3>
         <div class="dir-role">Генеральный директор и основатель HOT VISA</div>
@@ -1222,7 +1227,12 @@ a.card:hover{box-shadow:0 .9rem 1.9rem rgba(90,60,20,.24)}
   <div class="container">
     <div class="title left rv"><h2>Наша команда экспертов</h2></div>
     <p class="pg-sub rv">Опытные специалисты, каждый из которых отвечает за своё ключевое направление и ведёт ваш проект до результата.</p>
-    <img class="team-photo" src="team.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Команда визового центра HOT VISA в офисе">
+    <div class="expert-gallery">
+      <article class="card"><img src="../assets/artem.webp" width="480" height="480" alt="Артём" loading="lazy" decoding="async"><h3>Артём</h3><strong>Менеджер</strong><p>Великобритания, США и Канада</p></article>
+      <article class="card"><img src="../assets/gismat.webp" width="480" height="480" alt="Гисмат" loading="lazy" decoding="async"><h3>Гисмат</h3><strong>Менеджер</strong><p>ВНЖ Испании и Греции</p></article>
+      <article class="card"><img src="../assets/viktoria.webp" width="480" height="480" alt="Виктория" loading="lazy" decoding="async"><h3>Виктория</h3><strong>Менеджер</strong><p>Страны Шенгенской зоны</p></article>
+      <article class="card"><img src="../assets/elizaveta.webp" width="480" height="480" alt="Елизавета" loading="lazy" decoding="async"><h3>Елизавета</h3><strong>Менеджер</strong><p>Азия и Ближний Восток</p></article>
+    </div>
   </div>
 </section>
 
