@@ -1,0 +1,164 @@
+/* Общее меню. Все пути отсчитываются от каталога сайта, включая GitHub Pages. */
+(() => {
+  const root = new URL('../', document.currentScript.src);
+  const nav = document.getElementById('nav');
+  const drawer = document.getElementById('mm');
+  const list = drawer.querySelector('.mm-nav > ul');
+  const groups = [
+    {
+      path: 'vizy/', label: 'Визы', all: 'Все визы', id: 'visas',
+      items: [
+        ['Англия', 'angliya/', 'gb'], ['США', '#ssha', 'us'],
+        ['Франция', '#franciya', 'fr'], ['Италия', '#italiya', 'it'],
+        ['Греция', '#greciya', 'gr'], ['Австрия', '#avstriya', 'at'],
+        ['Канада', '#kanada', 'ca'], ['Австралия', '#avstraliya', 'au'],
+        ['Япония', '#yaponiya', 'jp'], ['Швейцария', '#shveytsariya', 'ch']
+      ]
+    },
+    {
+      path: 'vnzh-i-grazhdanstvo/', label: 'ВНЖ и гражданство', all: 'Все программы', id: 'residence',
+      items: [
+        ['ВНЖ Испании', '#spain', 'es'], ['ВНЖ Кипра', '#cyprus', 'cy'],
+        ['ВНЖ Греции', '#greece', 'gr'], ['ВНЖ Италии', '#italy', 'it'],
+        ['Гражданство Греции', '#citizenship', 'gr'], ['Репатриация в Израиль', '#israel', 'il']
+      ]
+    },
+    {
+      path: 'inostrannye-karty/', label: 'Иностранные карты', all: 'Иностранные карты — обзор', id: 'cards',
+      items: [
+        ['Подобрать карту', '#choose'], ['Что учесть при выборе', '#terms'],
+        ['Как оформить карту', '#process'], ['Консультация', '#consult']
+      ]
+    }
+  ];
+  const url = path => new URL(path, root).href;
+  const link = (path, title) => {
+    const a = document.createElement('a');
+    a.href = url(path);
+    a.textContent = title;
+    a.className = 'site-link';
+    if (location.pathname === a.pathname && !a.hash) a.setAttribute('aria-current', 'page');
+    return a;
+  };
+  const dropdowns = [];
+  function groupMenu(group, mobile) {
+    const section = document.createElement(mobile ? 'li' : 'div');
+    section.className = mobile ? 'mm-item site-group' : 'site-group';
+    const panel = document.createElement('div');
+    panel.className = 'site-panel site-' + group.id;
+    panel.id = (mobile ? 'mobile-' : 'desktop-') + group.id;
+    panel.hidden = true;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'site-toggle';
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = group.label;
+    toggle.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#i-chev"/></svg>');
+    if (location.pathname.startsWith(new URL(group.path,root).pathname)) toggle.classList.add('active');
+    const all = link(group.path,group.all);
+    all.classList.add('site-overview');
+    const links = document.createElement('div');
+    links.className = 'site-options';
+    for (const [title, path, flag] of group.items) {
+      const item = link(group.path + path,title);
+      if (flag) {
+        const badge = document.createElement('span');
+        badge.setAttribute('aria-hidden','true');
+        badge.className = 'site-flag';
+        const sprite = flag === 'cy' ? 'assets/cyprus.svg' : 'vizy/flags.svg';
+        badge.innerHTML = '<svg><use href="' + url(sprite + '#' + flag) + '"/></svg>';
+        item.prepend(badge);
+      }
+      links.append(item);
+    }
+    panel.append(all,links);
+    section.append(toggle,panel);
+    dropdowns.push({section,toggle,panel,mobile});
+    return section;
+  }
+
+  nav.setAttribute('aria-label','Главное меню');
+  const home = link('', 'Главная');
+  home.classList.add('site-home');
+  const mobileHome = document.createElement('li');
+  mobileHome.className = 'mm-item mm-row';
+  mobileHome.append(home.cloneNode(true));
+  for (const group of groups) {
+    const top = [...nav.children].find(el => el.textContent.trim() === group.label);
+    const row = [...list.querySelectorAll('.mm-row > a')].find(el => el.textContent.trim() === group.label);
+    if (top) top.replaceWith(groupMenu(group,false));
+    if (row) row.closest('li').replaceWith(groupMenu(group,true));
+  }
+  nav.prepend(home);
+  list.prepend(mobileHome);
+
+  let opened = null;
+  let hoverTimer;
+  let pinned = false;
+  function show(next = null, pin = false) {
+    clearTimeout(hoverTimer);
+    pinned = pin;
+    if (opened === next) return;
+    if (opened) {
+      opened.toggle.setAttribute('aria-expanded','false');
+      opened.panel.hidden = true;
+    }
+    opened = next;
+    if (!next) return;
+    next.toggle.setAttribute('aria-expanded','true');
+    next.panel.hidden = false;
+    if (next.mobile) next.toggle.scrollIntoView({block:'nearest'});
+  }
+  const mouse = matchMedia('(hover:hover) and (pointer:fine)');
+  for (const group of dropdowns) {
+    const {section,toggle,panel,mobile} = group;
+    toggle.addEventListener('click', () => {
+      if (opened === group && pinned) show();
+      else show(group,true);
+    });
+    toggle.addEventListener('keydown', e => {
+      if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
+      e.preventDefault();
+      show(group,true);
+      const items = panel.querySelectorAll('a');
+      items[e.key === 'ArrowDown' ? 0 : items.length-1].focus();
+    });
+    panel.addEventListener('click', e => {
+      if (!e.target.closest('a')) return;
+      show();
+    });
+    if (mobile) continue;
+    section.addEventListener('pointerenter', e => {
+      if (!mouse.matches || e.pointerType !== 'mouse') return;
+      clearTimeout(hoverTimer);
+      if (opened !== group) hoverTimer = setTimeout(() => show(group),140);
+    });
+    section.addEventListener('pointerleave', () => {
+      clearTimeout(hoverTimer);
+      if (opened === group && !pinned && !panel.contains(document.activeElement))
+        hoverTimer = setTimeout(() => show(),200);
+    });
+    section.addEventListener('focusout', e => {
+      if (opened === group && e.relatedTarget && !section.contains(e.relatedTarget)) show();
+    });
+  }
+  drawer.addEventListener('click', e => {
+    if (e.target.closest('a.site-link')) document.getElementById('mmClose').click();
+    if (!drawer.classList.contains('open')) show();
+  });
+  document.addEventListener('pointerdown', e => {
+    if (opened?.mobile && drawer.contains(e.target)) return;
+    if (!e.target.closest('.site-group')) show();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !opened) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const button = opened.toggle;
+    show();
+    button.focus({preventScroll:true});
+  },true);
+  matchMedia('(min-width:1200px)').addEventListener('change', () => show());
+  window.addEventListener('pagehide', () => show());
+})();

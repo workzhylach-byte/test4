@@ -16,12 +16,10 @@
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
   const links = [['Популярные визовые направления','#popular-destinations'],['Испания — визы','#spain'],['Германия — визы','?service=de#callback'],['ВНЖ Франции','#migration'],['Наши услуги и иммиграция в США','#services'],['Заказать звонок','#callback']];
-  for(const [title,id] of [['ВНЖ Испании','spain'],['ВНЖ Кипра','cyprus'],['ВНЖ Греции','greece'],['ВНЖ Италии','italy'],['Гражданство Греции','citizenship'],['Репатриация в Израиль','israel']]){
-    links.push([title,residence.href+'#'+id]);
-  }
-  for (const a of document.querySelectorAll('.header .nav a,.mm-sub a')) {
+  for (const a of document.querySelectorAll('.header .nav a, .mm-sub a')) {
     const name = a.textContent.trim();
-    links.push([name,new URL(a.href).href]);
+    const title = name === 'Все программы' ? 'ВНЖ и гражданство — все программы' : name;
+    if (!links.some(([,path]) => new URL(path,root).href === a.href)) links.push([title,a.href]);
   }
   function results(){
     const words=input.value.toLowerCase().trim().split(/\s+/);
