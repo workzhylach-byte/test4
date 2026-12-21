@@ -30,7 +30,7 @@
       phone.reportValidity();
       return;
     }
-    const labels = { name:'Имя', phone:'Телефон', email:'Почта', msg:'Вопрос' };
+    const labels = { purpose:'Иностранная карта', name:'Имя', phone:'Телефон', email:'Почта', msg:'Вопрос' };
     const lines = [...new FormData(form)].filter(([,v])=>v.trim()).map(([k,v])=>labels[k]+': '+v.trim());
     const subject = form.id === 'cbForm' ? 'Заказать звонок' : 'Консультация HOT VISA';
     location.href = 'mailto:info@hotvisa.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));

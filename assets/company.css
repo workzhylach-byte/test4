@@ -3,26 +3,34 @@
 .info-page .v-art img{object-position:55% 52%}
 .info-page .v-hero .v-gold{font-size:1.16em;min-height:2.35em}
 .info-page .v-content{gap:clamp(24px,2.4vw,36px);padding-top:calc(var(--blend) + 1.1em)}
-/* Пейзаж открывается под панорамой и растворяется в цвете воды. */
+/* На странице команды сохраняем светлое поле вокруг портретов. */
 .o-kompanii{
- --scene:url(aegean-harbour.jpg);
- --shore:#d4edf1;
- --haze:#fffaf0;
  --panel:linear-gradient(150deg,#fff 32%,#fffcf7);
  --soft:0 2px 4px #38566814,0 10px 24px #25495618;
 }
+.o-kompanii .v-content::before{
+ opacity:1;
+ background:radial-gradient(ellipse at 50% 34%,#fff 16%,transparent 73%),linear-gradient(145deg,#fff7e8,#f0f5fc 54%,#fff9ef)
+}
+.o-kompanii .v-content::after{
+ background:url(silk.svg) center top / 100% auto no-repeat;
+ opacity:.78;
+ mask-image:linear-gradient(transparent,#000 var(--blend),#000 46%,transparent 100%)
+}
+.o-kompanii .v-art img{object-position:64% 38%}
+/* Московская набережная на странице контактов */
 .kontakty{
  --scene:url(moscow-river.jpg);
  --shore:#d8e1f6;
  --haze:#fff4ee;
 }
-.info-page .v-content::before{
+.kontakty .v-content::before{
  opacity:1;
  background:
   radial-gradient(ellipse at 95% 85%,var(--haze),transparent 44%),
   linear-gradient(120deg,var(--shore),#f7fbff 54%,var(--shore))
 }
-.info-page .v-content::after{
+.kontakty .v-content::after{
  height:min(100%,66.667vw);
  background:linear-gradient(90deg,transparent 3%,#fff9 23%,#fffd 46% 54%,#fff9 77%,transparent 97%),
             var(--scene) center top / 100% auto no-repeat;
@@ -31,16 +39,17 @@
 }
 @media(min-width:741px){
  .info-page .v-content{width:min(86%,1396px)}
- .info-page .v-content::after{top:calc(var(--blend) * .32)}
+ .kontakty .v-content::after{top:calc(var(--blend) * .32)}
  .info-page .v-content .intro{color:#223954}
 }
 @media(max-width:740px){
- .info-page .v-content::after{
+ .kontakty .v-content::after{
   top:calc(var(--blend) * .5);
   background-image:linear-gradient(90deg,transparent 9%,#fff9 34% 66%,transparent 91%),var(--scene);
   opacity:.91
  }
- .info-page.o-kompanii .v-content{padding-top:calc(var(--blend) * .5 + 45vw)}
+ .o-kompanii .v-content::after{background-size:auto 78vh;opacity:.5}
+ .o-kompanii .v-art img{object-position:65% center}
  .info-page.kontakty .v-content{padding-top:calc(var(--blend) * .5 + 18vw)}
  .kontakty .v-content>section:first-child .info-title{
   margin-bottom:12vw;text-shadow:0 1px 5px white,0 0 15px #fff
