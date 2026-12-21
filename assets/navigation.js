@@ -11,7 +11,7 @@
         ['Англия', 'angliya/', 'gb'], ['США', '#ssha', 'us'],
         ['Франция', '#franciya', 'fr'], ['Италия', '#italiya', 'it'],
         ['Греция', '#greciya', 'gr'], ['Австрия', '#avstriya', 'at'],
-        ['Канада', '#kanada', 'ca'], ['Австралия', '#avstraliya', 'au'],
+        ['Канада', 'kanada/', 'ca'], ['Австралия', 'avstraliya/', 'au'],
         ['Япония', '#yaponiya', 'jp'], ['Швейцария', '#shveytsariya', 'ch'],
         ['Виза таланта во Францию', 'franciya/', 'fr'], ['Испания', 'ispaniya/', 'es']
       ]
@@ -20,9 +20,9 @@
       path: 'vnzh-i-grazhdanstvo/', label: 'ВНЖ и гражданство', all: 'Все программы', id: 'residence',
       items: [
         ['ВНЖ Испании', '../vizy/ispaniya/', 'es'], ['ВНЖ Кипра', '#cyprus', 'cy'],
-        ['ВНЖ Греции', '#greece', 'gr'], ['ВНЖ Италии', '#italy', 'it'],
+        ['ВНЖ Греции', '#greece', 'gr'], ['ВНЖ Италии', '../vnzh/italiya/', 'it'],
         ['ВНЖ Франции · Talent', '../vizy/franciya/', 'fr'],
-        ['Гражданство Греции', '#citizenship', 'gr'], ['Репатриация в Израиль', '#israel', 'il']
+        ['Гражданство Греции', '../grazhdanstvo/greciya/', 'gr'], ['Репатриация в Израиль', '#israel', 'il']
       ]
     },
     {
@@ -57,7 +57,7 @@
     toggle.setAttribute('aria-expanded', 'false');
     toggle.textContent = group.label;
     toggle.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#i-chev"/></svg>');
-    if (location.pathname.startsWith(new URL(group.path,root).pathname)) toggle.classList.add('active');
+    if (location.pathname.startsWith(new URL(group.path,root).pathname) || (group.id === "residence" && ["vnzh/","grazhdanstvo/"].some(path => location.pathname.startsWith(new URL(path,root).pathname)))) toggle.classList.add('active');
     const all = link(group.path,group.all);
     all.classList.add('site-overview');
     const links = document.createElement('div');
