@@ -56,17 +56,18 @@
 .uk-note p+p{margin-top:.7em}
 .uk-help{grid-template-columns:2fr 3fr;align-items:start}
 .uk-links a, .uk-panel summary{display:flex;align-items:center;justify-content:space-between;gap:.6em;min-height:48px;padding:.72em 1.25em;cursor:pointer}
-.uk-links a:hover,.uk-panel summary:hover{background:#fffaea}
+@media(hover:hover){
+ .uk-links a:hover,.uk-panel summary:hover{background:#fffaea}
+}
 .uk-panel details+details,.uk-links li+li{border-top:1px solid #dee7f3}
 .uk-panel summary{font-weight:700;color:var(--blue);list-style:none}
 .uk-panel summary::-webkit-details-marker{display:none}
-.uk-panel summary svg{width:1em;height:1em;color:var(--accent)}
-.uk-panel details[open] svg{transform:rotate(180deg)}
+.uk-panel summary svg{flex:none;width:1em;height:1em;color:var(--accent)}
+.uk-panel details{overflow:hidden}
+.uk-panel details[open]:not(.closing) summary svg{transform:rotate(180deg)}
 .uk-panel details p{padding:0 1.25em 1em}
 @media(prefers-reduced-motion:no-preference){
- .uk-panel summary svg{transition:transform .23s ease}
- .uk-panel details[open] p{animation:uk-answer .24s ease}
- @keyframes uk-answer{from{opacity:0;transform:translateY(-4px)}}
+ .uk-panel summary svg{transition:transform .26s ease-in-out}
 }
 .england .request{padding:0;gap:0;grid-template-columns:1.2fr 1fr}
 .uk-prompt{background:linear-gradient(95deg,#001937 5%,#002758ed 42%,transparent 100%),url(westminster.jpg) 55% center/cover;color:#fff;align-self:stretch;display:flex;justify-content:center;flex-direction:column;padding:2em}
