@@ -158,6 +158,7 @@
     types.forEach(b => b.setAttribute('aria-pressed',b === type));
     catalog.classList.toggle('has-country',Boolean(country));
     result.hidden = !country;
+    result.querySelector('a').hidden = country?.dataset.code !== 'gb';
     if (country) {
       result.querySelector('strong').textContent = label(country);
       result.querySelector('span').textContent = label(type);
