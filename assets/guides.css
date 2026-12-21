@@ -1,9 +1,9 @@
 .guide{--paper:#eff6fc;--accent:#d57c00;background:var(--paper)}
 .guide .v-content::before{background:linear-gradient(145deg,#fff9ee,#eaf4fe 35%,#fffaf5 68%,#e9f4ff)}
 .guide .v-content::after{
- height:min(72vw,100%);opacity:.42;
- background:linear-gradient(90deg,transparent 4%,#fff9 23%,#fff9 77%,transparent 96%),var(--scene) center top/100% auto no-repeat;
- mask-image:linear-gradient(transparent,#000 var(--blend),#000 76%,transparent)
+ bottom:auto;height:auto;aspect-ratio:3/2;max-height:100%;opacity:.42;
+ background:linear-gradient(90deg,transparent 4%,#fff9 23%,#fff9 77%,transparent 96%),var(--scene) center top/cover no-repeat;
+ mask-image:linear-gradient(transparent,#000 var(--blend),#000 55%,#000e 64%,#0008 77%,#0002 90%,transparent)
 }
 .guide .v-art img{object-position:51% 33%}
 .guide .crumbs{font-size:.84em;color:#e3efff;display:flex;gap:.55em}
@@ -37,7 +37,7 @@
 .gd-process{grid-template-columns:1.65fr 1fr}
 .gd-process .gd-box{display:flex;flex-direction:column}
 .gd-process ol{display:flex;align-items:flex-start;margin:auto 0;counter-reset:category;gap:.4em;padding:1.25em .9em}
-.gd-process ol li{counter-increment:category;position:relative;flex:1;display:grid;justify-items:center;gap:.6em;text-wrap:balance;text-align:center}
+.gd-process ol li{counter-increment:category;position:relative;flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,5.9em);justify-content:center;justify-items:center;gap:.6em;hyphens:none;text-wrap:balance;text-align:center}
 .gd-process ol li:not(:last-child)::after{content:"→";font-size:1.32em;position:absolute;top:2.25em;right:-.63em}
 .gd-checks{padding:1.1em 1.35em}
 .gd-checks li{position:relative;padding-left:1.7em}
@@ -60,14 +60,15 @@
 .gd-prompt .call-line{color:#ffe478}
 .guide .letter input{min-width:0}
 @media(min-width:741px) and (max-width:1100px){
- .gd-process{grid-template-columns:1.42fr 1fr}
- .gd-process ol{font-size:.9em}
+ .gd-process{grid-template-columns:minmax(0,1fr)}
+ .gd-process .gd-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gd-process .gd-list li{border:none}
  .guide .request{grid-template-columns:1fr 1.25fr}
  .guide .gd-profiles li{padding:.2em}
 }
 @media(max-width:740px){
  .guide .v-content{padding-top:calc(var(--blend) + 1.4em)}
- .guide .v-content::after{top:calc(var(--blend)*.42);height:120vw;background-size:auto 100%;background-position:right top;mask-image:linear-gradient(transparent,#000 15% 65%,transparent)}
+ .guide .v-content::after{top:calc(var(--blend)*.42);height:120vw;aspect-ratio:auto;background-position:right top;mask-image:linear-gradient(transparent,#000 15% 55%,#000c 68%,#0003 86%,transparent)}
  .guide .v-hero .v-wrap{min-height:0;padding:1.3em 0 .45em;flex:.55 0 auto}
  .guide .v-hero h1{font-size:clamp(27px,8.4vw,43px);text-align:left}
  .guide .v-hero p{max-width:24em;padding:0 1em}
@@ -88,7 +89,7 @@
  .gd-note img{height:auto}
  .gd-note>div,.guide .letter,.gd-prompt{padding:1.1em}
  .gd-process ol{display:grid;gap:.7em}
- .gd-process ol li{display:flex;align-items:center;text-align:left;gap:1em}
+ .gd-process ol li{display:flex;align-items:center;text-align:left;justify-content:flex-start;text-wrap:wrap;gap:1em}
  .gd-process ol li:not(:last-child)::after{display:none}
  .gd-process ol svg{width:1.6em;height:1.6em}
  .gd-prompt{padding-block:1.7em}
@@ -106,11 +107,6 @@
 .guide .gd-note img{max-height:19em}
 .guide .gd-profiles li{align-items:stretch}
 .guide .gd-choices .gd-box:target{outline:2px solid #ffc443;outline-offset:2px}
-@media(min-width:741px) and (max-width:980px){
- .gd-process{grid-template-columns:1fr}
- .gd-process .gd-list{display:grid;grid-template-columns:1fr 1fr}
- .gd-process .gd-list li{border:none}
-}
 
 .guide .gd-profiles a{width:100%}
 .guide .gd-profiles b{overflow-wrap:break-word}
@@ -122,7 +118,6 @@
 .guide .gd-intro p,.guide .gd-note p{color:#354966;line-height:1.4}
 .guide .gd-list svg{flex:none}
 .guide .gd-box,.guide .gd-process ol li{min-width:0}
-.guide .gd-process ol li{overflow-wrap:anywhere;hyphens:auto}
 .guide .gd-overview img{max-height:27em}
 .guide .gd-note img{height:100%;object-position:var(--focus) center}
 .guide .gd-prompt{background-position:30% center}
@@ -141,4 +136,5 @@
 .guide-ca{--focus:53%;--scene:url(../vizy/kanada/moraine.jpg);--city:url(../vizy/kanada/toronto.jpg)}
 .guide-au{--focus:33%;--scene:url(../vizy/avstraliya/apostles.jpg);--city:url(../vizy/avstraliya/sydney.jpg)}
 .guide-it{--focus:55%;--scene:url(../vnzh/italiya/positano.jpg);--city:url(../vnzh/italiya/rome.jpg)}
-.guide-gr{--focus:64%;--scene:url(../grazhdanstvo/greciya/../../assets/athens.jpg);--city:url(../grazhdanstvo/greciya/oia.jpg)}
+@media(min-width:741px){.guide-gr .v-content::after{aspect-ratio:681/375}}
+.guide-gr{--focus:64%;--scene:url(athens.jpg);--city:url(../grazhdanstvo/greciya/oia.jpg)}
