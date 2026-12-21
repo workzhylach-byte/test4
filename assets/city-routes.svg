@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" fill="none">
+  <defs>
+    <pattern id="blocks" width="360" height="270" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
+      <path d="M0 0h360v270H0z" fill="#d2e7f2"/>
+      <path d="M6 4h73v55H6zM262 181h90v83h-90zM178 4h66v55h-66z" fill="#a5d9c7"/>
+      <path d="M0 0H360M0 0V270M0 270h360M360 0v270" stroke="#fff" stroke-width="8"/>
+      <path d="M0 65h360M0 171h360M84 0v270M173 0v270M253 0v270M85 114h273M0 223h171M124 66v48M214 171v97M303 65v49" stroke="#f8fdff" stroke-width="6"/>
+      <path d="M12 81h55v47H44v26M100 48V16h54M186 86h46M186 133h48M275 14h57v33h-24M15 193h46M104 193h51M281 132h62M186 239h15" stroke="#b6d5e8" stroke-width="9"/>
+    </pattern>
+    <path id="river" d="M-65 465C42 440 197 499 278 411S228 169 390 163C587 156 477 541 746 560S950 250 1230 308C1520 368 1250 638 1412 690S1588 479 1703 543"/>
+    <path id="roads" d="M-30 880 312 484 752 321 1110 235 1670 17M149 -50 110 252 175 484 268 673 701 929 765 1160M1423-50 1504 341 1450 528 1168 801 1040 1160M-50 29 352 227 760 502 1260 813 1660 929M0 978 736 719 1090 634 1655 396"/>
+    <g id="ring">
+      <ellipse cx="820" cy="517" rx="553" ry="365"/>
+      <ellipse cx="820" cy="517" rx="396" ry="255"/>
+    </g>
+    <g id="pin">
+      <ellipse cx="0" cy="2" rx="33" ry="8" fill="#165689" opacity=".14"/>
+      <path d="M0 0Q-43-44-43-72a43 43 0 0 1 86 0Q43-44 0 0z" fill="currentColor" stroke="#fff" stroke-width="5"/>
+      <circle cy="-72" r="15" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="1600" height="1080" fill="url(#blocks)"/>
+  <use href="#river" stroke="#fff" stroke-width="76"/>
+  <use href="#river" stroke="#75bce0" stroke-width="63"/>
+  <use href="#river" stroke="#a8d7f0" stroke-width="43"/>
+  <g stroke="#aacde2" stroke-width="22"><use href="#roads"/><use href="#ring"/></g>
+  <g stroke="#fff" stroke-width="17"><use href="#roads"/><use href="#ring"/></g>
+  <g stroke="#f4c872" stroke-width="6"><use href="#roads"/><use href="#ring"/></g>
+  <path d="M-60 353 84 148l104 3 83 21 93-57 167 2m525 55 130 23 162-65 115 24 218 91M-24 955l175-113 111-137 210-40M1267 878l70-75 114 87 253-21" stroke="#277fbe" stroke-width="6" stroke-dasharray="9 13" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffc149" stroke="#fff" stroke-width="5">
+    <circle cx="271" cy="172" r="12"/><circle cx="1348" cy="130" r="12"/><circle cx="262" cy="705" r="12"/><circle cx="1337" cy="803" r="12"/>
+  </g>
+  <use href="#pin" transform="translate(84 148) scale(.8)" color="#097ab6"/>
+  <use href="#pin" transform="translate(1463 154) scale(.9)" color="#f5a228"/>
+  <use href="#pin" transform="translate(151 842)" color="#f5a228"/>
+  <use href="#pin" transform="translate(1451 890) scale(.85)" color="#097ab6"/>
+</svg>

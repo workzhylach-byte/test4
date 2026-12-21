@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1440" fill="none">
+  <defs>
+    <linearGradient id="stone" x2="1" y2=".2">
+      <stop stop-color="#fff5ce"/><stop offset=".48" stop-color="#f9dda5"/><stop offset="1" stop-color="#cc9260"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#dda966"/><stop offset="1" stop-color="#fff7eb" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".8" y2=".7">
+      <stop stop-color="#43766a"/><stop offset="1" stop-color="#b2b36e"/>
+    </linearGradient>
+    <pattern id="frieze" width="19" height="17" patternUnits="userSpaceOnUse">
+      <path d="M1 0v17M4 0v17M7 0v17" stroke="#a37648" stroke-width="1.5"/>
+      <circle cx="13" cy="8" r="2" fill="#ca935f"/>
+    </pattern>
+    <g id="pillar" fill="url(#stone)" stroke="#b37c48" stroke-width="1.2">
+      <path d="M0 0h22v4H0zM2 5h18l-3 5H5zM5 10h12l2 91H3z"/>
+      <path d="M8 11l-1 90m4-90v90m3-90 1 90M4 14h14M4 39h14M4 67h14" opacity=".7"/>
+    </g>
+    <g id="parthenon">
+      <path d="M0 161V40h278v121" fill="#ce9d70"/>
+      <path d="M-9 37 139 0l149 37v6H-9z" fill="#fff1cd" stroke="#ae7544" stroke-width="2"/>
+      <path d="M18 34 139 6l121 28z" fill="#e0b281" stroke="#cc9660"/>
+      <path d="M-3 43h284v21H-3z" fill="url(#stone)" stroke="#b37c48"/>
+      <path d="M-2 46h282v14H-2z" fill="url(#frieze)"/>
+      <g transform="translate(2 63)">
+        <use href="#pillar"/><use href="#pillar" x="36"/><use href="#pillar" x="72"/><use href="#pillar" x="108"/>
+        <use href="#pillar" x="144"/><use href="#pillar" x="180"/><use href="#pillar" x="216"/><use href="#pillar" x="252"/>
+      </g>
+      <path d="M-5 164h289v5H-5zm-9 5h307v6H-14zm-7 6h321v6H-21z" fill="#f3d9a8" stroke="#bb895b"/>
+    </g>
+    <g id="olive">
+      <path d="M0 0Q35-40 92-17Q56 8 0 0Z" fill="url(#leaf)"/>
+      <path d="M0 0Q46-15 92-17Q56 8 0 0Z" fill="#385e59" opacity=".43"/>
+      <path d="M-8 3Q36-13 82-16" stroke="#faf0bc" stroke-width="1.1"/>
+    </g>
+    <g id="fruit">
+      <ellipse cx="0" cy="0" rx="8" ry="13" fill="#6c752e"/>
+      <ellipse cx="-3" cy="-4" rx="2.5" ry="5" fill="#d2c985"/>
+    </g>
+    <g id="bough">
+      <path d="M-32 361Q56 149 321 79M68 210Q76 140 123 99M146 151Q207 168 273 132M18 275Q74 264 113 228" stroke="#92774a" stroke-width="4" stroke-linecap="round"/>
+      <use href="#olive" transform="translate(1 294) rotate(-82) scale(1.45)"/>
+      <use href="#olive" transform="translate(12 277) rotate(29) scale(1.32)"/>
+      <use href="#olive" transform="translate(51 232) rotate(-91) scale(1.24)"/>
+      <use href="#olive" transform="translate(63 259) rotate(6)"/>
+      <use href="#olive" transform="translate(98 237) rotate(-16)"/>
+      <use href="#olive" transform="translate(93 185) rotate(10) scale(1.1)"/>
+      <use href="#olive" transform="translate(77 169) rotate(-76) scale(1.16)"/>
+      <use href="#olive" transform="translate(112 111) rotate(-30)"/>
+      <use href="#olive" transform="translate(141 153) rotate(-51)"/>
+      <use href="#olive" transform="translate(185 155) rotate(38)"/>
+      <use href="#olive" transform="translate(241 145) rotate(9) scale(.83)"/>
+      <use href="#olive" transform="translate(185 133) rotate(-18) scale(.8)"/>
+      <use href="#olive" transform="translate(230 110) rotate(-39)"/>
+      <use href="#olive" transform="translate(277 93) rotate(21)"/>
+      <use href="#olive" transform="translate(310 81) rotate(-11) scale(.88)"/>
+      <use href="#fruit" transform="translate(82 200) rotate(-34)"/>
+      <use href="#fruit" transform="translate(97 210) rotate(12)"/>
+      <use href="#fruit" transform="translate(172 142) rotate(-22)"/>
+      <use href="#fruit" transform="translate(267 108) rotate(45)"/>
+    </g>
+    <g id="cypress">
+      <path d="M0 0q-29-26 0-152Q29-26 0 0" fill="#91a984"/>
+      <path d="M0 0q-29-26 0-152Q-6-44 0 0" fill="#4a806f"/>
+    </g>
+    <g id="hill">
+      <path d="M-30 780V430l64-19 57-3 28 8 46-3 54 19 70-4 42 13 40-7 60 17 61-5 148 79v255Z" fill="url(#ridge)"/>
+      <path d="M0 450l51-11 38 12 27-9 66 44 66-25 46 12 50 50 169-20M18 520l64-19 29 28 8 50 40-9 31-20 69-5" stroke="#c69461" stroke-width="3"/>
+      <use href="#parthenon" transform="translate(-22 240) skewY(2)"/>
+      <use href="#cypress" transform="translate(215 530) scale(1.3)"/>
+      <use href="#cypress" transform="translate(239 530) scale(.73)"/>
+      <use href="#cypress" transform="translate(54 685) scale(1.2)"/>
+      <use href="#cypress" transform="translate(82 689) scale(.8)"/>
+    </g>
+  </defs>
+  <circle cx="142" cy="294" r="184" fill="#ffd076" opacity=".25"/>
+  <g opacity=".65"><use href="#hill"/></g>
+  <use href="#bough" transform="translate(-37 95) rotate(-13)" opacity=".6"/>
+  <use href="#bough" transform="translate(1827 4) scale(-1.35 1.35)" opacity=".72"/>
+  <use href="#hill" transform="translate(1800 420) scale(-1.08 1.08)" opacity=".52"/>
+  <use href="#bough" transform="translate(-36 854) rotate(-9) scale(1.35)" opacity=".55"/>
+  <use href="#bough" transform="translate(1835 1066) scale(-1 1)" opacity=".48"/>
+</svg>

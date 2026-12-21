@@ -3,10 +3,34 @@
 .info-page .v-art img{object-position:55% 52%}
 .info-page .v-hero .v-gold{font-size:1.16em;min-height:2.35em}
 .info-page .v-content{gap:clamp(24px,2.4vw,36px);padding-top:calc(var(--blend) + 1.1em)}
-.info-page .v-content:before{
- background:radial-gradient(ellipse at 0 57%,#ffecd3,transparent 46%),radial-gradient(ellipse at 100% 62%,#cae7ff,transparent 48%),linear-gradient(#e2f1ff,#fff 55%,#e6f4ff)
+/* Фон каждой страницы продолжается под плавным краем панорамы. */
+.info-page .v-content::before{opacity:1;background:var(--paper)}
+.info-page .v-content::after{
+ background:var(--illustration) center top / 100% auto repeat-y;
+ opacity:var(--ink-strength);
+ mask-image:linear-gradient(90deg,#000 3%,#0007 16%,#0001 34% 66%,#0007 84%,#000 97%)
 }
-.info-page .v-content:after{opacity:.42}
+.o-kompanii{
+ --paper:radial-gradient(ellipse at 0 20%,#f8deb4,transparent 42%),
+         radial-gradient(ellipse at 100% 78%,#f1d7ac,transparent 46%),
+         linear-gradient(120deg,#ffefd8,#fffcf3 50%,#f4e3bf);
+ --illustration:url(olive-hills.svg);
+ --ink-strength:.95;
+ --panel:linear-gradient(150deg,#fff 30%,#fffbf4);
+ --soft:0 2px 4px #693b0a15,0 9px 22px #63300512;
+}
+.kontakty{
+ --paper:linear-gradient(100deg,#d9f4f4,#f1fcff 54%,#cde9fb);
+ --illustration:url(city-routes.svg);
+ --ink-strength:.8;
+}
+.kontakty .v-content::after{
+ mask-image:linear-gradient(90deg,#000,#0009 18%,#0003 39% 61%,#0009 82%,#000)
+}
+@media(max-width:740px){
+ .info-page .v-content::after{opacity:.68}
+ .kontakty .v-content::after{background-size:max(100%,560px) auto;background-position:left 20px}
+}
 .info-page .v-content [id]{scroll-margin-top:calc(4.1rem + 1em)}
 .info-page .v-content>*{min-width:0}
 .info-page .v-content .v-gold{font-size:1.04em;cursor:pointer}
