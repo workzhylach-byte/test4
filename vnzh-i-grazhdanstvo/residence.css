@@ -81,16 +81,8 @@
 .m-info ol li+li:after{content:"→";position:absolute;left:0;top:1.6em;transform:translateX(-50%);font-size:1.7em;color:#20466c}
 details+details{border-top:1px solid #d7e3ed}
 .m-info summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-weight:700;padding:.62em 0;gap:1em}
-summary::-webkit-details-marker{display:none}
-.m-info summary svg{width:.85em;height:.85em;color:#bb7200;transition:transform .25s}
-details[open] summary svg{transform:rotate(180deg)}
+.m-info summary svg{width:.85em;height:.85em;color:#bb7200}
 .m-info details p{padding-bottom:.75em;color:#35506d;line-height:1.35}
-@media(prefers-reduced-motion:no-preference){
- @supports (interpolate-size:allow-keywords) and selector(details::details-content){
-  .m-info details::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:0;transition:block-size .26s ease,opacity .2s ease,content-visibility .26s allow-discrete}
-  .m-info details[open]::details-content{block-size:auto;opacity:1}
- }
-}
 .migration .m-link{color:#095696;text-decoration:underline;text-underline-offset:3px}
 #consult{display:grid;grid-template-columns:1.14fr 1fr}
 .m-ad{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:center;gap:1em;padding:1.7em;color:white;background:#003c70}
