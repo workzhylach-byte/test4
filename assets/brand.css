@@ -85,6 +85,20 @@ body .search-box nav a:hover{color:#9d5200}
 
 @media(max-width:365px){.footer .countries{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* На широком экране высота баннера включает плавный переход под фото.
+   На главной этот переход раньше добавлял высоту внешней обёртке. */
+@media(min-width:741px){
+ :root{--desktop-hero-height:max(clamp(300px,10vw + 206px,380px),20vw)}
+ .home .welcome .cover{padding-bottom:0}
+ .home .welcome .intro-copy,
+ :root .visa-page .v-hero .v-wrap{
+   min-height:var(--desktop-hero-height);
+   padding-block:.7em var(--blend);
+   gap:.55em
+ }
+ .france .v-hero .v-wrap h1{font-size:clamp(32px,3.55vw,51px)}
+}
+
 /* Первый экран включает шапку в её исходном состоянии. */
 @media(max-width:740px){
  :root{--mobile-header:4.1rem;--mobile-screen:100vh}
