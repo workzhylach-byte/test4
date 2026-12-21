@@ -12,7 +12,8 @@
         ['Франция', '#franciya', 'fr'], ['Италия', '#italiya', 'it'],
         ['Греция', '#greciya', 'gr'], ['Австрия', '#avstriya', 'at'],
         ['Канада', '#kanada', 'ca'], ['Австралия', '#avstraliya', 'au'],
-        ['Япония', '#yaponiya', 'jp'], ['Швейцария', '#shveytsariya', 'ch']
+        ['Япония', '#yaponiya', 'jp'], ['Швейцария', '#shveytsariya', 'ch'],
+        ['Виза таланта во Францию', 'franciya/', 'fr']
       ]
     },
     {
@@ -20,6 +21,7 @@
       items: [
         ['ВНЖ Испании', '#spain', 'es'], ['ВНЖ Кипра', '#cyprus', 'cy'],
         ['ВНЖ Греции', '#greece', 'gr'], ['ВНЖ Италии', '#italy', 'it'],
+        ['ВНЖ Франции · Talent', '../vizy/franciya/', 'fr'],
         ['Гражданство Греции', '#citizenship', 'gr'], ['Репатриация в Израиль', '#israel', 'il']
       ]
     },
@@ -62,6 +64,7 @@
     links.className = 'site-options';
     for (const [title, path, flag] of group.items) {
       const item = link(group.path + path,title);
+      if (group.id === 'visas' && path === 'franciya/') item.style.gridColumn = '1 / -1';
       if (flag) {
         const badge = document.createElement('span');
         badge.setAttribute('aria-hidden','true');
