@@ -1,0 +1,127 @@
+/* Общие элементы страниц компании и контактов */
+.info-page .v-hero .v-wrap{padding-bottom:calc(var(--blend) + .9em);gap:1em}
+.info-page .v-art img{object-position:55% 52%}
+.info-page .v-hero .v-gold{font-size:1.16em;min-height:2.35em}
+.info-page .v-content{gap:clamp(24px,2.4vw,36px);padding-top:calc(var(--blend) + 1.1em)}
+.info-page .v-content:before{
+ background:radial-gradient(ellipse at 0 57%,#ffecd3,transparent 46%),radial-gradient(ellipse at 100% 62%,#cae7ff,transparent 48%),linear-gradient(#e2f1ff,#fff 55%,#e6f4ff)
+}
+.info-page .v-content:after{opacity:.42}
+.info-page .v-content [id]{scroll-margin-top:calc(4.1rem + 1em)}
+.info-page .v-content>*{min-width:0}
+.info-page .v-content .v-gold{font-size:1.04em;cursor:pointer}
+.info-page .info-title{display:flex;justify-content:center;align-items:center;text-align:center;gap:.55em;font-size:1.9em;margin-bottom:.6em;text-wrap:balance}
+.info-title:before,.info-title:after{content:"";flex:1;max-width:6em;height:2px;background:linear-gradient(90deg,transparent,#ef9b10)}
+.info-title:after{transform:scaleX(-1)}
+.info-panel,.info-facts,.review-band{border-radius:var(--radius);box-shadow:var(--soft);border:1px solid #fff}
+.info-panel{background:var(--panel);overflow:hidden}
+.info-page .info-panel h3{font-size:1.38em;margin-bottom:.3em}
+.info-panel p,.info-panel a:not(.v-gold),.intro{line-height:1.34}
+.info-panel p,.intro,.detail small{color:#344968}
+.info-panel a:not(.v-gold):hover,.review-band a:not(.v-gold):hover,.call-line a:hover{text-decoration:underline;text-underline-offset:.18em}
+.info-facts,.review-band{display:flex;align-items:center;justify-content:space-around;gap:.5em 0;padding:1.2em .6em;border-color:#ffc745;background:radial-gradient(ellipse at 40% -55%,#045e99,#002957 65%,#001a38);color:white}
+.info-facts li{flex:1;display:flex;align-items:center;justify-content:center;gap:.65em;padding:.2em .8em;min-width:0;align-self:stretch}
+.info-facts li+li{border-left:1px solid #edbb5d}
+.info-facts b,.info-facts span{display:block}
+.info-facts b{font-size:1.14em;line-height:1.05;font-weight:900}
+.info-facts span{margin-top:.25em;font-size:.88em}
+.info-facts svg{width:2.15em;height:2.15em;color:#ffcf24}
+.info-facts.light{background:var(--panel);color:var(--blue);border-color:#fff}
+.info-facts.light li{flex-direction:column;text-align:center;justify-content:flex-start}
+.info-facts.light svg{color:#f18a00}
+.info-facts.light b{font-size:1em}
+.info-facts.light span{color:#435675}
+/* Директор и команда */
+.founder{display:grid;grid-template-columns:31% 1fr;align-items:center}
+.portrait{position:relative;align-self:stretch;min-height:17em}
+.portrait img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.bio,.office>div,.request{padding:clamp(20px,2.25vw,36px)}
+.info-panel .eyebrow{display:flex;align-items:center;gap:1em;text-transform:uppercase;letter-spacing:.065em;font-weight:700;font-size:.85em;color:#96530a;margin-bottom:.55em}
+.eyebrow:after{content:"";width:6em;height:2px;background:linear-gradient(90deg,#f09600,#ffd46f55)}
+.bio h2,.request h2{margin-bottom:.4em;font-size:1.85em}
+.bio blockquote{margin-top:1em;border-left:4px solid #ffbd0c;background:linear-gradient(100deg,#fff3d4,#fffbf1);border-radius:.7em;padding:1em 1.3em;font-style:italic;line-height:1.4;color:#142e51}
+.intro{text-align:center;margin:-.35em auto 1.2em;max-width:41em;text-wrap:balance}
+.staff,.details{display:grid;gap:var(--gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+.staff article{text-align:center;padding:1em .7em 1.3em}
+.staff img{border-radius:50%;width:min(72%,196px);height:auto;margin:0 auto .8em;border:2px solid #ffd466;box-shadow:0 3px 12px #16305015}
+.staff span{color:#784308;background:linear-gradient(110deg,#ffdf81,#fff0c1);font-weight:700;font-size:.86em;border-radius:20px;padding:.18em 1em;display:inline-block}
+.staff p{margin:.65em auto 0;font-size:.95em}
+.review-band h2{color:#fff;font-size:1.45em}
+.review-band b,.review-band span,.review-band small{display:block}
+.review-band span{color:#ffd135;margin:.16em 0}
+.review-band a:not(.v-gold){border-left:1px solid #edbb5d;padding-left:1.6em}
+/* Способы связи и маршрут */
+.call-line,.messengers,.channel,.office p,.detail{display:flex;align-items:center;gap:.55em}
+.call-line{font-size:1.32em;font-weight:900;letter-spacing:.01em}
+.call-line svg{color:#ffcd1a;width:1em;height:1em}
+.details{grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
+.detail{gap:1em;padding:1.15em 1.3em;min-height:7em}
+.detail>div{min-width:0}
+.detail small{display:block;margin-top:.25em}
+.emblem{border-radius:.8em;width:2.9em;height:2.9em;display:grid;place-items:center;flex:none;color:#b86500;background:linear-gradient(145deg,#fff9e9,#ffe398);border:1px solid #ffcf65}
+.emblem svg{width:1.65em;height:1.65em}
+.detail a:not(.channel){color:#004e90;overflow-wrap:anywhere}
+.detail a svg{display:inline-block;width:1em;height:1em;vertical-align:middle}
+.messengers{gap:.65em 1em;flex-wrap:wrap}
+.channel{gap:.22em;color:var(--blue);font-weight:700}
+.channel.tg svg{color:#0da6e5}
+.channel.wa svg{color:#19ae54}
+.office{display:grid;grid-template-columns:56% 1fr;align-items:center}
+.office iframe{width:100%;height:100%;align-self:stretch;min-height:310px;border:0;background:#e1edf7}
+.office p{margin-bottom:.6em}
+.office p svg{color:#df8800;width:1.18em;height:1.18em}
+.office .v-gold{margin-top:.5em}
+.office>div h3{margin-bottom:.65em}
+/* Заявка через почтовое приложение */
+.request{display:grid;grid-template-columns:2fr 3fr;gap:2em;align-items:center}
+.request .messengers{margin-top:1.3em}
+.letter{display:grid;gap:.85em;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr))}
+.letter label{font-size:.92em;font-weight:700;color:var(--blue)}
+.letter :is(input,textarea){display:block;width:100%;margin-top:.28em;color:#0b2346;background:white;border-radius:.68em;padding:.68em .8em;min-height:46px;font:400 max(16px,.96em)/1.2 Roboto,sans-serif;border:1px solid #bbcbdf;resize:vertical}
+.letter .wide{grid-column:1/-1}
+.letter small{color:#3f5069;font-weight:400;line-height:1.3}
+.letter small a{text-decoration:underline}
+.letter button.v-gold{min-height:48px}
+@media(min-width:741px) and (max-width:1100px){
+ .info-page .v-hero .v-gold{min-width:0;font-size:1.8vw}
+ .details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .info-facts li{padding:.2em .5em}
+ .request{grid-template-columns:2fr 3fr;gap:1em}
+}
+@media(max-width:740px){
+ .info-page .v-hero .v-wrap{padding-bottom:.3em}
+ .info-page .v-hero p{max-width:24em}
+ .info-page .v-content{font-size:16px;gap:1.55em}
+ .info-page .info-title{font-size:clamp(21px,5.8vw,30px);gap:.35em}
+ .info-page .info-panel h3{font-size:1.23em}
+ .info-facts,.review-band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:1em 0;padding:1em .4em}
+ .info-facts li{flex-direction:column;justify-content:flex-start;font-size:.91em;padding:.4em}
+ .info-facts li:nth-child(odd),.review-band a:not(.v-gold){border:0;padding:0}
+ .info-facts li:nth-child(odd){padding:.4em}
+ .info-facts li:last-child:nth-child(odd),.review-band h2,.review-band .v-gold{grid-column:1/-1}
+ .info-facts li:last-child:nth-child(odd){border-top:1px solid #f1d89e;padding-top:1em}
+ .founder,.office,.request,.details{grid-template-columns:minmax(0,1fr)}
+ .portrait{min-height:0;aspect-ratio:1.32;width:100%;max-height:380px}
+ .bio,.office>div,.request{padding:1.05em}
+ .bio h2,.request h2{font-size:1.5em}
+ .bio blockquote{padding:.9em}
+ .staff{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em}
+ .staff article{padding:.85em .3em}
+ .staff img{width:74%}
+ .staff p{font-size:.88em;text-wrap:balance}
+ .staff span{font-size:.8em}
+ .review-band .v-gold{margin-inline:.5em}
+ .details{gap:.7em}
+ .detail{padding:1em;min-height:0;gap:.8em}
+ .detail .messengers{column-gap:.7em;font-size:.92em}
+ .office iframe{min-height:240px}
+ .request{gap:1.25em}
+ .letter{grid-template-columns:minmax(0,1fr)}
+ .letter small{font-size:.88em}
+ .eyebrow:after{display:none}
+}
+@media(max-width:360px){
+ .detail{padding:.85em .65em;gap:.55em}
+ .emblem{width:2.35em;height:2.35em}
+ .info-page .v-hero .v-gold{font-size:1.08em}
+}
