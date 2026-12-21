@@ -15,7 +15,7 @@
   dialog.innerHTML = '<button type="button" class="dismiss" aria-label="Закрыть">×</button><h2 id="search-title">Поиск по сайту</h2><input type="search" aria-label="Поиск" placeholder="Страна или услуга"><nav aria-label="Результаты поиска"></nav>';
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
-  const links = [['Популярные визовые направления','#popular-destinations'],['Испания — визы','#spain'],['Германия — визы','?service=de#callback'],['ВНЖ Франции — виза таланта','vizy/franciya/'],['Наши услуги и иммиграция в США','#services'],['Заказать звонок','#callback']];
+  const links = [['Популярные визовые направления','#popular-destinations'],['Испания — визы и ВНЖ Испании · Digital Nomad','vizy/ispaniya/'],['Германия — визы','?service=de#callback'],['ВНЖ Франции — виза таланта','vizy/franciya/'],['Наши услуги и иммиграция в США','#services'],['Заказать звонок','#callback']];
   for (const a of document.querySelectorAll('.header .nav a, .mm-sub a')) {
     const name = a.textContent.trim();
     const title = name === 'Все программы' ? 'ВНЖ и гражданство — все программы' : name;
