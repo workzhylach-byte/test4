@@ -169,3 +169,14 @@
     location.href = 'mailto:info@hotvisa.com?subject='+encodeURIComponent(title.textContent)+'&body='+encodeURIComponent(body);
   };
 })();
+
+// При переносе текста в баннере Греции сохраняем одинаковую высоту двух баннеров.
+(() => {
+  const greece = document.getElementById('greece');
+  const usa = document.getElementById('visa-usa');
+  if (!greece || !usa || !window.ResizeObserver) return;
+  new ResizeObserver(([entry]) => {
+    const height = entry.borderBoxSize?.[0]?.blockSize ?? greece.offsetHeight;
+    usa.style.setProperty('--ribbon-height', height + 'px');
+  }).observe(greece, { box: 'border-box' });
+})();
