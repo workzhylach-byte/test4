@@ -489,8 +489,24 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
 .usa-locations span+span svg{height:.81em;border-radius:.16em;box-shadow:0 1px 3px #15233f44}
 .home .usa-info .sun{justify-self:center;width:85%;min-height:2.45em;font-size:1.44em}
 @media(min-width:741px){
- .home .board .usa-offer h2{aspect-ratio:3.75;background-position:center 47.2%;font-size:clamp(42px,6.1vw,86px);padding-bottom:4.5%}
- .usa-info{padding-block:1.04em}
+ /* The offer follows one column of the three-card destinations grid. */
+ .board{--route-gap:1em;--route-image:2.02;--route-title:1.37;--route-badge:3em}
+ .home .usa-offer{
+  width:calc((100% - 2 * var(--route-gap)) / 3);margin-inline:auto;
+  container-type:inline-size;--usa-image:3.1;--usa-overlap:2.3cqw
+ }
+ .home .board .usa-offer h2{aspect-ratio:var(--usa-image);font-size:clamp(24px,9cqw,42px);padding:0 5% 6%}
+ .usa-info{
+  /* Match the route photo, half-badge and one padded title line, allowing more room for enlarged text. */
+  min-height:calc(100cqw / var(--route-image) - 100cqw / var(--usa-image) + var(--usa-overlap) + var(--route-badge) / 2 + 2.08em * var(--route-title));
+  grid-template-columns:45fr 55fr;align-content:space-evenly;row-gap:.36em;padding:.35em 0 .45em;margin-top:calc(-1 * var(--usa-overlap));
+  border-radius:.72em .72em 0 0
+ }
+ .usa-info span{font-size:clamp(12px,4.2cqw,19px)}
+ .usa-price{flex-direction:column;gap:.32em}
+ .usa-price strong{font-size:clamp(17px,6.1cqw,28px)}
+ .usa-locations{border-right:0;gap:.18em;padding:0 .2em}
+ .home .usa-info .sun{grid-column:1/-1;width:90%;font-size:clamp(14px,4.8cqw,22px);min-height:2.18em;padding:.25em .6em}
 }
 @media(max-width:740px){
  .home .board .usa-offer h2{font-size:clamp(30px,8.6vw,58px);padding-bottom:7%}
@@ -502,13 +518,13 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
  .home .usa-info .sun{grid-column:1/-1;width:92%;min-height:44px;font-size:clamp(17px,4.55vw,23px)}
 }
 /* Destinations between the citizenship banner and the visa steps. */
-.route-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
-.route-card{position:relative;display:block;overflow:hidden;color:inherit;text-decoration:none;--badge:3em;--inset:var(--unit)}
-.route-picture{display:block;aspect-ratio:2.02;background:url(visa-regions.jpg) 50% 0 / auto 302% no-repeat}
+.route-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--route-gap,1em)}
+.route-card{position:relative;display:block;overflow:hidden;color:inherit;text-decoration:none;--badge:var(--route-badge,3em);--inset:var(--unit)}
+.route-picture{display:block;aspect-ratio:var(--route-image,2.02);background:url(visa-regions.jpg) 50% 0 / auto 302% no-repeat}
 .route-card:nth-child(2) .route-picture{background-position:66% 49.9%}
 .route-card:nth-child(3) .route-picture{background-position:50% 100%}
 .route-badge{display:block;position:relative;margin:calc(var(--badge) * -.5) 0 0 var(--inset);width:var(--badge);height:var(--badge);overflow:hidden;border-radius:50%;border:2px solid white;box-shadow:0 2px 5px #0c23432b}
-.route-card h3{padding:.28em 2.4em .7em var(--inset);font-size:1.37em;line-height:1.1}
+.route-card h3{padding:.28em 2.4em .7em var(--inset);font-size:calc(var(--route-title,1.37) * 1em);line-height:1.1}
 .route-card br{display:none}
 .route-go{position:absolute;bottom:.78em;right:.84em;display:grid;place-items:center;width:2em;aspect-ratio:1;border-radius:50%;background:linear-gradient(#fffaaf,#ffdf3b 36%,#ffbf00);border:1px solid #f5c022;color:#080e1e;box-shadow:0 2px 4px #70500b30}
 .route-go svg{width:56%;transition:transform .2s}
@@ -517,7 +533,7 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
  .route-card:hover .route-go svg{transform:translateX(10%)}
 }
 @media(max-width:1050px){
- .route-card h3{font-size:1.22em}
+ .board{--route-title:1.22}
 }
 @media(max-width:740px){
  .home #visa-directions .rule{font-size:clamp(17px,5.14vw,26px);gap:.35em;letter-spacing:-.04em;text-align:center}
