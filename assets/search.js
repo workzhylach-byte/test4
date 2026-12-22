@@ -16,6 +16,9 @@
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
   const links = [
+    ['Наши услуги — помощь в оформлении виз','uslugi/'],
+    ['Расчёт стоимости — калькулятор цен','raschet-stoimosti/'],
+    ['Наша команда — специалисты HOT VISA','o-kompanii/komanda/'],
     ['ВНЖ Кипра — проживание на Кипре','vnzh/kipr/'],
     ['Греция — ВНЖ в Греции','vnzh/greciya/'],
     ['Репатриация в Израиль','repatriaciya/izrail/'],
@@ -26,17 +29,17 @@
     ["Австрия — виза в Австрию","vizy/avstriya/"],
     ["Япония — виза в Японию","vizy/yaponiya/"],
     ["Швейцария — виза в Швейцарию","vizy/shveytsariya/"],
-    ['Популярные визовые направления','#popular-destinations'],['Канада — виза в Канаду','vizy/kanada/'],['Австралия — виза в Австралию','vizy/avstraliya/'],['Италия — ВНЖ в Италии','vnzh/italiya/'],['Греция — гражданство Греции','grazhdanstvo/greciya/'],['Испания — визы и ВНЖ Испании · Digital Nomad','vizy/ispaniya/'],['Германия — визы','?service=de#callback'],['ВНЖ Франции — виза таланта','vizy/franciya/'],['Наши услуги и иммиграция в США','#services'],['Заказать звонок','#callback']];
+    ['Популярные визовые направления','#popular-destinations'],['Канада — виза в Канаду','vizy/kanada/'],['Австралия — виза в Австралию','vizy/avstraliya/'],['Италия — ВНЖ в Италии','vnzh/italiya/'],['Греция — гражданство Греции','grazhdanstvo/greciya/'],['Испания — визы и ВНЖ Испании · Digital Nomad','vizy/ispaniya/'],['Германия — визы','?service=de#callback'],['ВНЖ Франции — виза таланта','vizy/franciya/'],['Иммиграция в США','#services'],['Заказать звонок','#callback']];
   for (const a of document.querySelectorAll('.header .nav a, .mm-sub a')) {
     const name = a.textContent.trim();
     const title = name === 'Все программы' ? 'ВНЖ и гражданство — все программы' : name;
     if (!links.some(([,path]) => new URL(path,root).href === a.href)) links.push([title,a.href]);
   }
   function results(){
-    const words=input.value.toLowerCase().trim().split(/\s+/);
+    const words=input.value.toLowerCase().replaceAll('ё','е').trim().split(/\s+/);
     nav.replaceChildren();
     for (const [name,path] of links){
-      if(!words.every(word=>name.toLowerCase().includes(word)))continue;
+      if(!words.every(word=>name.toLowerCase().replaceAll('ё','е').includes(word)))continue;
       const a=document.createElement('a');
       a.textContent=name;
       a.href=new URL(path,root);

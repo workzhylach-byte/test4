@@ -6,6 +6,10 @@
   const list = drawer.querySelector('.mm-nav > ul');
   const groups = [
     {
+      path:'o-kompanii/',label:'О компании',all:'О компании',id:'company',
+      items:[['Наша команда','komanda/']]
+    },
+    {
       path: 'vizy/', label: 'Визы', all: 'Все визы', id: 'visas',
       items: [
         ['Англия', 'angliya/', 'gb'], ['США', 'ssha/', 'us'],
@@ -92,6 +96,16 @@
     if (top) top.replaceWith(groupMenu(group,false));
     if (row) row.closest('li').replaceWith(groupMenu(group,true));
   }
+  const services = link('uslugi/', 'Наши услуги');
+  const mobileServices = document.createElement('li');
+  mobileServices.className = 'mm-item mm-row';
+  mobileServices.append(services.cloneNode(true));
+  nav.querySelector('#desktop-company')?.parentElement.before(services);
+  list.querySelector('#mobile-company')?.parentElement.before(mobileServices);
+  const mobileEstimate = document.createElement('li');
+  mobileEstimate.className = 'mm-item mm-row';
+  mobileEstimate.append(link('raschet-stoimosti/', 'Расчёт стоимости'));
+  mobileServices.after(mobileEstimate);
   nav.prepend(home);
   list.prepend(mobileHome);
 
