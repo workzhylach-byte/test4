@@ -1,0 +1,2 @@
+.guide-il{--focus:70%;--city:url(hero.jpg);--scene:url(coast.jpg)}
+.guide-il .v-content::before{background:linear-gradient(165deg,#fff0da,#f7fbff 34%,#fef5e8 65%,#e5f1ff)}
