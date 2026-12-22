@@ -1,0 +1,83 @@
+/* Мобильная обложка команды. Высоту экрана и шапки задаёт brand.css. */
+:root .people .with-portraits .v-wrap {
+  --portrait: min(54vw, 32svh, 320px);
+  --space: clamp(12px, 2.8svh, 30px);
+  width:100%;
+  justify-content:center;
+  gap:0;
+  padding:clamp(16px,4svh,42px) 0 max(calc(var(--blend) + 10px), env(safe-area-inset-bottom));
+}
+.people .with-portraits .v-art::after {
+  background:linear-gradient(180deg,#001937ee,#00234699 36%,#041e3cd9 59%,#021932fa 87%);
+}
+.people .with-portraits .v-art img {filter:blur(2px);transform:scale(1.02)}
+.people .with-portraits .crumbs,.people .with-portraits .v-wrap>a {display:none}
+.visa-page.people .with-portraits h1 {
+  font-size:clamp(30px,9vw,50px);
+  letter-spacing:-.035em;
+}
+.people .with-portraits .v-wrap>p {
+  font:400 clamp(15px,4.35vw,21px)/1.34 Roboto,sans-serif;
+  max-width:min(91%,23em);
+  margin: .65em auto 0;
+  color:#e7f1ff;
+}
+.team-picker {display:grid;justify-items:center;gap:var(--space);width:100%;margin-top:calc(var(--space)*1.6)}
+.team-faces {
+  position:relative;display:grid;place-items:center;
+  width:100%;height:var(--portrait);isolation:isolate;
+  touch-action:pan-y pinch-zoom;user-select:none;
+}
+.team-faces button {
+  position:absolute;width:var(--portrait);height:var(--portrait);
+  background:linear-gradient(135deg,#fff9bd,#f0a424 45%,#fff5b0 69%,#db9412);
+  border-radius:50%;padding:3px;box-shadow:0 10px 24px #0005;
+  cursor:pointer;
+}
+.team-faces img{border-radius:50%;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#fff}
+.team-faces .current{z-index:2;cursor:default;pointer-events:none}
+.team-faces .current::after {
+  content:"";position:absolute;inset:-8px;border:1px solid #ffdc8599;border-radius:inherit
+}
+.team-faces .previous,.team-faces .next {z-index:1;filter:brightness(.7)}
+.team-faces .previous {transform:translateX(-70%) scale(.64)}
+.team-faces .next {transform:translateX(70%) scale(.64)}
+.team-faces .away {transform:scale(.45);opacity:0;pointer-events:none}
+.team-switch {
+  display:grid;align-items:center;grid-template-columns:44px 1fr 44px;
+  width:min(90%,420px);gap:7px;margin-top:8px;
+}
+.team-switch button {
+  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+  color:#ffda69;background:#082a50b3;border:1px solid #ffda6999;cursor:pointer
+}
+.team-switch svg{width:24px;height:24px}
+.team-prev svg{transform:rotate(90deg)}
+.team-next svg{transform:rotate(-90deg)}
+.team-caption strong {display:block;font:800 clamp(22px,6.6vw,32px)/1.2 Montserrat,Roboto,sans-serif}
+.team-caption span {
+  display:block;margin-top:5px;color:#ffdd85;font:500 clamp(15px,4vw,18px)/1.25 Roboto,sans-serif;
+  min-height:2.5em;text-wrap:balance;
+}
+.team-dots {display:flex;gap:7px;margin-top:calc(-.48 * var(--space))}
+.team-dots span {width:7px;height:7px;border-radius:5px;background:#ffffff61}
+.team-dots .selected {width:23px;background:#ffca28}
+.people .v-hero .team-ask{width:min(82%,340px);min-height:clamp(48px,6.8svh,58px);margin:0;font-size:clamp(17px,4.6vw,21px)}
+@media(prefers-reduced-motion:no-preference){
+ .team-faces button {transition:transform .4s cubic-bezier(.22,.7,.25,1),filter .3s,opacity .28s}
+ .team-dots span {transition:width .3s,background .3s}
+}
+@media(max-height:680px){
+ :root .people .with-portraits .v-wrap{--space:13px;--portrait:min(51vw,29svh);padding-block:12px var(--blend)}
+ .people .with-portraits .v-wrap>p{margin-top:6px}
+ .team-caption strong{font-size:21px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ :root .people .with-portraits .v-wrap{--portrait:min(35vw,42svh);--space:9px;justify-content:center;padding-left:44%}
+ .visa-page.people .with-portraits h1{font-size:clamp(23px,5vw,33px)}
+ .team-faces{position:absolute;left:2%;top:calc(50% - var(--portrait)/2 - 22px);width:40%;overflow:clip;height:calc(var(--portrait) + 18px);border-radius:2em}
+ .team-faces :is(.next,.previous){opacity:0;pointer-events:none}
+ .people .with-portraits .v-wrap>p{display:none}
+ .team-switch{margin:0}
+ .team-picker{margin-top:10px}
+}

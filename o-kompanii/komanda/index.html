@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="../../assets/agency.css">
 <script src="../../assets/faq.js" defer></script>
 <script src="../../assets/agency.js" defer></script>
+<link rel="stylesheet" href="team-hero.css?v=1" media="(max-width:740px)">
+<script src="team-hero.js?v=1" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -81,7 +83,20 @@
   <li class="mm-item"><div class="mm-row"><a href="../../kontakty/">Контакты</a></div></li></ul></nav><div class="mm-foot"><a class="mm-call" href="tel:+78004442924"><svg><use href="#i-phone"/></svg><span><b>8 800 444-29-24</b><small>Бесплатно по России</small></span></a><div class="mm-msg"><a href="https://t.me/hotvisa_team" class="tg"><svg><use href="#i-tg"/></svg>Telegram</a><a href="https://wa.me/79251171777" class="wa"><svg><use href="#i-wa"/></svg>WhatsApp</a></div><div class="mm-info"><div><svg><use href="#i-pin"/></svg>Москва, ул. Садово-Сухарская,<br>д. 8, этаж 7, оф. 305</div><div><svg><use href="#i-cal"/></svg>Пн–Пт 09:00–19:00, сб 11:00–17:00, вс — выходной</div></div></div></div></div>
 
 <main class="visa-page agency people"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="visa-wave" clipPathUnits="objectBoundingBox"><path d="M.295 0C.16 .15 .208 .83 0 1H1V0Z"/></clipPath></defs></svg>
-  <section class="v-hero"><div class="v-art"><img fetchpriority="high" src="../../assets/moscow.webp" alt=""></div><div class="v-wrap"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../">Главная</a> › <a href="../../o-kompanii/">О компании</a> › Наша команда</nav><h1>Наша <em>команда</em></h1><p>Знакомьтесь со специалистами,<br> которые помогут вам с оформлением.</p><a class="v-gold" href="#specialists">Задать вопрос <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
+  <section class="v-hero"><div class="v-art"><picture><source media="(max-width:740px)" srcset="../../assets/office-globe.jpg"><img fetchpriority="high" src="../../assets/moscow.webp" alt=""></picture></div><div class="v-wrap"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../">Главная</a> › <a href="../../o-kompanii/">О компании</a> › Наша команда</nav><h1>Наша <em>команда</em></h1><p>Знакомьтесь со специалистами,<br> которые помогут вам с оформлением.</p>
+    <div class="team-picker" hidden role="region" aria-label="Выбор менеджера" aria-roledescription="Карусель">
+      <div class="team-faces"></div>
+      <div class="team-switch">
+        <button type="button" aria-label="Предыдущий менеджер" class="team-prev"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="team-caption" aria-live="polite" aria-atomic="true">
+          <strong></strong><span></span>
+        </div>
+        <button type="button" aria-label="Следующий менеджер" class="team-next"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+      </div>
+      <div class="team-dots" aria-hidden="true"></div>
+      <button type="button" class="v-gold team-ask">Задать вопрос <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+    <a class="v-gold" href="#specialists">Задать вопрос <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
 <div class="v-wrap v-content"><section class="pane chief"><img src="../../assets/nikos.webp" width="480" height="480" alt="Никос Икономидис"><div><strong>Генеральный директор</strong><h2>Никос Икономидис</h2><p>С 2002 года работает в сфере туризма, визовых и миграционных услуг. Руководит командой, контролирует качество обслуживания и развивает партнёрскую сеть.</p><div class="facts-row"><svg aria-hidden="true"><use href="#i-cal"/></svg><div><b>Более 20 лет</b> опыта в отрасли</div><svg aria-hidden="true"><use href="#i-globe"/></svg><div><b>Партнёры</b> в 50 странах</div></div></div></section><h2 class="section-title" id="specialists">Наши специалисты</h2><p class="pick">Выберите менеджера по направлению вашей поездки.</p><div class="managers"><article class="pane"><img src="../../assets/artem.webp" width="480" height="480" alt="Артём" loading="lazy"><h3>Артём</h3><b>Менеджер</b><p>Великобритания, США и Канада</p><button type="button" class="v-gold" data-topic="Вопрос менеджеру — Артём" data-detail="Великобритания, США и Канада" aria-label="Задать вопрос — Артём">Задать вопрос <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></article>
 <article class="pane"><img src="../../assets/gismat.webp" width="480" height="480" alt="Гисмат" loading="lazy"><h3>Гисмат</h3><b>Менеджер</b><p>ВНЖ Испании и Греции</p><button type="button" class="v-gold" data-topic="Вопрос менеджеру — Гисмат" data-detail="ВНЖ Испании и Греции" aria-label="Задать вопрос — Гисмат">Задать вопрос <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></article>
 <article class="pane"><img src="../../assets/viktoria.webp" width="480" height="480" alt="Виктория" loading="lazy"><h3>Виктория</h3><b>Менеджер</b><p>Страны Шенгенской зоны</p><button type="button" class="v-gold" data-topic="Вопрос менеджеру — Виктория" data-detail="Страны Шенгенской зоны" aria-label="Задать вопрос — Виктория">Задать вопрос <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></article>
