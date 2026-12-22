@@ -489,24 +489,26 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
 .usa-locations span+span svg{height:.81em;border-radius:.16em;box-shadow:0 1px 3px #15233f44}
 .home .usa-info .sun{justify-self:center;width:85%;min-height:2.45em;font-size:1.44em}
 @media(min-width:741px){
- /* The offer follows one column of the three-card destinations grid. */
- .board{--route-gap:1em;--route-image:2.02;--route-title:1.37;--route-badge:3em}
+ /* Use the same height as one destination card, including its half-badge and padded title. */
+ .board{container-type:inline-size;--route-gap:1em;--route-image:2.02;--route-title:1.37;--route-badge:3em}
  .home .usa-offer{
-  width:calc((100% - 2 * var(--route-gap)) / 3);margin-inline:auto;
-  container-type:inline-size;--usa-image:3.1;--usa-overlap:2.3cqw
+  --photo-width:calc((100cqw - 2 * var(--route-gap)) / 3 - 2px);
+  display:grid;grid-template-columns:58% 42%;
+  min-height:calc(var(--photo-width) / var(--route-image) + var(--route-badge) / 2 + 2.08em * var(--route-title) + 2px)
  }
- .home .board .usa-offer h2{aspect-ratio:var(--usa-image);font-size:clamp(24px,9cqw,42px);padding:0 5% 6%}
+ .home .board .usa-offer h2{
+  aspect-ratio:auto;background-size:cover,auto 302%;background-position:center,85% 49.9%;
+  font-size:clamp(34px,5.1cqw,76px);padding:0 6% 4%;min-width:0
+ }
  .usa-info{
-  /* Match the route photo, half-badge and one padded title line, allowing more room for enlarged text. */
-  min-height:calc(100cqw / var(--route-image) - 100cqw / var(--usa-image) + var(--usa-overlap) + var(--route-badge) / 2 + 2.08em * var(--route-title));
-  grid-template-columns:45fr 55fr;align-content:space-evenly;row-gap:.36em;padding:.35em 0 .45em;margin-top:calc(-1 * var(--usa-overlap));
-  border-radius:.72em .72em 0 0
+  margin:0;padding:1em 4%;grid-template-columns:45fr 55fr;align-content:center;gap:1.2em 0;
+  border-radius:0;border-left:3px solid #ffc326
  }
- .usa-info span{font-size:clamp(12px,4.2cqw,19px)}
- .usa-price{flex-direction:column;gap:.32em}
- .usa-price strong{font-size:clamp(17px,6.1cqw,28px)}
- .usa-locations{border-right:0;gap:.18em;padding:0 .2em}
- .home .usa-info .sun{grid-column:1/-1;width:90%;font-size:clamp(14px,4.8cqw,22px);min-height:2.18em;padding:.25em .6em}
+ .usa-info span{font-size:clamp(14px,1.56cqw,23px)}
+ .usa-price{flex-direction:column;gap:.45em}
+ .usa-price strong{font-size:clamp(21px,2.4cqw,36px)}
+ .usa-locations{border-right:0;gap:.3em;padding:0 0 0 .45em}
+ .home .usa-info .sun{grid-column:1/-1;width:90%;font-size:clamp(18px,1.88cqw,27px);min-height:2.32em;padding:.25em .6em}
 }
 @media(max-width:740px){
  .home .board .usa-offer h2{font-size:clamp(30px,8.6vw,58px);padding-bottom:7%}
