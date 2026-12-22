@@ -488,6 +488,10 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
 .usa-locations{border-inline:1px solid #b5c5dc;display:grid;justify-content:center;gap:.32em;padding:.2em .4em}
 .usa-locations span+span svg{height:.81em;border-radius:.16em;box-shadow:0 1px 3px #15233f44}
 .home .usa-info .sun{justify-self:center;width:85%;min-height:2.45em;font-size:1.44em}
+@media(min-width:741px){
+ .home .board .usa-offer h2{aspect-ratio:3.75;background-position:center 47.2%;font-size:clamp(42px,6.1vw,86px);padding-bottom:4.5%}
+ .usa-info{padding-block:1.04em}
+}
 @media(max-width:740px){
  .home .board .usa-offer h2{font-size:clamp(30px,8.6vw,58px);padding-bottom:7%}
  .usa-info{grid-template-columns:43fr 57fr;row-gap:1em;padding:1em 0;margin-top:-3.5%;font-family:"Roboto Condensed",Roboto,Arial,sans-serif}
