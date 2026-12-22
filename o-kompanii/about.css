@@ -1,0 +1,76 @@
+/* Сведения о компании. Общие стили контактов и команды остаются в company.css. */
+.o-kompanii .company-numbers b{font-size:1.55em}
+.company-numbers svg{width:2.55em;height:2.55em}
+.company-numbers li{gap:1em}
+.company-numbers span{font-size:.98em}
+.company-story{display:grid;grid-template-columns:55% 45%}
+.story-copy{padding:clamp(24px,2.4vw,40px)}
+.story-copy h2{font-size:1.95em;text-wrap:balance}
+.story-copy>p:not(.eyebrow){margin-top:.75em}
+.company-story p,.company-values p,.company-team p{line-height:1.42;text-wrap:pretty}
+.story-mission{margin-top:1.1em;padding:.1em 0 .1em 1em;border-left:3px solid #ffbd0c}
+.story-mission h3{color:#8f4c00}
+.story-photo{position:relative;isolation:isolate;background:#1a3352}
+.story-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% center;z-index:-1}
+.story-photo a{
+ position:absolute;bottom:1.1em;left:1.1em;display:inline-flex;align-items:center;
+ gap:.55em;min-height:44px;padding:.65em 1em;background:#001c3bed;color:white;
+ border:1px solid #fbd277;border-radius:3em;font-weight:700
+}
+.story-photo svg{width:1em;height:1em;color:#ffcf24}
+.company-places,.company-values ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.company-places a{
+ position:relative;isolation:isolate;overflow:hidden;min-height:11.5em;
+ display:flex;align-items:flex-end;justify-content:space-between;color:#fff;
+ padding:1.1em;gap:.45em;border-radius:var(--radius);background:#002550;box-shadow:var(--soft)
+}
+.company-places img,.company-places a::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.company-places a::before{content:"";z-index:-1;background:linear-gradient(transparent 25%,#001f4799 60%,#011734 100%)}
+.company-places h3{color:inherit;font-size:1.32em;margin-bottom:.24em;text-shadow:0 1px 5px #001631}
+.company-places span{font-size:.94em}
+.company-places svg{height:2em;width:2em;padding:.48em;border-radius:50%;background:linear-gradient(#fff598,#ffd51d 48%,#ffb300);color:#00142c}
+.company-values ul{gap:0;padding:1.5em 0;list-style:none}
+.company-values li{padding:0 1.4em}
+.company-values li+li{border-left:1px solid #e6c685}
+.company-values svg{color:#c57003;width:2.2em;height:2.2em;margin-bottom:.56em}
+.company-team{
+ display:flex;align-items:center;justify-content:space-between;gap:1em;
+ background:linear-gradient(108deg,#ffefcb,#fffbf6 64%,#ffe8ba);border-color:#f6cb7e;
+ padding:1.3em 1.7em
+}
+.company-team p{margin-top:.32em}
+.company-team .v-gold{flex-shrink:0;min-width:12em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .company-places img{transition:transform .45s ease}
+ .company-places a:hover img{transform:scale(1.055)}
+}
+@media(min-width:741px) and (max-width:1050px){
+ .company-story{grid-template-columns:58% 42%}
+ .company-places a{padding:.86em}
+ .company-places h3{font-size:1.17em}
+ .company-values li{padding:0 1em}
+}
+@media(max-width:740px){
+ .o-kompanii .company-numbers{grid-template-columns:repeat(3,1fr);padding:.95em .2em;align-items:start}
+ .o-kompanii .company-numbers li,.o-kompanii .company-numbers li:last-child{grid-column:auto;border-top:0;padding:.1em .25em;gap:.48em}
+ .o-kompanii .company-numbers li+li{border-left:1px solid #edbb5d}
+ .o-kompanii .company-numbers b{font-size:clamp(14px,4.1vw,22px)}
+ .company-numbers span{font-size:clamp(12px,3.2vw,16px);text-wrap:balance;line-height:1.23}
+ .company-numbers svg{width:1.9em;height:1.9em}
+ .company-story,.company-places,.company-values ul{grid-template-columns:minmax(0,1fr)}
+ .story-copy{padding:1.15em}
+ .story-copy h2{font-size:1.52em}
+ .story-photo{aspect-ratio:1.75}
+ .story-photo a{font-size:.9em;left:.75em;bottom:.65em}
+ .company-places a{min-height:clamp(144px,37vw,215px);padding:1em}
+ .company-places h3{font-size:1.25em}
+ .company-places span{font-size:.875em}
+ .company-values ul{padding:0 1em}
+ .company-values li{display:flex;gap:.8em;padding:1.1em 0}
+ .company-values li+li{border:0;border-top:1px solid #edd7ae}
+ .company-values svg{width:1.65em;height:1.65em}
+ .company-values .info-panel h3,.story-mission h3{font-size:1.15em}
+ .company-team{flex-direction:column;text-align:center;padding:1.18em 1em;text-wrap:balance}
+ .company-team h2{font-size:1.35em}
+ .company-team .v-gold{width:100%;min-height:44px}
+}
