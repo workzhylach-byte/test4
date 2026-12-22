@@ -16,6 +16,9 @@
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
   const links = [
+    ['ВНЖ Кипра — проживание на Кипре','vnzh/kipr/'],
+    ['Греция — ВНЖ в Греции','vnzh/greciya/'],
+    ['Репатриация в Израиль','repatriaciya/izrail/'],
     ["США — виза в США","vizy/ssha/"],
     ["Франция — виза во Францию","vizy/franciya-shengen/"],
     ["Италия — виза в Италию","vizy/italiya/"],
