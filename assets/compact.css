@@ -11,7 +11,7 @@
 .home .sun .symbol,body .footer .sun .symbol{width:1.1em;height:1em;flex:none;color:#080904}
 .sun .ic{stroke-width:2.7}
 body .footer{
- --u:clamp(12px,1.7vw,21px);--yellow:#ffcb07;
+ --u:clamp(12px,1.7vw,21px);--footer-divider:1.5px solid #ffca65;
  margin:1.2em auto 0;padding:0 1.5% .6em;border:0;border-radius:2.5em 2.5em 0 0;
  background:radial-gradient(ellipse at top,#073967,#001f43 68%,#00172f);
  color:white;font:500 var(--u)/1.08 Roboto,Arial,sans-serif;letter-spacing:-.012em;
@@ -22,11 +22,11 @@ body .footer{
 .footer .foot-cta h2{display:flex;align-items:center;justify-content:center;gap:.65em;font:900 1.72em/.97 Roboto,Arial,sans-serif;letter-spacing:-.02em;color:white;text-shadow:0 2px 3px #001326}
 .chat-mark{position:relative;display:grid;place-items:center;line-height:1;letter-spacing:.01em;color:#002048;width:1.85em;height:1.27em;border-radius:.54em;flex:none;background:linear-gradient(#fff3a1,#ffca00 64%,#ed9004);filter:drop-shadow(0 3px 3px #0008)}
 .chat-mark:after{content:"";position:absolute;bottom:-.24em;left:.37em;border:.17em solid transparent;border-left-color:#ed9004;border-top-color:#ed9004}
-.foot-cta p{border-left:.21em solid var(--yellow);padding-inline:1em;color:white;font-size:1em;line-height:1.06}
+.foot-cta p{border-left:var(--footer-divider);padding-inline:1em;color:white;font-size:1em;line-height:1.06}
 body .footer .sun{font-size:1.46em;min-height:2em;padding-inline:.6em}
 .foot-data{grid-template-columns:27% 31% 22% 20%;border-top:1.5px solid #f3cf86;border-radius:1.6em 1.6em 0 0;padding:.6em .2em .4em}
 .foot-data>*{display:flex;gap:.63em;align-items:flex-start;justify-content:center;padding:.1em .5em;position:relative;color:white}
-.foot-data>*+*:before{content:"";position:absolute;top:50%;left:0;height:3em;transform:translateY(-50%);border-left:1.5px solid #ffca65}
+.foot-data>*+*:before{content:"";position:absolute;top:50%;left:0;height:3em;transform:translateY(-50%);border-left:var(--footer-divider)}
 .foot-data .symbol{width:1.75em;height:1.75em;color:#ffcb07;flex:none;filter:drop-shadow(0 2px 1px #0008)}
 .foot-data .hotline{font-size:1.62em;font-weight:900;gap:.26em;align-items:center;letter-spacing:-.025em;white-space:nowrap;padding-inline:0}
 .foot-data .hotline .symbol{width:1.1em;height:1.1em}
