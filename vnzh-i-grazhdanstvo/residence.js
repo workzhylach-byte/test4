@@ -18,7 +18,6 @@
     if(mm.classList.contains('open') && getComputedStyle(burger).display==='none')openMM(false);
   });
 
-  const detail = document.querySelector('#m-detail');
   const form = document.querySelector('#m-request');
   const topic = form.querySelector('.topic');
   const client = form.elements.client, phone = form.elements.phone;
@@ -26,22 +25,8 @@
     topic.querySelector('span').textContent = value;
     topic.hidden = !value;
   }
-  document.querySelectorAll('[data-open]').forEach(button => {
-    button.onclick = () => {
-      const id = button.dataset.open;
-      detail.querySelectorAll('[data-info]').forEach(box => box.hidden = box.dataset.info !== id);
-      document.querySelector('#m-heading').textContent = document.getElementById(id).querySelector('h3').textContent;
-      detail.showModal();
-    };
-  });
-  detail.querySelector('.dismiss').onclick = () => detail.close();
-  detail.onclick = e => {
-    const r = detail.getBoundingClientRect();
-    if (e.target === detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) detail.close();
-  };
   document.querySelectorAll('[data-request]').forEach(link => {
     link.onclick = () => {
-      if (detail.open) detail.close();
       choose(link.dataset.request);
       client.focus({preventScroll:true});
     };
