@@ -8,11 +8,11 @@
     {
       path: 'vizy/', label: 'Визы', all: 'Все визы', id: 'visas',
       items: [
-        ['Англия', 'angliya/', 'gb'], ['США', '#ssha', 'us'],
-        ['Франция', '#franciya', 'fr'], ['Италия', '#italiya', 'it'],
-        ['Греция', '#greciya', 'gr'], ['Австрия', '#avstriya', 'at'],
+        ['Англия', 'angliya/', 'gb'], ['США', 'ssha/', 'us'],
+        ['Франция', 'franciya-shengen/', 'fr'], ['Италия', 'italiya/', 'it'],
+        ['Греция', 'greciya/', 'gr'], ['Австрия', 'avstriya/', 'at'],
         ['Канада', 'kanada/', 'ca'], ['Австралия', 'avstraliya/', 'au'],
-        ['Япония', '#yaponiya', 'jp'], ['Швейцария', '#shveytsariya', 'ch'],
+        ['Япония', 'yaponiya/', 'jp'], ['Швейцария', 'shveytsariya/', 'ch'],
         ['Виза таланта во Францию', 'franciya/', 'fr'], ['Испания', 'ispaniya/', 'es']
       ]
     },

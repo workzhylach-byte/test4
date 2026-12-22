@@ -138,3 +138,19 @@
 .guide-it{--focus:55%;--scene:url(../vnzh/italiya/positano.jpg);--city:url(../vnzh/italiya/rome.jpg)}
 @media(min-width:741px){.guide-gr .v-content::after{aspect-ratio:681/375}}
 .guide-gr{--focus:64%;--scene:url(athens.jpg);--city:url(../grazhdanstvo/greciya/oia.jpg)}
+
+/* Краткосрочные визы. Фон и панорама для каждого направления. */
+.guide-visa-us{--focus:56%;--scene:url(../vizy/ssha/san-francisco.jpg);--city:url(../vizy/ssha/manhattan.jpg)}
+.guide-visa-fr{--focus:64%;--scene:url(../vizy/franciya-shengen/provence.jpg);--city:url(../vizy/franciya-shengen/paris.jpg)}
+.guide-visa-it{--focus:68%;--scene:url(../vizy/italiya/tuscany.jpg);--city:url(../vizy/italiya/venice.jpg)}
+.guide-visa-gr{--focus:63%;--scene:url(../vizy/greciya/meteora.jpg);--city:url(../vizy/greciya/santorini.jpg)}
+.guide-visa-at{--focus:63%;--scene:url(../vizy/avstriya/vienna.jpg);--city:url(../vizy/avstriya/hallstatt.jpg)}
+.guide-visa-ch{--focus:53%;--scene:url(../vizy/shveytsariya/lucerne.jpg);--city:url(../vizy/shveytsariya/matterhorn.jpg)}
+.guide-visa-jp{--focus:72%;--scene:url(../vizy/yaponiya/tokyo.jpg);--city:url(../vizy/yaponiya/fuji.jpg)}
+.guide-visa-fr .v-content::before{background:linear-gradient(165deg,#fff1ec,#eef1ff 42%,#faf5ff 75%,#e7f2fe)}
+.guide-visa-it .v-content::before{background:linear-gradient(165deg,#fff5de,#edf7f0 40%,#fff5ed 74%,#e6f4fd)}
+.guide-visa-jp .v-content::before{background:linear-gradient(160deg,#fff0f2,#f3effc 38%,#fff6f5 68%,#eef6ff)}
+.guide-visa-gr .v-content::before,.guide-visa-ch .v-content::before{background:linear-gradient(175deg,#ecfaff,#f5faff 38%,#e5f4fc 68%,#fff9ee)}
+.guide-visa-at .v-content::before{background:linear-gradient(160deg,#ecf8fa,#faf4e5 50%,#eef8f7)}
+.guide-visa-jp .v-art img,.guide-visa-ch .v-art img,.guide-visa-fr .v-art img{object-position:var(--focus) top}
+@media(max-width:740px){.visa-page :is(.guide-visa-ch-hero,.guide-visa-fr-hero,.guide-visa-at-hero){--country-title:clamp(22px,7vw,37px)}}
