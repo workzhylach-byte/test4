@@ -1,0 +1,2 @@
+.guide-cy{--focus:74%;--city:url(hero.jpg);--scene:url(coast.jpg)}
+.guide-cy .v-content::before{background:linear-gradient(165deg,#fff2d6,#e2f8f6 36%,#f9fcff 70%,#e0f1fa)}
