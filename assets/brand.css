@@ -134,3 +134,27 @@ body .search-box nav a:hover{color:#9d5200}
  .visa-page.kontakty .v-hero .v-art img{object-position:85% center}
  .visa-page.reviews .v-hero .v-art img{object-position:69% 35%}
 }
+
+/* Один номер на этап. Декоративные стрелки соединяют центры соседних номеров. */
+.cards .process ol{list-style:none;padding-inline-start:0}
+body .journey ol li .symbol,body :is(.v-process,.m-info,.steps,.gd-process,.es-process,.fr-process) ol li svg{display:none}
+.home .journey ol li{gap:.65em;line-height:1.16}
+.home .journey li b{align-self:center}
+.visa-page .v-process li b{position:static;background:linear-gradient(#ffeb76,#ffad00);color:#082342;width:1.9em;height:1.9em}
+.visa-page .v-process ol li{gap:.64em;line-height:1.16}
+@media(min-width:741px){
+ .visa-page .v-process ol{align-items:start;padding-block:1.1em}
+ .visa-page .v-process li{padding-inline:.4em;text-wrap:balance}
+ .visa-page .v-process li+li:before{top:.67em}
+ .visa-page .m-info ol li{flex:1 1 0;min-width:0;hyphens:none}
+ .visa-page .m-info ol li+li:after{top:.61em;transform:translate(-50%,-50%)}
+ .visa-page :is(.steps,.gd-process,.fr-process,.es-process) ol li:not(:last-child)::after{top:.78em;transform:translateY(-50%)}
+}
+body dialog:is(.v-dialog,#m-detail,#post) h2{padding-inline-end:44px;overflow-wrap:anywhere;line-height:1.14}
+/* Геометрия стрелки не зависит от набора эмодзи на телефоне. */
+.visa-page :is(.gd-links,.uk-links,.es-links,.fr-links) a span[aria-hidden]{display:none}
+body #m-detail .m-link{display:flex;align-items:center;justify-content:space-between;gap:.6em}
+.visa-page :is(.gd-links,.uk-links,.es-links,.fr-links) a::after,#m-detail .m-link::after{
+ content:"";flex:none;width:1.12em;height:1.12em;background:#d88100;
+ clip-path:polygon(0 44%,76% 44%,47% 15%,55% 7%,98% 50%,55% 93%,47% 85%,76% 56%,0 56%)
+}

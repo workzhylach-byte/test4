@@ -78,3 +78,25 @@
  .visa-page .country-hero .v-gold{min-height:48px}
 }
 
+.visa-page :is(.es-note,.gd-note,.fr-note,.uk-note,.gd-intro,.es-intro,.fr-copy,.uk-copy) h2:has(+ p){
+ margin-bottom:clamp(14px,1vw,18px);line-height:1.12
+}
+@media(min-width:741px){
+ .visa-page .country-hero h1{max-width:46%}
+ .visa-page .country-hero h1 span{min-width:0;text-wrap:balance}
+ .visa-page .country-hero h1 em{display:inline;white-space:nowrap}
+}
+@media(max-width:740px){
+ .country-hero{--country-title:clamp(26px,8.35vw,43px)}
+ .country-au{--country-title:clamp(23px,7.36vw,39px)}
+ .visa-page .country-hero h1{font-size:var(--country-title);justify-content:flex-start;text-align:left;align-items:flex-start}
+ .visa-page .country-hero p{margin-inline:calc(1.3 * var(--country-title)) 0;text-align:left}
+ .country-hero + .v-content > :first-child nav{display:flex;align-items:center;justify-content:space-between;padding-inline:clamp(12px,4vw,25px)}
+ .country-hero + .v-content > :first-child nav a{padding-inline:0;font-size:clamp(13px,3.8vw,17px)}
+ .visa-page :is(.fr-bar,.es-bar) .info-facts{padding:18px 0;gap:16px 0}
+ .visa-page :is(.fr-bar,.es-bar) .info-facts li{align-items:stretch;padding:0 clamp(8px,2.9vw,18px)}
+ .visa-page :is(.fr-bar,.es-bar) .info-facts a{width:100%;gap:7px;align-items:center}
+ .visa-page :is(.fr-bar,.es-bar) .info-facts b{font-size:clamp(14px,3.9vw,17px);line-height:1.16;text-wrap:balance}
+ .visa-page .fr-bar .info-facts li:last-child{padding-top:16px}
+ .visa-page .fr-bar .info-facts li:last-child a{justify-content:center}
+}
