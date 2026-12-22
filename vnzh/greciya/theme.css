@@ -1,0 +1,2 @@
+.guide-hellas{--focus:64%;--city:url(hero.jpg);--scene:url(coast.jpg)}
+.guide-hellas .v-content::before{background:linear-gradient(165deg,#dbf2ff,#f9fdff 33%,#edf7ff 67%,#fff5ed)}
