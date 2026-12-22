@@ -188,3 +188,11 @@ details+details{border-top:1px solid #d7e3ed}
  .migration .v-hero .sun{font-size:.9em}
 }
 
+@media(max-width:740px){
+ .m-why ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:1.2em}
+ .m-why ul li{grid-column:span 2;padding-inline:.3em}
+ .m-why ul li:nth-child(-n+2){grid-column:span 3}
+ .m-why ul li:nth-child(3){border:0}
+ .m-why ul li:nth-child(4){border-left:1px solid #e7bc6594}
+ .m-why li span{max-width:100%;line-height:1.2;font-family:"Roboto Condensed",Roboto,sans-serif}
+}
