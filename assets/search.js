@@ -12,6 +12,7 @@
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
   const links = [
+    ['Услуги — визы, ВНЖ, гражданство и иностранные карты','uslugi/'],
     ['Иностранные карты — Кыргызстан и Таджикистан','inostrannye-karty/'],
     ['Запись на подачу','uslugi/zapis-na-podachu.html'],
     ['Полное сопровождение','uslugi/polnoe-soprovozhdenie.html'],

@@ -29,7 +29,17 @@ body{background:var(--paper,#edf6fe)}
 .home .office-film video{
  display:block;position:absolute;inset:0 auto 0 2.55%;width:100%;height:100%;
  object-fit:cover;object-position:50% 57%;clip-path:url(#office-wave);background:#102944;
- filter:brightness(1.05) contrast(1.02) sepia(.1) saturate(1.08)
+ filter:brightness(1.055) contrast(1.045) saturate(1.05)
+}
+.office-film{
+ --gloss:linear-gradient(115deg,#c7f1ff0d 18%,#d1f6ff38 31%,#f2fcff47 31.15%,#ddf8ff0a 47%,transparent 56%),
+         linear-gradient(175deg,#84d7ff55,#82ceff20 47%,#318cdd17)
+}
+@media(min-width:741px){
+ .home .office-film::after{
+  content:"";position:absolute;inset:0 auto 0 2.55%;width:100%;clip-path:url(#office-wave);
+  background:var(--gloss);pointer-events:none
+ }
 }
 .home .tour-toggle{
  position:absolute;right:clamp(16px,2vw,40px);top:clamp(14px,1.3vw,24px);
@@ -41,7 +51,11 @@ body{background:var(--paper,#edf6fe)}
 .tour-toggle.playing::before{margin:0;width:13px;height:15px;box-sizing:border-box;border:0;border-inline:4px solid currentColor}
 .tour-toggle:is(:focus-visible,:hover){background:#052849;color:#ffce00;border-color:#ffce00}
 @media(max-width:740px){
- .home .office-film video{left:0;clip-path:none;object-position:center}
+ .home .office-film video{
+  left:0;clip-path:none;object-position:center 40%;
+  top:-13%;mask-image:linear-gradient(#000 65%,transparent 100%)
+ }
+ .home .welcome .intro-copy{justify-content:flex-end;padding-bottom:max(var(--blend),8svh)}
  .home .tour-toggle{bottom:auto;top:10px;right:12px;width:40px;height:40px}
 }
 .intro-copy{max-width:1440px;margin:auto;padding:.67em 0 1em 2.45em;min-height:14.25em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.44em}
@@ -246,7 +260,10 @@ body{background:var(--paper,#edf6fe)}
  }
  .office img{margin:0;clip-path:none;object-position:62% 30%}
  .office:after{content:"";position:absolute;inset:0;background:linear-gradient(#0814288c,#0814289e 40%,#081428e6)}
- .office.office-film:after{background:#0319334d;pointer-events:none}
+ .office.office-film:after{
+  background:linear-gradient(#00193606,#001c3626 24%,#021b397d 48%,#01162db0),var(--gloss);
+  pointer-events:none
+ }
  .welcome .office-film + .intro-copy :is(.phone-title,.hero-m){text-shadow:0 1px 3px #00132b,0 1px 7px #00132bdb}
  .welcome .office-film + .intro-copy .hm-stats svg{filter:drop-shadow(0 1px 2px #00132bdd)}
  .welcome .office-film + .intro-copy .hero-cb{background:#061c386b}

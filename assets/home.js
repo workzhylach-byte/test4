@@ -62,7 +62,7 @@
     });
   }
   function selectFormat() {
-    const file = new URL(phone.matches ? 'office-visit-phone' : 'office-visit-wide', assets).href;
+    const file = new URL(phone.matches ? 'office216-phone' : 'office216-wide', assets).href;
     if (src === file + '.mp4') return;
     film.pause();
     retried = false;
