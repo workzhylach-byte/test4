@@ -1,9 +1,5 @@
 (() => {
   const root = new URL('../',document.currentScript.src);
-  const reviews = new URL('otzyvy/',root);
-  for (const link of document.querySelectorAll('.header a[href$="#reviews"],.mm a[href$="#reviews"],.rt-btn[href="/otzyvy/"]')) {
-    link.href = reviews.href;
-  }
   const residence = new URL('vnzh-i-grazhdanstvo/',root);
   for (const link of document.querySelectorAll('.header a[href$="#migration"],.mm a[href$="#migration"]')) {
     link.href = residence.href + (link.closest('.mm-sub') ? '#programs' : '');
@@ -16,6 +12,7 @@
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
   const links = [
+    ['Иностранные карты — Кыргызстан и Таджикистан','inostrannye-karty/'],
     ['Запись на подачу','uslugi/zapis-na-podachu.html'],
     ['Полное сопровождение','uslugi/polnoe-soprovozhdenie.html'],
     ['Срочное оформление','uslugi/srochnoe-oformlenie.html'],
@@ -38,6 +35,7 @@
     ['Популярные визовые направления','#popular-destinations'],['Канада — виза в Канаду','vizy/kanada/'],['Австралия — виза в Австралию','vizy/avstraliya/'],['Италия — ВНЖ в Италии','vnzh/italiya/'],['Греция — гражданство Греции','grazhdanstvo/greciya/'],['Испания — визы и ВНЖ Испании · Digital Nomad','vizy/ispaniya/'],['Германия — визы','?service=de#callback'],['ВНЖ Франции — виза таланта','vizy/franciya/'],['Иммиграция в США','#services'],['Заказать звонок','#callback']];
   for (const a of document.querySelectorAll('.header .nav a, .mm-sub a')) {
     const name = a.textContent.trim();
+    if (name === 'Отзывы') continue;
     const title = name === 'Все программы' ? 'ВНЖ и гражданство — все программы' : name;
     if (!links.some(([,path]) => new URL(path,root).href === a.href)) links.push([title,a.href]);
   }

@@ -28,13 +28,6 @@
         ['ВНЖ Франции · Talent', '../vizy/franciya/', 'fr'],
         ['Гражданство Греции', '../grazhdanstvo/greciya/', 'gr'], ['Репатриация в Израиль', '../repatriaciya/izrail/', 'il']
       ]
-    },
-    {
-      path: 'inostrannye-karty/', label: 'Иностранные карты', all: 'Иностранные карты — обзор', id: 'cards',
-      items: [
-        ['Подобрать карту', '#choose'], ['Что учесть при выборе', '#terms'],
-        ['Как оформить карту', '#process'], ['Консультация', '#consult']
-      ]
     }
   ];
   const url = path => new URL(path, root).href;
@@ -85,6 +78,17 @@
   }
 
   nav.setAttribute('aria-label','Главное меню');
+  // На старых страницах меню встроено прямо в HTML.
+  for (const item of [...nav.querySelectorAll('a'), ...list.querySelectorAll('a')]) {
+    if (item.textContent.trim() === 'Отзывы') {
+      (item.closest('.mm-item') || item).remove();
+    } else if (item.textContent.trim() === 'Иностранные карты') {
+      item.replaceWith(link('inostrannye-karty/', 'Иностранные карты'));
+    }
+  }
+  for (const item of document.querySelectorAll('a[href$="otzyvy/"]')) {
+    item.href = url('#reviews');
+  }
   const home = link('', 'Главная');
   home.classList.add('site-home');
   const mobileHome = document.createElement('li');
