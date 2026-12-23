@@ -591,7 +591,9 @@ body:has(>.design-picker) .home+.footer{padding-bottom:calc(78px + env(safe-area
 }
 
 @media(min-width:741px){
- .home .intro-copy p{margin-left:0}
+ .home .intro-copy h1{font-size:min(2.06em,3.3vw);line-height:1.04}
+ .home .wide-title em{font-size:1.28em}
+ .home .intro-copy p{margin-left:0;font-size:1.22em;line-height:1.12}
  .home .facts{grid-template-columns:1fr 1.12fr 1fr 1fr;padding-block:.68em}
  .home .facts>:is(div,a){align-items:flex-start;gap:.56em;padding-inline:.35em}
  .home .facts .symbol,.home .facts .big-star{align-self:flex-start;flex:none;margin-top:0;width:2.4em;height:2.4em}
