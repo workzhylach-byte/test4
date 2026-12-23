@@ -19,7 +19,6 @@
     ['Визовая консультация','uslugi/konsultatsiya.html'],
     ['Проверка документов','uslugi/proverka-dokumentov.html'],
     ['Заполнение анкеты','uslugi/zapolnenie-ankety.html'],
-    ['Наши услуги — помощь в оформлении виз','uslugi/'],
     ['Расчёт стоимости — калькулятор цен','raschet-stoimosti/'],
     ['Наша команда — специалисты HOT VISA','o-kompanii/komanda/'],
     ['ВНЖ Кипра — проживание на Кипре','vnzh/kipr/'],
