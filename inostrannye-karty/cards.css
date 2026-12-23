@@ -1,9 +1,44 @@
-body{background:radial-gradient(ellipse at 50% 25%,#fff9,transparent 65%),#eaf3fc}
+body{background:#e8f3fe}
+.bc-intro.visa-page{overflow:visible;background:none;position:relative;z-index:1}
+.bc-intro .v-hero{margin-bottom:0}
+.bc-intro .crumbs{font-size:.82em;word-spacing:.12em}
+.bc-intro .crumbs a{font-weight:700;color:white}
+.bc-intro .crumbs a:hover{color:#ffd21b}
+.bc-intro .v-art{container-type:size}
+.bc-intro .v-art::before{
+ content:"";position:absolute;inset:0 0 0 1.65%;clip-path:url(#visa-wave);
+ background:#06477c url(banking.webp) 98% top / max(112%,337cqh) auto no-repeat
+}
+.bc-intro .v-hero .v-gold{font-size:1.24em}
+.bc-intro .v-gold .bc-icon{width:1.2em;height:1em}
+.bc-landscape{position:relative;isolation:isolate}
+.bc-landscape:before{
+ content:"";position:absolute;inset:-72px 0 0;z-index:-1;
+ background:linear-gradient(90deg,#f1f8ff24,#f6faffc9 20% 80%,#f1f8ff24),url(silk-road.webp) center / 100% 100% no-repeat;
+ mask-image:linear-gradient(transparent,#000 6% 87%,transparent)
+}
+@media(max-width:1550px){
+ .bc-landscape:before{opacity:.66}
+}
+@media(max-width:740px){
+ .bc-intro .v-art::before{inset:0 0 auto;height:min(63%,118vw);clip-path:none;background-size:auto 267%;background-position:83% top;mask-image:linear-gradient(#000 66%,transparent)}
+ .bc-intro.visa-page .v-hero .v-art:after{background:linear-gradient(#001e3b08,#001b3c12 30%,#001a3bad 58%,#011734ab)}
+ :root .bc-intro.visa-page .v-hero .v-wrap{justify-content:flex-end;padding-bottom:max(var(--blend),10svh);gap:clamp(12px,2.4svh,24px)}
+ .bc-intro .v-hero h1{font-size:clamp(24px,7.3vw,40px)}
+ .bc-intro .v-hero .v-gold{font-size:clamp(16px,4.6vw,20px);min-height:48px}
+ .bc-landscape:before{
+  background:linear-gradient(90deg,#eef8ff6b,#eef8ffb3 30% 70%,#eef8ff6b),
+    url(silk-road.webp) center top / 100% min(120vw,46%) no-repeat,
+    url(silk-road.webp) center bottom / 100% min(120vw,46%) no-repeat;
+  mask-image:linear-gradient(transparent,#000 6%,#000 min(86vw,32%),transparent min(118vw,46%)),
+    linear-gradient(to top,transparent,#000 10%,#000 min(84vw,30%),transparent min(118vw,46%))
+ }
+}
 .banking{
- --navy:#07152d;--amber:#ffab05;--border:#ffcb54;--gap:1.24em;
- color:var(--navy);margin:0 auto;width:min(95.6%,1396px);
- font:500 clamp(15px,1.94vw,27px)/1.12 Roboto,Arial,sans-serif;
- letter-spacing:-.03em;padding-top:.7em
+ --navy:#07152d;--amber:#ffab05;--border:#ffcb54;--gap:1.6em;
+ color:var(--navy);margin:0 auto;width:min(96%,1396px);
+ font:500 clamp(15px,1.72vw,24px)/1.15 "Roboto Condensed",Roboto,Arial,sans-serif;
+ letter-spacing:-.014em;padding-top:clamp(22px,2.4vw,40px)
 }
 .banking :is(h1,h2){font-weight:900;line-height:1.04;letter-spacing:-.038em}
 .banking :is(section,article){scroll-margin-top:100px}
@@ -13,33 +48,17 @@ body{background:radial-gradient(ellipse at 50% 25%,#fff9,transparent 65%),#eaf3f
 .banking .bc-button{
  display:inline-flex;align-items:center;justify-content:center;gap:1em;min-height:max(44px,2.4em);
  padding:.45em 1.15em;border-radius:4em;border:1px solid #f6bd34;
- color:#120e04;font-weight:900;line-height:1.06;letter-spacing:-.023em;text-align:center;
- background:linear-gradient(180deg,#fff1ad,#ffd768 32%,#ffb923);
+ color:#120e04;font-family:Roboto,Arial,sans-serif;font-weight:900;line-height:1.06;letter-spacing:-.023em;text-align:center;
+ background:linear-gradient(#fff7bd,#ffdc39 42%,#ffce08 66%,#ffb608);
  box-shadow:inset 0 1px 1px #fff9,0 .22em .4em #06204330;
  transition:transform .18s,filter .18s
 }
 .bc-button .bc-icon{width:1.28em;height:1em}
 .bc-button:hover{filter:brightness(1.055);transform:translateY(-2px)}
-.bc-hero,.bc-contact{
- position:relative;overflow:hidden;border:2px solid var(--border);border-radius:1.45em;background:#06233f;
- color:white;box-shadow:0 .2em .5em #183e6236
-}
-.bc-hero{
- isolation:isolate;min-height:14.2em;padding:1em 2% 1.2em 9.5%;display:flex;flex-direction:column;
- justify-content:center;align-items:flex-start
-}
-.bc-hero:before{
- content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(90deg,transparent 0%,#00254d70 11%,#00244c69 42%,transparent 65%),
- url("banking.webp") center top/100% auto no-repeat
-}
-.bc-hero h1{font-size:2.42em;text-transform:uppercase;text-shadow:0 .06em .14em #021a3799}
-.bc-hero h1 span{display:block;color:#ffdc6b}
-.bc-hero p{margin:.25em 0 .45em 1.2em;font-size:1.37em;line-height:1.05;text-shadow:0 2px 6px #00132f}
-.bc-hero .bc-button{font-size:1.15em;margin-left:1em}
-.bc-box{border:1px solid #fffc;border-radius:1.1em;background:linear-gradient(155deg,#fff 22%,#f8fbff 70%,#eaf2fa);
+.bc-contact{color:white;border:2px solid var(--border);box-shadow:0 .2em .5em #183e6236}
+.bc-box{border:1px solid #fffc;border-radius:clamp(15px,1.65vw,24px);background:linear-gradient(165deg,#fff 35%,#f3f7fd);
  box-shadow:0 2px 3px #15395b22,0 .32em .65em #16395d1c}
-.bc-countries,.bc-section,.bc-contact{margin-top:var(--gap)}
+.bc-section,.bc-contact{margin-top:var(--gap)}
 .bc-countries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em}
 .bc-country{display:grid;grid-template-columns:47% 1fr;overflow:hidden;min-height:12.25em}
 .bc-photo{position:relative;container-type:size;overflow:hidden}
@@ -49,13 +68,13 @@ body{background:radial-gradient(ellipse at 50% 25%,#fff9,transparent 65%),#eaf3f
 }
 .bc-photo.tj:before{background-position:right var(--offset) bottom 0}
 .bc-copy{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:.62em;padding:.85em .7em}
-.bc-copy h2{display:flex;align-items:center;gap:.45em;font-size:1.23em}
+.bc-copy h2{display:flex;align-items:center;gap:.45em;font-size:1.36em}
 .bc-flag{width:2em;border-radius:.28em;flex:none;box-shadow:0 1px 4px #03122521}
-.bc-copy ul{display:grid;gap:.35em;font-size:.88em;line-height:1.12}
+.bc-copy ul{display:grid;gap:.35em;font-size:.94em;line-height:1.12}
 .bc-copy li{display:flex;align-items:baseline;gap:.35em}
 .bc-copy li:before{content:"✓";flex:none;text-align:center;align-self:start;background:linear-gradient(#ffdf13,#ffbc00);border-radius:50%;font:bold 1em/1.1 Arial;width:1.1em;color:#100f06}
 .bc-copy .bc-button{font-size:.96em;gap:.9em;padding-inline:.6em}
-.bc-section h2{font-size:1.68em;display:flex;align-items:center;gap:.66em;padding-left:.66em;margin-bottom:.46em}
+.bc-section h2{color:#0b2346;font-size:1.68em;display:flex;align-items:center;gap:.66em;padding-left:.66em;margin-bottom:.46em}
 .bc-section h2 .bc-icon{color:var(--amber);width:1.45em;height:1.32em;stroke-width:2}
 .bc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65em;padding-inline:.22em;list-style:none}
 .bc-grid li{display:flex;align-items:center;justify-content:center;min-height:4.05em;gap:.85em;padding:.6em .4em;font-weight:700;line-height:1.06}
@@ -80,18 +99,9 @@ body{background:radial-gradient(ellipse at 50% 25%,#fff9,transparent 65%),#eaf3f
 .bc-contact .bc-button{font-size:.94em;padding:.5em;gap:.5em}
 .bc-contact p{font-size:max(13px,.72em);font-weight:400;text-align:center;line-height:1.35;letter-spacing:0}
 .bc-contact p a{color:#ffdc74}
-.bc-dialog{margin:auto;padding:32px;width:min(92%,490px);color:var(--navy);border:0;border-radius:22px;font:400 18px/1.5 Roboto,Arial,sans-serif;box-shadow:0 12px 64px #00173342}
-.bc-dialog::backdrop{background:#031931ad}
-.bc-dialog h2{font-size:26px;margin-right:28px}
-.bc-dialog p{margin:18px 0}
-.bc-dialog .bc-close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:#26435b;font-size:30px}
-.bc-dialog .bc-button{width:100%}
-.banking+.footer{border-radius:0;padding-top:.4em}
-.banking+.footer .foot-data{border-top:0}
+.bc-contact .bc-details{margin:0 0 1em;text-align:left;color:#edf5ff;font-size:max(15px,.84em)}
+.banking .bc-contact:focus-visible{outline-color:var(--border)}
 @media(min-width:741px) and (max-width:980px){
- .bc-hero{padding-left:6%}
- .bc-hero h1{font-size:2.15em}
- .bc-hero:before{background-size:cover,auto 267%}
  .bc-country{grid-template-columns:43% 1fr}
  .bc-copy{padding:.75em .55em}
  .bc-copy h2{font-size:1.13em}
@@ -102,13 +112,8 @@ body{background:radial-gradient(ellipse at 50% 25%,#fff9,transparent 65%),#eaf3f
  .bc-grid li{gap:.5em}
 }
 @media(max-width:740px){
- .banking{width:100%;font-size:clamp(15px,4vw,18px);--gap:1.5em;padding-top:0}
- .banking>section:not(.bc-hero){width:min(94%,560px);margin-inline:auto}
- .bc-hero{min-height:calc(100svh - 60px);padding:clamp(228px,49svh,510px) 4vw 8svh;align-items:center;text-align:center;justify-content:center;border:0;border-radius:0;background:#032141}
- .bc-hero:before{height:min(58%,108vw);background:linear-gradient(transparent 62%,#032141 99%),url("banking.webp") 84% top/auto 266% no-repeat}
- .bc-hero h1{font-size:clamp(25px,7.65vw,44px);text-wrap:balance}
- .bc-hero p{font-size:1.34em;margin:.86em 0 1.1em}
- .bc-hero .bc-button{font-size:1.08em;margin:0;min-height:3em;gap:.75em}
+ .banking{width:100%;font:500 clamp(15px,4vw,18px)/1.15 Roboto,Arial,sans-serif;--gap:1.5em;padding-top:20px}
+ .banking>section{width:min(94%,560px);margin-inline:auto}
  .bc-countries{grid-template-columns:1fr;gap:1em}
  .bc-country{grid-template-columns:44% 1fr;min-height:11.5em}
  .bc-copy ul{font-size:max(14px,.92em)}
@@ -131,6 +136,7 @@ body{background:radial-gradient(ellipse at 50% 25%,#fff9,transparent 65%),#eaf3f
  .bc-contact>.bc-icon{display:none}
  .bc-contact>div{border:0;padding:0}
  .bc-contact h2{text-align:center;margin-bottom:.7em}
+ .bc-contact .bc-details{text-align:center}
  .bc-contact form{grid-template-columns:1fr}
  .bc-contact label{min-height:48px}
  .bc-contact .bc-button{font-size:1.05em;min-height:48px}
@@ -141,10 +147,6 @@ body{background:radial-gradient(ellipse at 50% 25%,#fff9,transparent 65%),#eaf3f
  .bc-copy h2{font-size:1.04em}
  .bc-grid li{font-size:.91em;gap:.4em}
 }
-@media(max-height:520px) and (max-width:740px){
- .bc-hero{padding:2em 50% 2em 2%;align-items:flex-start}
- .bc-hero:before{height:100%;background:linear-gradient(90deg,#032141 15%,#032141ad 43%,transparent 62%),url("banking.webp") 77% top/auto 266% no-repeat}
- .bc-hero h1{font-size:clamp(18px,4vw,27px)}
- .bc-hero .bc-button{font-size:.92em}
-}
+
 @media(prefers-reduced-motion:reduce){.bc-button{transition:none!important}}
+
