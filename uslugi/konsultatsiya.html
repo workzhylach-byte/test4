@@ -14,15 +14,15 @@
 <link rel="stylesheet" href="../assets/site-header.css?v=clean1">
 <link rel="stylesheet" href="../assets/brand.css?v=525f2e4">
 <script src="../assets/navigation.js?v=services" defer></script>
-<script src="../assets/search.js?v=options1" defer></script>
+<script src="../assets/search.js?v=options2" defer></script>
 <link rel="stylesheet" href="../assets/compact.css">
 <link rel="stylesheet" href="../vizy/catalog.css?v=4">
 <link rel="stylesheet" href="../assets/faq.css">
 <link rel="stylesheet" href="../assets/agency.css">
 <script src="../assets/faq.js" defer></script>
-<script src="../assets/agency.js" defer></script>
-<link rel="stylesheet" href="detail.css?v=1">
-<script src="detail.js?v=1" defer></script>
+
+<link rel="stylesheet" href="detail.css?v=2">
+<script src="detail.js?v=2" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -80,7 +80,7 @@
   <li class="mm-item"><div class="mm-row"><a href="../inostrannye-karty/">Иностранные карты</a></div></li>
   <li class="mm-item"><div class="mm-row"><a href="../o-kompanii/">О компании</a></div></li>
   <li class="mm-item"><div class="mm-row"><a href="../otzyvy/">Отзывы</a></div></li>
-  <li class="mm-item"><div class="mm-row"><a href="../kontakty/">Контакты</a></div></li></ul></nav><div class="mm-foot"><a class="mm-call" href="tel:+78004442924"><svg><use href="#i-phone"/></svg><span><b>8 800 444-29-24</b><small>Бесплатно по России</small></span></a><div class="mm-msg"><a href="https://t.me/hotvisa_team" class="tg"><svg><use href="#i-tg"/></svg>Telegram</a><a href="https://wa.me/79251171777" class="wa"><svg><use href="#i-wa"/></svg>WhatsApp</a></div><div class="mm-info"><div><svg><use href="#i-pin"/></svg>Москва, ул. Садово-Сухарская,<br>д. 8, этаж 7, оф. 305</div><div><svg><use href="#i-cal"/></svg>Пн–Пт 09:00–19:00, сб 11:00–17:00, вс — выходной</div></div></div></div></div>
+  <li class="mm-item"><div class="mm-row"><a href="../kontakty/">Контакты</a></div></li></ul></nav><div class="mm-foot"><a class="mm-call" href="tel:+78004442924"><svg><use href="#i-phone"/></svg><span><b>8 800 444-29-24</b><small>Бесплатно по России</small></span></a><div class="mm-msg"><a href="https://t.me/hotvisa_team" class="tg"><svg><use href="#i-tg"/></svg>Telegram</a><a href="https://wa.me/79251171777" class="wa"><svg><use href="#i-wa"/></svg>WhatsApp</a></div><div class="mm-info"><div><svg><use href="#i-pin"/></svg>Москва, ул. Лесная, д. 43,<br>офисы 221–225</div><div><svg><use href="#i-cal"/></svg>Пн–Пт 09:00–19:00, сб 11:00–17:00, вс — выходной</div></div></div></div></div>
 
 <main class="visa-page agency service-detail" style="--art:url(../assets/aegean-harbour.jpg)"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="visa-wave" clipPathUnits="objectBoundingBox"><path d="M.295 0C.16 .15 .208 .83 0 1H1V0Z"/></clipPath></defs></svg>
   <section class="v-hero">
@@ -111,7 +111,7 @@
       </div>
     </section>
     <div class="pair">
-      <section class="pane prep" aria-labelledby="prep-title">
+      <section class="pane prep" data-summary="Хочу обсудить" aria-labelledby="prep-title">
         <h2 id="prep-title">План консультации</h2>
         <output aria-live="polite" aria-label="Отмечено">0 / 4</output>
         <progress value="0" max="4" aria-label="Подготовка"></progress>
@@ -119,6 +119,7 @@
         <label><input type="checkbox"> Даты выезда и возвращения</label>
         <label><input type="checkbox"> Цель поездки и состав группы</label>
         <label><input type="checkbox"> Вопросы о предыдущих визах</label>
+        <button class="v-gold compose" type="button" aria-haspopup="dialog">Составить заявку <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </section>
       <section class="pane" id="faq"><h2>Частые вопросы</h2>
         <details><summary>Можно обсудить несколько стран?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Да. Укажите страны и примерный маршрут, чтобы специалист мог сравнить варианты подготовки.</p></details>
@@ -135,7 +136,19 @@
       </div>
     </section>
   </div>
-  <dialog id="question" aria-labelledby="caption"><button type="button" class="dismiss" aria-label="Закрыть">×</button><h2 id="caption">Консультация</h2><p id="detail"></p><form class="letter" action="mailto:info@hotvisa.com" method="post" enctype="text/plain"><label>Телефон<input type="tel" autocomplete="tel" name="phone" placeholder="+7 (___) ___-__-__" required></label><label>Ваш вопрос<textarea rows="3" name="msg" required></textarea></label><button class="v-gold" type="submit">Подготовить письмо <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><small>Откроется почтовое приложение. Отправьте письмо на <a href="mailto:info@hotvisa.com">info@hotvisa.com</a> или позвоните <a href="tel:+78004442924">8 800 444-29-24</a>.</small></form></dialog></main>
+  <dialog id="question" aria-labelledby="caption">
+    <button class="dismiss" type="button" aria-label="Закрыть">×</button>
+    <h2 id="caption">Ваша заявка</h2>
+    <p class="summary"></p>
+    <label>Комментарий <textarea rows="3" maxlength="600" placeholder="Укажите страну, даты поездки и ваши вопросы."></textarea></label>
+    <small>Не указывайте паспортные данные. Выберите, где открыть черновик, и отправьте сообщение в приложении.</small>
+    <div class="channels">
+      <a href="https://t.me/hotvisa_team" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+      <a href="https://wa.me/79251171777" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a href="mailto:info@hotvisa.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Почта</a>
+    </div>
+    <button type="button" class="copy">Скопировать текст заявки</button><span class="result" role="status"></span>
+  </dialog></main>
 <footer class="footer">
   <div class="foot-cta">
     <h2><span class="chat-mark" aria-hidden="true">•••</span>Остались<br>вопросы?</h2>
@@ -144,7 +157,7 @@
   </div>
   <div class="foot-data">
     <a class="hotline" href="tel:+78004442924"><svg class="symbol" aria-hidden="true"><use href="#i-phone"/></svg>8 800 444-29-24</a>
-    <address><svg class="symbol" aria-hidden="true"><use href="#i-pin"/></svg><span>г. Москва, ул. Садово-Сухарская,<br>д. 8, этаж 7, оф. 305</span></address>
+    <address><svg class="symbol" aria-hidden="true"><use href="#i-pin"/></svg><span>г. Москва, ул. Лесная, д. 43,<br>офисы 221–225</span></address>
     <div class="opening"><svg class="symbol" aria-hidden="true"><use href="#i-cal"/></svg><span>Режим работы<br>Пн–Пт 09:00 – 19:00<br>Сб 11:00 – 17:00<br>Вс — выходной</span></div>
     <div class="networks">
       <a href="https://t.me/hotvisa_team" aria-label="Telegram"><svg class="symbol" aria-hidden="true"><use href="#i-tg"/></svg></a>

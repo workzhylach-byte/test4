@@ -39,3 +39,16 @@
  .service-detail .advice{padding:1.3em 1em;text-wrap:balance}
  .service-detail .related a{font-size:1.05em}
 }
+.service-detail .prep .compose{grid-column:1/-1;margin-top:.7em;min-height:46px;font-size:1.04em;width:100%}
+.service-detail .prep h2{margin-bottom:0}
+.service-detail #question .summary{white-space:pre-line;background:#eff6ff;line-height:1.4;border-radius:14px;padding:.85em;margin:.9em 0;overflow-wrap:anywhere}
+.service-detail #question small{display:block;margin:.7em 0}
+.service-detail #question .channels{display:flex;flex-wrap:wrap;gap:.45em}
+.channels a{display:flex;align-items:center;justify-content:center;gap:.4em;flex:1 1 116px;background:#066caa;color:white;min-height:46px;font-size:17px;font-weight:700;border-radius:24px;padding:.4em .5em}
+.channels a:nth-child(2){background:#087843}
+.channels a:last-child{background:#092d54}
+.channels a:hover{filter:brightness(.92)}
+.channels svg{width:1.12em;height:1.12em}
+#question .copy,#question .result{width:100%;display:block;text-align:center;color:#055595}
+#question .copy{margin-top:.55em;font-weight:700;min-height:44px}
+@media(max-width:740px){.visa-page.agency.service-detail .v-hero h1{font-size:clamp(26px,8.2vw,52px)}}
