@@ -100,12 +100,17 @@
     if (top) top.replaceWith(groupMenu(group,false));
     if (row) row.closest('li').replaceWith(groupMenu(group,true));
   }
-  const services = link('uslugi/', 'Услуги');
-  const mobileServices = document.createElement('li');
-  mobileServices.className = 'mm-item mm-row';
-  mobileServices.append(services.cloneNode(true));
-  nav.querySelector('#desktop-company')?.parentElement.before(services);
-  list.querySelector('#mobile-company')?.parentElement.before(mobileServices);
+  const services = {
+    path: 'uslugi/', label: 'Услуги', all: 'Перечень наших услуг', id: 'services',
+    items: [
+      ['Визы', '../vizy/'],
+      ['ВНЖ', '../vnzh-i-grazhdanstvo/#programs'],
+      ['Гражданство Греции', '../grazhdanstvo/greciya/'],
+      ['Иностранные карты', '../inostrannye-karty/']
+    ]
+  };
+  nav.querySelector('#desktop-company')?.parentElement.before(groupMenu(services,false));
+  list.querySelector('#mobile-company')?.parentElement.before(groupMenu(services,true));
   const consultation = document.querySelector('#services .cardlet[href="uslugi/"]');
   if (consultation) consultation.href = url('uslugi/konsultatsiya.html');
   const mobileEstimate = document.createElement('li');

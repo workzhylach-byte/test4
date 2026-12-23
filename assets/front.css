@@ -25,7 +25,7 @@ body{background:var(--paper,#edf6fe)}
 }
 .cover{position:relative;background:radial-gradient(ellipse at 38% 30%,#033765,#001b40 69%);isolation:isolate}
 .office{position:absolute;inset:0 0 0 max(37%,50% - 11.6em);z-index:-1;overflow:hidden;background:linear-gradient(115deg,#ffd344 8%,#fff5b4 16%,#faaf09 24%,#fff39a 29%,#ef9613 36%);clip-path:url(#office-wave)}
-.office img{width:100%;height:100%;margin-left:2.55%;clip-path:url(#office-wave);object-position:center bottom}
+.office img{width:100%;height:100%;margin-left:2.55%;clip-path:url(#office-wave);object-position:center 73%}
 .intro-copy{max-width:1440px;margin:auto;padding:.67em 0 1em 2.45em;min-height:14.25em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.44em}
 .home h1{font-size:2.79em;line-height:.96;color:white;text-shadow:0 .06em .075em #000a}
 .home h1 em{color:var(--golden);font-weight:900}
