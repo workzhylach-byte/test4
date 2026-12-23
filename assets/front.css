@@ -26,6 +26,29 @@ body{background:var(--paper,#edf6fe)}
 .cover{position:relative;background:radial-gradient(ellipse at 38% 30%,#033765,#001b40 69%);isolation:isolate}
 .office{position:absolute;inset:0 0 0 max(37%,50% - 11.6em);z-index:-1;overflow:hidden;background:linear-gradient(115deg,#ffd344 8%,#fff5b4 16%,#faaf09 24%,#fff39a 29%,#ef9613 36%);clip-path:url(#office-wave)}
 .office img{width:100%;height:100%;margin-left:2.55%;clip-path:url(#office-wave);object-position:72% 31%}
+.home .office-film video{
+ display:block;position:absolute;inset:0 auto 0 2.55%;width:100%;height:100%;
+ object-fit:cover;object-position:50% 49%;clip-path:url(#office-wave);background:#102944
+}
+.office-film::after{
+ content:"";position:absolute;inset:0 auto 0 2.55%;width:100%;clip-path:url(#office-wave);
+ background:linear-gradient(108deg,#021f42a3,transparent 46%),linear-gradient(transparent 62%,#07193342);
+ pointer-events:none
+}
+.home .tour-toggle{
+ position:absolute;right:clamp(16px,2vw,40px);bottom:calc(var(--blend) + 10px);
+ width:44px;height:44px;border-radius:50%;border:1px solid #fff9;
+ background:#031c38a8;box-shadow:0 2px 8px #00132b33;color:white
+}
+.tour-toggle:not([hidden]){display:grid;place-items:center}
+.tour-toggle::before{content:"";border:8px solid transparent;border-left:13px solid currentColor;border-right:0;margin-left:3px}
+.tour-toggle.playing::before{margin:0;width:13px;height:15px;box-sizing:border-box;border:0;border-inline:4px solid currentColor}
+.tour-toggle:is(:focus-visible,:hover){background:#052849;color:#ffce00;border-color:#ffce00}
+@media(max-width:740px){
+ .home .office-film video,.home .office-film::after{left:0;clip-path:none}
+ .home .office-film::after{background:linear-gradient(#04152c70,#04152cab 33%,#031630b3 68%,#031630d9)}
+ .home .tour-toggle{bottom:auto;top:10px;right:12px;width:40px;height:40px}
+}
 .intro-copy{max-width:1440px;margin:auto;padding:.67em 0 1em 2.45em;min-height:14.25em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.44em}
 .home h1{font-size:2.79em;line-height:.96;color:white;text-shadow:0 .06em .075em #000a}
 .home h1 em{color:var(--golden);font-weight:900}

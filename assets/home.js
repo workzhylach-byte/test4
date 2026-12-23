@@ -21,6 +21,94 @@
   link.replaceChildren(ratings);
 })();
 
+// Видео не блокирует первый экран. Пока оно загружается, виден первый кадр.
+(() => {
+  const picture = document.querySelector('.welcome picture.office');
+  if (!picture) return;
+  const cover = picture.parentElement;
+  const assets = new URL('./', document.currentScript.src);
+  const phone = matchMedia('(max-width:740px)');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  const film = document.createElement('video');
+  if (!film.canPlayType('video/mp4')) return;
+  film.muted = film.defaultMuted = film.playsInline = film.loop = true;
+  film.preload = 'none';
+  film.disablePictureInPicture = true;
+  film.setAttribute('aria-hidden', 'true');
+  const frame = document.createElement('div');
+  frame.className = 'office office-film';
+  frame.append(film);
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'tour-toggle';
+  toggle.hidden = true;
+  cover.append(toggle);
+  let visible = false, userChoice = null, src = '', poster;
+
+  function showState(playing) {
+    toggle.classList.toggle('playing', playing);
+    toggle.setAttribute('aria-label', playing ? 'Приостановить видео офиса' : 'Воспроизвести видео офиса');
+  }
+  function sync() {
+    const automatic = !motion.matches && !connection?.saveData && !['slow-2g','2g'].includes(connection?.effectiveType);
+    if (!src || !visible || document.hidden || !(userChoice ?? automatic)) {
+      film.pause();
+      return;
+    }
+    if (!film.hasAttribute('src')) film.src = src;
+    film.play().catch(error => {
+      if (error.name !== 'AbortError') showState(false);
+    });
+  }
+  function selectFormat() {
+    const file = new URL(phone.matches ? 'team-tour-phone' : 'team-tour-wide', assets).href;
+    film.pause();
+    src = '';
+    toggle.hidden = true;
+    if (film.hasAttribute('src')) {
+      film.removeAttribute('src');
+      film.load();
+    }
+    const preview = poster = new Image();
+    preview.onload = () => {
+      if (preview !== poster) return;
+      film.poster = preview.src;
+      if (!frame.isConnected) picture.replaceWith(frame);
+      src = file + '.mp4';
+      showState(false);
+      toggle.hidden = false;
+      sync();
+    };
+    preview.onerror = () => {
+      if (preview === poster && frame.isConnected) frame.replaceWith(picture);
+    };
+    preview.src = file + '.jpg';
+  }
+  film.addEventListener('playing', () => showState(true));
+  film.addEventListener('pause', () => showState(false));
+  film.addEventListener('error', () => {
+    toggle.hidden = true;
+    src = '';
+    film.removeAttribute('src');
+    film.load();
+  });
+  toggle.addEventListener('click', () => {
+    userChoice = film.paused;
+    sync();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(cover);
+  } else visible = true;
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', () => { userChoice = null; sync(); });
+  phone.addEventListener('change', selectFormat);
+  selectFormat();
+})();
+
 // Ссылки для сравнения фонов. Обычная главная открывается без панели.
 (() => {
   const designs = [
