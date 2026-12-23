@@ -44,26 +44,28 @@
   toggle.className = 'tour-toggle';
   toggle.hidden = true;
   cover.append(toggle);
-  let visible = false, userChoice = null, src = '', poster;
+  let visible = false, userChoice = null, src = '', poster, retried = false;
 
   function showState(playing) {
     toggle.classList.toggle('playing', playing);
     toggle.setAttribute('aria-label', playing ? 'Приостановить видео офиса' : 'Воспроизвести видео офиса');
   }
-  function sync() {
+  function sync(manual = false) {
     const automatic = !motion.matches && !connection?.saveData && !['slow-2g','2g'].includes(connection?.effectiveType);
-    if (!src || !visible || document.hidden || !(userChoice ?? automatic)) {
+    if (!src || (!manual && (!visible || document.hidden)) || !(userChoice ?? automatic)) {
       film.pause();
       return;
     }
-    if (!film.hasAttribute('src')) film.src = src;
+    if (film.error || film.getAttribute('src') !== src) film.src = src;
     film.play().catch(error => {
-      if (error.name !== 'AbortError') showState(false);
+      if (error.name !== 'AbortError' && film.paused) showState(false);
     });
   }
   function selectFormat() {
-    const file = new URL(phone.matches ? 'team-tour-phone' : 'team-tour-wide', assets).href;
+    const file = new URL(phone.matches ? 'office-visit-phone' : 'office-visit-wide', assets).href;
+    if (src === file + '.mp4') return;
     film.pause();
+    retried = false;
     src = '';
     toggle.hidden = true;
     if (film.hasAttribute('src')) {
@@ -76,6 +78,7 @@
       film.poster = preview.src;
       if (!frame.isConnected) picture.replaceWith(frame);
       src = file + '.mp4';
+      film.src = src;
       showState(false);
       toggle.hidden = false;
       sync();
@@ -85,25 +88,29 @@
     };
     preview.src = file + '.jpg';
   }
-  film.addEventListener('playing', () => showState(true));
+  film.addEventListener('playing', () => showState(!film.paused));
   film.addEventListener('pause', () => showState(false));
   film.addEventListener('error', () => {
-    toggle.hidden = true;
-    src = '';
-    film.removeAttribute('src');
-    film.load();
+    if (!src || !film.error) return;
+    showState(false);
+    // Повторяем сетевую загрузку один раз. После этого остаётся ручной запуск.
+    if (!retried && film.error.code === MediaError.MEDIA_ERR_NETWORK) {
+      retried = true;
+      sync();
+    }
   });
   toggle.addEventListener('click', () => {
-    userChoice = film.paused;
-    sync();
+    userChoice = film.paused || !!film.error;
+    sync(true);
   });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
       sync();
     }).observe(cover);
   } else visible = true;
-  document.addEventListener('visibilitychange', sync);
+  document.addEventListener('visibilitychange', () => sync());
+  window.addEventListener('pageshow', () => sync());
   motion.addEventListener('change', () => { userChoice = null; sync(); });
   phone.addEventListener('change', selectFormat);
   selectFormat();
