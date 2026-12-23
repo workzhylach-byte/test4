@@ -1,3 +1,26 @@
+// На широком экране берём оценки из того же блока, что и на телефоне.
+(() => {
+  const link = document.querySelector('.welcome .facts > a');
+  const platforms = document.querySelectorAll('.welcome .hm-rates .hm-top');
+  if (!link || !platforms.length) return;
+  const ratings = document.createElement('span');
+  ratings.className = 'platform-ratings';
+  for (const platform of platforms) {
+    const name = platform.querySelector('.hm-name').textContent;
+    const score = platform.querySelector('b').textContent.replace('.', ',');
+    const stars = document.createElement('span');
+    stars.className = 'rating-stars';
+    stars.setAttribute('aria-hidden', 'true');
+    stars.textContent = '★★★★★';
+    const label = document.createElement('span');
+    label.textContent = name;
+    const value = document.createElement('span');
+    value.textContent = score;
+    ratings.append(label, value, stars);
+  }
+  link.replaceChildren(ratings);
+})();
+
 // Ссылки для сравнения фонов. Обычная главная открывается без панели.
 (() => {
   const designs = [
