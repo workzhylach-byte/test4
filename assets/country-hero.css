@@ -1,5 +1,12 @@
 /* Первый экран страниц стран. На компьютере остаются прежние кнопка и навигация. */
 .country-facts,.country-links,.country-hero .cta-mobile{display:none}
+/* Флаги 4:3 заполняют круг по высоте. Масштабируем только рисунок внутри значка. */
+.country-hero h1 > svg{flex:none;overflow:hidden;border-radius:50%}
+.country-hero h1 > svg > use{
+ transform-box:view-box;
+ transform-origin:center;
+ transform:scale(1.34)
+}
 @media (max-width:740px){
  .country-hero .cta-desktop{display:none}
  .country-hero .cta-mobile{display:inline}
