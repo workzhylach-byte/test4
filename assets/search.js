@@ -16,6 +16,9 @@
   document.body.append(dialog);
   const input=dialog.querySelector('input'), nav=dialog.querySelector('nav');
   const links = [
+    ['Запись на подачу','uslugi/zapis-na-podachu.html'],
+    ['Полное сопровождение','uslugi/polnoe-soprovozhdenie.html'],
+    ['Срочное оформление','uslugi/srochnoe-oformlenie.html'],
     ['Визовая консультация','uslugi/konsultatsiya.html'],
     ['Проверка документов','uslugi/proverka-dokumentov.html'],
     ['Заполнение анкеты','uslugi/zapolnenie-ankety.html'],
