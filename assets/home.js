@@ -62,7 +62,7 @@
     });
   }
   function selectFormat() {
-    const file = new URL(phone.matches ? 'office216-smooth-phone' : 'office216-smooth-wide', assets).href;
+    const file = new URL(phone.matches ? 'office216-glide-phone' : 'office216-glide-wide', assets).href;
     if (src === file + '.mp4') return;
     film.pause();
     retried = false;
