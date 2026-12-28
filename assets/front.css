@@ -229,8 +229,11 @@ body{background:var(--paper,#edf6fe)}
   inset:0;clip-path:none;background:#123d68;
   -webkit-mask-image:var(--fade);mask-image:var(--fade)
  }
- .office img{height:74%;margin:0;clip-path:none;object-position:50% 32%;filter:saturate(.88)}
- .office:after{content:"";position:absolute;inset:0;background:linear-gradient(#05264a22,#05264a33 18%,#001631a3 31%,#04152de6 63%,#071c37 74%)}
+ .office img{height:74%;margin:0;clip-path:none;object-position:50% 32%;filter:brightness(1.1) saturate(.96)}
+ .office:after{content:"";position:absolute;inset:0;background:linear-gradient(#05264a0a 19%,#05264a24 28%,#00163188 41%,#04152db3 61%,#071c37 74%)}
+ @media(max-height:740px){
+  .office:after{background:linear-gradient(#05264a0a 15%,#05264a1a 20%,#00163188 30%,#04152db3 58%,#071c37 74%)}
+ }
  .welcome .intro-copy :is(.phone-title,.hero-m){text-shadow:0 1px 3px #00132b,0 1px 7px #00132bdb}
  .welcome .intro-copy .hm-stats svg{filter:drop-shadow(0 1px 2px #00132bdd)}
  .welcome .intro-copy .hero-cb{background:#061c386b}
