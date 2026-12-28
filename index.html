@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="assets/brand.css?v=525f2e4">
 <script src="assets/navigation.js?v=directions" defer></script>
 <script src="assets/search.js?v=services" defer></script>
-<link rel="preload" as="image" href="assets/world-flags.webp">
-<link rel="stylesheet" href="assets/front.css?v=20">
+<link rel="preload" as="image" media="(max-width:740px)" href="assets/hero-seaside.jpg">
+<link rel="preload" as="image" media="(min-width:741px)" href="assets/hero-punta-cana.jpg">
+<link rel="stylesheet" href="assets/front.css?v=21">
 <script src="assets/home.js?v=7" defer></script>
 <link rel="stylesheet" href="assets/compact.css">
 </head>
@@ -104,7 +105,8 @@
     <div class="cover">
       <picture class="office" aria-hidden="true">
 
-        <img src="assets/world-flags.webp" width="1254" height="1254" alt="" fetchpriority="high">
+        <source media="(max-width:740px)" srcset="assets/hero-seaside.jpg" width="736" height="736">
+        <img src="assets/hero-punta-cana.jpg" width="1000" height="1500" alt="" fetchpriority="high">
       </picture>
       <div class="intro-copy">
         <h1 id="headline">
