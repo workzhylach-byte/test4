@@ -31,12 +31,14 @@
     }
   ];
   const url = path => new URL(path, root).href;
+  const pagePath = path => path.replace(/\/index\.html$/, '/');
+  const currentPath = pagePath(location.pathname);
   const link = (path, title) => {
     const a = document.createElement('a');
     a.href = url(path);
     a.textContent = title;
     a.className = 'site-link';
-    if (location.pathname === a.pathname && !a.hash) a.setAttribute('aria-current', 'page');
+    if (currentPath === pagePath(a.pathname) && !a.hash) a.setAttribute('aria-current', 'page');
     return a;
   };
   const dropdowns = [];
@@ -54,8 +56,8 @@
     toggle.setAttribute('aria-expanded', 'false');
     toggle.textContent = group.label;
     toggle.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#i-chev"/></svg>');
-    if (location.pathname.startsWith(new URL(group.path,root).pathname) || (group.id === "residence" && ["vnzh/","grazhdanstvo/","repatriaciya/"].some(path => location.pathname.startsWith(new URL(path,root).pathname)))) toggle.classList.add('active');
     const all = link(group.path,group.all);
+    if (all.hasAttribute('aria-current')) toggle.classList.add('active');
     all.classList.add('site-overview');
     const links = document.createElement('div');
     links.className = 'site-options';
@@ -119,6 +121,17 @@
   list.querySelector('#mobile-company')?.parentElement.before(mobileEstimate);
   nav.prepend(home);
   list.prepend(mobileHome);
+
+  // Почта и WhatsApp открывают черновик, но не подтверждают доставку.
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (!event.defaultPrevented || !form.matches('form.letter, #enquiry, #request, #m-request')) return;
+    if (form.matches(':invalid') || form.querySelector('.request-next')) return;
+    const next = link('spasibo.html', 'Уже отправили сообщение? Что дальше →');
+    next.className = 'request-next';
+    form.append(next);
+    form.addEventListener('input', () => next.remove(), {once:true});
+  });
 
   let opened = null;
   let hoverTimer;
