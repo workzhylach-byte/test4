@@ -1,6 +1,14 @@
 /* Общее меню. Все пути отсчитываются от каталога сайта, включая GitHub Pages. */
 (() => {
   const root = new URL('../', document.currentScript.src);
+  const footer = document.querySelector('footer.footer');
+  if (footer && !footer.querySelector('.foot-privacy')) {
+    const policy = document.createElement('a');
+    policy.href = new URL('privacy.html', root).href;
+    policy.className = 'foot-privacy';
+    policy.textContent = 'Политика конфиденциальности';
+    footer.append(policy);
+  }
   const nav = document.getElementById('nav');
   const drawer = document.getElementById('mm');
   const list = drawer.querySelector('.mm-nav > ul');

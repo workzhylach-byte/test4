@@ -38,6 +38,16 @@ body .footer .sun{font-size:1.46em;min-height:2em;padding-inline:.6em}
 .networks a:nth-child(2) .symbol{color:#16be5e}
 .networks a:nth-child(3) .symbol{color:#063862;width:1.5em}
 .networks a:hover{background:#ffdf60}
+.footer a.foot-privacy{
+ display:flex;align-items:center;width:fit-content;max-width:100%;margin:2px auto 0;
+ min-height:38px;text-align:center;font:500 15px/1.35 Roboto,Arial,sans-serif;
+ color:#e0eaf7;text-decoration:none
+}
+.footer a.foot-privacy:is(:hover,:focus-visible){color:#ffda7c}
+.footer a.foot-privacy:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:740px){
+ .footer a.foot-privacy{width:min(100%,480px);padding-inline:clamp(4px,2vw,14px);min-height:44px;text-align:left}
+}
 @media(max-width:740px){
  body .footer{font-size:16px;border-radius:1.5em 1.5em 0 0;padding:.45em 1em 1.1em}
  .foot-cta{display:flex;flex-direction:column;gap:.7em;text-align:center;padding:1em 0}
