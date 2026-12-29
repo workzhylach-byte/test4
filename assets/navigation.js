@@ -1,6 +1,16 @@
 /* Общее меню. Все пути отсчитываются от каталога сайта, включая GitHub Pages. */
 (() => {
   const root = new URL('../', document.currentScript.src);
+  // В первом экране точка не нужна у заголовка и короткого подзаголовка.
+  // Сохраняем вложенную разметку, сокращения и пунктуацию в обычном тексте.
+  for (const title of document.querySelectorAll('main h1, main h1 .wide-title, main h1 + p')) {
+    if (title.closest('.policy-intro') || /[.!?]\s+\S/.test(title.textContent.trim())) continue;
+    let end = title;
+    while (end.lastChild) end = end.lastChild;
+    if (end.nodeType === Node.TEXT_NODE && /[а-яё]\.\s*$/u.test(end.data)) {
+      end.data = end.data.trimEnd().slice(0,-1);
+    }
+  }
   const footer = document.querySelector('footer.footer');
   if (footer && !footer.querySelector('.foot-privacy')) {
     const policy = document.createElement('a');

@@ -78,3 +78,86 @@ body .footer .sun{font-size:1.46em;min-height:2em;padding-inline:.6em}
  .footer .foot-data>:is(.hotline,address,.opening) .symbol{width:26px;height:26px}
  .footer .networks{justify-content:flex-start;gap:14px}
 }
+
+/* Общая обратная связь для полей, в том числе в диалогах и поиске. */
+body {
+ --field-gold:#b77912;
+ --field-glow:0 0 0 3px rgb(236 174 56 / 16%);
+ --ui-ease:cubic-bezier(.22,.68,.28,1);
+}
+body :is(input:not([type=checkbox],[type=radio]),textarea,select):focus,
+body :is(#request label,#m-request label,.v-find):focus-within {
+ outline:none !important;
+ border-color:var(--field-gold) !important;
+ box-shadow:var(--field-glow) !important;
+}
+/* Там, где рамка общая с иконкой, подсвечивается только внешнее поле. */
+body :is(#request,#m-request,.v-find,.hcb-field,.bc-contact) :is(input,textarea):focus {
+ box-shadow:none !important;
+}
+body :is(.hcb-field,.bc-contact label):focus-within {
+ box-shadow:inset 0 0 0 2px #e7ae3d,var(--field-glow) !important;
+}
+body :is(form,dialog,.v-find,.prep) :is(a,button,input[type=radio],input[type=checkbox]):focus-visible {
+ outline:2px solid var(--field-gold) !important;
+ outline-offset:3px;
+}
+@media(forced-colors:active) {
+ body :is(input:not([type=checkbox],[type=radio]),textarea,select):focus {outline:2px solid Highlight !important;outline-offset:1px}
+}
+
+/* Оставляем фон карточек постоянным, чтобы градиент не мигал при наведении. */
+body[data-design="watercolor"] .home .cardlet {background:#fffffff7;border-color:#fff}
+
+/* Меняем только визуальные свойства, чтобы не смещать соседние элементы. */
+@media(prefers-reduced-motion:no-preference) {
+ body :is(input,textarea,select,.hcb-field,.bc-contact label,.v-find,#request label,#m-request label,#parameters .choice,#parts label) {
+  transition:border-color .2s ease,box-shadow .22s ease,background-color .2s ease;
+ }
+ body :where(a,button,summary,.prep label) {
+  transition:color .2s ease,background-color .22s ease,border-color .22s ease,box-shadow .24s ease,filter .22s ease,transform .24s var(--ui-ease);
+ }
+ body .header .nav .site-panel a,body .mm .site-panel a,.header .nav .site-toggle,
+ body .footer .networks a,body .home .cardlet,body .agency .offers article,body .feedback>button,
+ body :is(.directions .direction,.service-detail .related a,.program-grid article,.route-card) {
+  transition:color .2s ease,background-color .22s ease,border-color .22s ease,box-shadow .26s ease,transform .26s var(--ui-ease);
+ }
+ body :is(.sun,.gold,.v-gold,.bc-button,.v-region,.btn,.v-dialog .dismiss,.search-box .dismiss,.ask .dismiss) {
+  transition:filter .22s ease,box-shadow .24s ease,background-color .22s ease,transform .25s var(--ui-ease);
+ }
+ body :is(.sun,.gold,.v-gold,.bc-button) svg {transition:translate .25s var(--ui-ease),transform .25s var(--ui-ease)}
+ body .home :is(.route-go svg,.jump svg) {transition:transform .26s var(--ui-ease)}
+}
+@media(hover:hover) and (pointer:fine) {
+ body :is(input:not([type=radio],[type=checkbox]),textarea,select):hover:not(:focus),
+ body :is(#m-request label,#request label,.v-find,#parameters .choice,#parts label):hover:not(:focus-within) {
+  border-color:#c39b52;
+ }
+ body :is(.ask,.search-box,.v-dialog) .dismiss:hover {background-color:#ffe2a1}
+ body .header .site-search:hover,body .call-line a:hover,body .footer .hotline:hover {color:#ffdb83}
+ body .home .ask .gold:hover,body .utility-actions a:hover,body .visa-page .v-gold:hover,
+ body .home .sun:hover,body .footer .sun:hover,body .bc-button:hover {
+  filter:brightness(1.035);transform:translateY(-2px)
+ }
+ body :is(.crumbs,.trail) a:hover {color:#ffdb83}
+ body .prep label:hover {color:#975505}
+ body .home .cardlet:is(.destination-card,.route-card):hover {
+  border-color:#eabc62;box-shadow:0 6px 18px #14396524;
+ }
+ body[data-design="watercolor"] .home .services .cardlet:hover {background:#fff3d6}
+ body #faq summary:hover {background-color:#fff9e9}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ body :is(.sun,.gold,.v-gold,.bc-button):not(.jump):hover svg {translate:3px 0}
+ body .home .destination-card:hover .jump svg {transform:translateX(2px)}
+ body .footer .networks a:hover {transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce) {
+ body :is(a,button,summary,input,select,textarea,.cardlet,.program-grid article,.offers article,.site-panel,.hcb-field,.bc-contact label,.v-find,#request label,#m-request label),
+ body :is(a,button,summary) svg,body .program-grid article .m-photo:before {
+  transition:none !important;animation:none !important;
+ }
+ body :is(.sun,.gold,.btn,.bc-button,.v-gold,.v-region,.networks a,.hicon,.mm-close,.utility-actions a):hover {
+  transform:none !important
+ }
+}
